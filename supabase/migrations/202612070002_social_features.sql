@@ -22,6 +22,28 @@ create policy "follows_insert_self" on public.follows for insert to authenticate
 drop policy if exists "follows_delete_self" on public.follows;
 create policy "follows_delete_self" on public.follows for delete to authenticated using (follower_id = auth.uid());
 
+alter table public.profiles
+  add column if not exists followers integer not null default 0;
+
+create or replace function public.doredor_sync_follower_count()
+returns trigger language plpgsql security definer set search_path = public
+as $
+declare target_user uuid;
+begin
+  if tg_op = 'DELETE' then target_user := old.following_id;
+  else target_user := new.following_id;
+  end if;
+  update public.profiles
+     set followers = (select count(*) from public.follows f where f.following_id = target_user)
+   where id = target_user;
+  if tg_op = 'DELETE' then return old; else return new; end if;
+end;
+$;
+drop trigger if exists doredor_followers_count on public.follows;
+create trigger doredor_followers_count
+after insert or delete on public.follows
+for each row execute function public.doredor_sync_follower_count();
+
 create table if not exists public.song_feedback (
   user_id uuid not null references auth.users(id) on delete cascade,
   song_id text not null,
@@ -142,7 +164,7 @@ create table if not exists public.boost_campaigns (
 );
 alter table public.boost_campaigns enable row level security;
 drop policy if exists "boost_campaigns_read_own" on public.boost_campaigns;
-create policy "boost_campaigns_read_own" on public.boost_campaigns for select to authenticated using (user_id = auth.uid());
+create policy "boost_campaigns_read_active_or_own" on public.boost_campaigns for select to authenticated using (status = 'active' or user_id = auth.uid());
 drop policy if exists "boost_campaigns_create_own_pending" on public.boost_campaigns;
 create policy "boost_campaigns_create_own_pending" on public.boost_campaigns for insert to authenticated
 with check (user_id = auth.uid() and status = 'pending_payment');
