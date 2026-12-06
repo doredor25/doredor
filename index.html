@@ -1,0 +1,351 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Doredor</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='112' fill='%233A2850'/%3E%3Crect x='300' y='110' width='44' height='292' rx='22' fill='%23F4EEF8'/%3E%3Ccircle cx='232' cy='300' r='96' fill='none' stroke='%23F4EEF8' stroke-width='44'/%3E%3Ccircle cx='232' cy='300' r='26' fill='%23F2B84B'/%3E%3C/svg%3E">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=Figtree:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F3F1F4;--surf:#fff;--tx:#2A2430;--mut:#7A7283;--ac:#7E5A86;--on:#fff;--warn:#A5504D;--line:#E3DEE6;color-scheme:light;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#18141C;--surf:#241E2A;--tx:#ECE7EF;--mut:#9A90A4;--ac:#B792B8;--on:#1B141F;--warn:#D69895;--line:#352D3D;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#18141C;--surf:#241E2A;--tx:#ECE7EF;--mut:#9A90A4;--ac:#B792B8;--on:#1B141F;--warn:#D69895;--line:#352D3D;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font:400 16px/1.45 Figtree,system-ui,sans-serif;padding:0 18px 170px}
+h1,h2{font-family:'Bricolage Grotesque',Figtree,system-ui,sans-serif;margin:0}
+h1{font-size:2.4rem;font-weight:800;letter-spacing:-.02em;padding-top:18px}
+h1 span{color:var(--ac)}
+.sub{color:var(--mut);margin:2px 0 22px}
+h2{font-size:1.25rem;font-weight:600;margin:26px 0 10px}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+.row{display:flex;align-items:center;gap:12px;padding:8px 0;border-bottom:1px solid var(--line)}
+.row.on .ti{color:var(--ac)}
+.rk{width:22px;text-align:center;font:800 1.1rem 'Bricolage Grotesque',sans-serif;color:var(--mut)}
+.cv{flex:none;width:48px;height:48px;border-radius:8px}
+.pl{flex:1;min-width:0;text-align:left;display:flex;align-items:center;gap:12px}
+.in{min-width:0}
+.ti{font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mt{font-size:.85rem;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lk{padding:8px;font-size:1.2rem;color:var(--mut);min-width:44px}
+.lk.on{color:var(--ac)}
+.sc{display:flex;gap:12px;overflow-x:auto;padding-bottom:6px;margin:0 -18px;padding-inline:18px}
+.cd{flex:none;width:136px;text-align:left}
+.cd .cv{width:136px;height:136px;border-radius:14px;margin-bottom:6px}
+.empty{color:var(--mut);padding:14px 0}
+nav{position:fixed;left:0;right:0;bottom:0;display:flex;background:var(--surf);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom,0px);z-index:5}
+nav button{flex:1;padding:9px 0 8px;color:var(--mut);font-weight:600}
+nav button.on{color:var(--ac)}
+#mini{position:fixed;left:10px;right:10px;bottom:calc(64px + env(safe-area-inset-bottom,0px));background:var(--surf);border:1px solid var(--line);border-radius:14px;display:none;align-items:center;gap:12px;padding:8px 10px;z-index:4;overflow:hidden}
+#mini .cv{width:40px;height:40px}
+#bar{position:absolute;left:0;bottom:0;height:3px;background:var(--ac);width:0}
+#pp{font-size:1.3rem;width:44px;height:44px;border-radius:50%;background:var(--ac);color:var(--on)}
+form{display:grid;gap:14px;margin-top:8px}
+label{display:grid;gap:6px;font-weight:600}
+input[type=text],input[type=email],input[type=password],select,input[type=file],textarea{font:inherit;resize:vertical;color:inherit;background:var(--surf);border:1px solid var(--line);border-radius:10px;padding:12px}
+.ck{display:flex;gap:10px;align-items:flex-start;font-weight:400}
+.ck input{margin-top:4px;width:20px;height:20px}
+.go{background:var(--ac);color:var(--on);font-weight:600;border-radius:12px;padding:14px}
+#msg{min-height:1.4em;color:var(--ac)}
+#toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(120px + env(safe-area-inset-bottom,0px));background:var(--tx);color:var(--bg);padding:10px 16px;border-radius:20px;display:none;z-index:6}
+#mini{cursor:pointer}
+.pill{padding:8px 18px;border:1px solid var(--line);border-radius:20px;color:var(--mut);font-weight:600}
+.pill.on{color:var(--ac);border-color:var(--ac)}
+.ph{display:flex;align-items:center;gap:16px;margin-top:14px}
+.av{flex:none;width:84px;height:84px;border-radius:50%;display:grid;place-items:center;font:800 2rem 'Bricolage Grotesque',sans-serif;color:#fff}
+.st{flex:1;text-align:center;display:grid}.st b{font-size:1.15rem}.st span{color:var(--mut);font-size:.8rem}
+.bio{white-space:pre-wrap;margin:4px 0 12px}
+.acts{display:flex;gap:10px;flex-wrap:wrap}
+.tabs{display:flex;margin:16px 0 8px;border-bottom:1px solid var(--line)}
+.tabs button{flex:1;padding:10px;color:var(--mut);font-weight:600;border-bottom:2px solid transparent}
+.tabs button.on{color:var(--ac);border-color:var(--ac)}
+.gr{display:grid;grid-template-columns:repeat(3,1fr);gap:3px}
+.tl{position:relative;aspect-ratio:1;overflow:hidden;background:var(--surf)}
+.tl video{width:100%;height:100%;object-fit:cover}
+.vb{position:absolute;right:6px;top:4px;color:#fff;font-size:.8rem;text-shadow:0 1px 3px rgba(0,0,0,.6)}
+.u{cursor:pointer;text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:3px}
+.fm{display:grid;gap:12px;margin:12px 0}
+nav svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;display:block;margin:0 auto 2px}
+nav small{display:block;font-size:.68rem;font-weight:400}
+.hd{display:flex;align-items:center;justify-content:space-between;padding-top:6px}
+.hd h1{font-size:1.9rem;padding-top:0}
+.hb{position:relative;width:44px;height:44px;font-size:1.5rem;color:var(--mut)}
+.bd{position:absolute;top:2px;right:0;min-width:17px;height:17px;border-radius:9px;background:var(--ac);color:var(--on);font-size:.68rem;font-weight:600;place-items:center;padding:0 4px}
+.row .av{width:46px;height:46px;font-size:1.1rem}
+.bb{display:grid;gap:6px;padding:8px 0}
+.b{max-width:78%;padding:9px 13px;border-radius:16px;background:var(--surf);border:1px solid var(--line);justify-self:start;overflow-wrap:anywhere}
+.b.me{justify-self:end;background:var(--ac);color:var(--on);border-color:transparent}
+#cmp{position:fixed;left:0;right:0;bottom:calc(56px + env(safe-area-inset-bottom,0px));display:flex;gap:8px;padding:8px 14px;background:var(--bg);border-top:1px solid var(--line);z-index:6}
+#cmp input{flex:1;min-width:0;font:inherit;color:inherit;background:var(--surf);border:1px solid var(--line);border-radius:20px;padding:10px 14px}
+#cmp .go{padding:10px 16px;border-radius:20px}
+body.chat #mini{display:none!important}
+#auth{position:fixed;top:0;left:0;right:0;bottom:0;background:var(--bg);z-index:20;overflow-y:auto;padding:calc(24px + env(safe-area-inset-top,0px)) 22px 24px}
+.authc{max-width:420px;margin:8vh auto 0}
+.hb svg{width:25px;height:25px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;display:block;margin:auto}
+.sec{font-weight:600;font-size:.85rem;color:var(--mut);margin:24px 0 2px}
+.sr{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--line);width:100%;text-align:left}
+.sr .in{flex:1}
+.sr select{padding:8px;font-size:.9rem}
+.sw{flex:none;width:46px;height:28px;border-radius:14px;background:var(--line);position:relative}
+.sw::after{content:'';position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:var(--surf);box-shadow:0 1px 3px rgba(0,0,0,.3)}
+.sw.on{background:var(--ac)}.sw.on::after{left:21px}
+.tabs button{font-size:.85rem;padding:10px 4px}
+button:disabled{opacity:.5;cursor:default}
+.chev{color:var(--mut);font-size:1.3rem}
+#lb{position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(10,8,12,.93);z-index:12;display:none;overflow-y:auto;padding:calc(12px + env(safe-area-inset-top,0px)) 16px calc(20px + env(safe-area-inset-bottom,0px))}
+#lb .lbc{max-width:520px;margin:0 auto;color:#EDE7F0}
+#lb video,#lb img{display:block;width:100%;max-height:72vh;object-fit:contain;border-radius:12px;background:#000}
+#lb .big{width:100%;aspect-ratio:1;border-radius:12px}
+#lb .ti,#lb .lk{color:#EDE7F0}
+.bx{margin:4px 0 8px;padding:6px 14px 8px;border-radius:16px;background:linear-gradient(110deg,#FFD84A,#FFB300,#FFE98A,#FFC21A,#FFD84A);background-size:300% 100%;color:#2A2000}
+.bx .ti{color:#2A2000}.bx .mt{color:#5A4500}.bx .lk{color:#5A4500}.bx .lk.on{color:#8A1F3D}
+.bx .row{border-bottom:1px solid rgba(90,69,0,.22)}.bx .row:last-child{border-bottom:0}
+.bx .row.on .ti{color:#6B1A2A}
+.bh{display:flex;align-items:center;gap:8px;font-weight:600;font-size:.85rem;color:#5A4500;padding:2px 0}
+.dot{width:9px;height:9px;border-radius:50%;background:#C25A00;display:inline-block}
+@media (prefers-reduced-motion:no-preference){.bx{animation:flow 6s linear infinite,glow 2.4s ease-in-out infinite}.dot{animation:blink 1.2s ease-in-out infinite}}
+@keyframes flow{from{background-position:0 0}to{background-position:-300% 0}}
+@keyframes glow{0%,100%{box-shadow:0 0 0 0 rgba(255,190,0,.55)}50%{box-shadow:0 0 18px 5px rgba(255,190,0,.65)}}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.2}}
+#lyp{position:fixed;left:0;right:0;bottom:0;height:46vh;display:flex;flex-direction:column;background:color-mix(in srgb,var(--surf) 72%,transparent);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-radius:20px 20px 0 0;border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom,0px);z-index:11}
+.lyh{display:flex;justify-content:space-between;align-items:center;padding:4px 14px 0 22px}
+#lyb{flex:1;overflow-y:auto;scroll-behavior:smooth;padding:0 22px;-webkit-mask-image:linear-gradient(transparent,#000 12%,#000 85%,transparent);mask-image:linear-gradient(transparent,#000 12%,#000 85%,transparent)}
+.lyt{white-space:pre-wrap;text-align:center;font-size:1.15rem;line-height:2;padding:18vh 0 30vh}
+#full{position:fixed;top:0;left:0;right:0;bottom:0;background:var(--bg);z-index:10;overflow-y:auto;padding:calc(12px + env(safe-area-inset-top,0px)) 22px calc(28px + env(safe-area-inset-bottom,0px));display:none}
+#full .big{width:min(78vw,320px);aspect-ratio:1;border-radius:18px;margin:14px auto 20px}
+#full h2{text-align:center;font-size:1.5rem;margin:0}
+.top{display:flex;justify-content:space-between;align-items:center}
+.tm{display:flex;justify-content:space-between;color:var(--mut);font-size:.85rem}
+#sk{width:100%;accent-color:var(--ac)}
+.ctl{display:flex;justify-content:center;align-items:center;gap:12px;margin:10px 0 4px}
+.ctl button{width:48px;height:48px;border-radius:50%;font-size:1.25rem;color:var(--mut)}
+.ctl button.on{color:var(--ac)}
+.ctl .main{width:64px;height:64px;background:var(--ac);color:var(--on);font-size:1.4rem}
+.del{display:block;width:100%;margin-top:16px;padding:13px;border:1px solid var(--warn);border-radius:12px;color:var(--warn);font-weight:600}
+@media (prefers-reduced-motion:no-preference){.row,.cd{transition:opacity .2s}}
+</style>
+</head>
+<body>
+<header class="hd"><button class="hb" data-view="set" aria-label="Ayarlar">⚙&#xFE0E;</button><h1>Doredor<span>.</span></h1><button class="hb" data-view="msg" aria-label="Mesajlar"><svg viewBox="0 0 24 24"><path d="M22 3L2 11l7 3 3 7 10-18zM9 14L22 3"/></svg><span class="bd" id="mb" style="display:none"></span></button></header>
+<p class="sub">Yapay zekayla yapılan şarkılar, haftanın listeleriyle.</p>
+<main id="main"></main>
+<div id="mini"><div id="bar"></div><div class="cv" id="mcv"></div><div class="in" style="flex:1"><div class="ti" id="mti"></div><div class="mt" id="mar"></div></div><button id="pp" aria-label="Oynat veya duraklat">▶</button></div>
+<div id="auth" style="display:block"></div><div id="full"></div><div id="lb"></div><div id="toast"></div>
+<nav><button data-view="home" class="on"><svg viewBox="0 0 24 24"><path d="M3 11l9-8 9 8M5 10v10h5v-6h4v6h5V10"/></svg><small>Ana sayfa</small></button><button data-view="up"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/></svg><small>Şarkı yükle</small></button><button data-view="prof"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/></svg><small>Profil</small></button></nav>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script>
+let songs=[];
+let liked=new Set(),cur=null,playing=false,t=0,timer=null,view='home';
+
+const $=s=>document.querySelector(s),aud=new Audio();
+const fmt=n=>n>=1000?(n/1000).toFixed(1).replace('.',S.lang==='en'?'.':',')+(S.lang==='en'?'K':' B'):n;
+const cv=s=>{if(s.img)return`background:center/cover url("${s.img}")`;const h=(s.id*47)%360;return`background:linear-gradient(135deg,hsl(${h} 32% 58%),hsl(${(h+50)%360} 28% 40%))`};
+const lc=s=>s.l+(liked.has(s.id)?1:0);
+const row=(s,i)=>`<div class="row${cur&&cur.id==s.id?' on':''}">${i?`<span class="rk">${i}</span>`:''}<button class="pl" data-play="${s.id}"><div class="cv" style="${cv(s)}"></div><div class="in"><div class="ti">${s.t}</div><div class="mt"><span class="u" data-user="${s.a}">${dn(s.a)}</span> · ${s.ai} · ${fmt(s.p)} dinleme</div></div></button><button class="lk${liked.has(s.id)?' on':''}" data-like="${s.id}" aria-label="Beğen">${liked.has(s.id)?'♥':'♡'}</button></div>`;
+function render(){
+ document.body.classList.toggle('chat',view==='chat'||(view==='msg'&&mtab===2));hb();
+ if(view==='msg'){renderMsg();return}
+ if(view==='chat'){renderChat();return}
+ if(view==='prof'){renderProf();return}
+ if(view==='set'){$('#main').innerHTML=`${setHTML()}`;return}
+ if(view==='up'){$('#main').innerHTML=`<h2>Şarkı yükle</h2><form id="f"><label>Ses dosyası<input type="file" id="file" accept="audio/*"></label><label>Kapak fotoğrafı (isteğe bağlı)<input type="file" id="img" accept="image/*"></label><label>Şarkı adı<input type="text" id="ttl" maxlength="60" placeholder="Örn. Gece Yarısı Otobanı"></label><label>Hangi araçla yapıldı?<select id="tool"><option>Suno</option><option>Udio</option><option>Diğer</option></select></label><label>Şarkı sözleri (isteğe bağlı)<textarea id="lyr" rows="6" maxlength="4000" placeholder="Sözleri buraya yapıştır"></textarea></label><label class="ck"><input type="checkbox" id="rt"><span>Bu şarkıyı paylaşma hakkım var ve yapay zeka aracının kurallarına uyuyor.</span></label><div id="msg" role="alert"></div><div id="pay"></div><button class="go" type="submit">Yükle</button></form>`;
+  $('#f').onsubmit=up;return}
+ const bo=songs.filter(s=>s.bo>Date.now()).sort((a,b)=>b.bo-a.bo),top=[...songs].sort((a,b)=>b.p-a.p).slice(0,5),lik=[...songs].sort((a,b)=>lc(b)-lc(a)).slice(0,6),nw=[...songs].sort((a,b)=>b.id-a.id).slice(0,4);
+ $('#main').innerHTML=`${bo.length?`<h2>Öne çıkanlar</h2><div class="bx"><div class="bh"><i class="dot"></i>Sponsorlu</div>${bo.map(s=>row(s,0)).join('')}</div>`:''}<h2>Haftanın en çok dinlenenleri</h2>${top.map((s,i)=>row(s,i+1)).join('')}
+ <h2>Haftanın en çok beğenilenleri</h2><div class="sc">${lik.map(s=>`<div class="cd"><button data-play="${s.id}" style="text-align:left;width:100%"><div class="cv" style="${cv(s)}"></div><div class="ti">${s.t}</div><div class="mt"><span class="u" data-user="${s.a}">${dn(s.a)}</span></div></button><button class="lk${liked.has(s.id)?' on':''}" data-like="${s.id}" aria-label="Beğen" style="padding:4px 0">${liked.has(s.id)?'♥':'♡'} ${fmt(lc(s))}</button></div>`).join('')}</div>
+ <h2>Yeni yüklenenler</h2>${nw.map(s=>row(s,0)).join('')}`}
+function ui(){
+ const m=$('#mini');if(!cur){m.style.display='none';return}
+ m.style.display='flex';$('#mcv').style.cssText=cv(cur);$('#mti').textContent=cur.t;$('#mar').textContent=cur.a+' · '+cur.ai;
+ $('#pp').textContent=playing?'❚❚':'▶';
+ const d=cur.src?(aud.duration||0):cur.d;$('#bar').style.width=d?Math.min(100,t/d*100)+'%':'0';uiFull(d)}
+function stop(){clearInterval(timer);aud.pause()}
+function tick(){t+=1;if(t>=cur.d){end();return}ui()}
+function play(id,force){const s=songs.find(x=>x.id==id);if(cur&&cur.id==id&&!force){toggle();return}
+ stop();cur=s;t=0;s.p++;playing=true;playDb(s);
+ if(s.src){aud.src=s.src;aud.play().catch(()=>{playing=false;ui()})}else timer=setInterval(tick,1000);
+ render();renderFull();ui()}
+function toggle(){if(!cur)return;
+ if(playing){playing=false;cur.src?aud.pause():clearInterval(timer)}
+ else{playing=true;cur.src?aud.play():(timer=setInterval(tick,1000))}ui()}
+aud.addEventListener('timeupdate',()=>{if(cur&&cur.src){t=aud.currentTime;ui()}});
+aud.addEventListener('ended',end);
+let shuf=false,rep=0,drag=false,lyOpen=false,lyHold=0,lyOff=0,lyDirty=false;
+const users={'deniz.wav':{bio:'Gece sürüşleri için şarkılar. Suno ile üretiyorum.',f:1280},'ilke_loop':{bio:'Yağmurlu günlerin lo-fi’si.',f:940},'mert.ai':{bio:'Sentez ve beat denemeleri.',f:420},'bulutlu':{bio:'Pazar sabahı müziği.',f:310},'ece.mp3':{bio:'İstanbul, yağmur, müzik.',f:760},'kaan_beats':{bio:'Beat yapıyorum.',f:205},'selin.ai':{bio:'Sözlerimi kendim yazıyorum.',f:530},'tuna':{bio:'Neon ve synthwave.',f:150},'sen':{bio:'',f:0}};
+let posts=[{id:1,u:'deniz.wav',t:'img',cap:'Stüdyo masası, gece 3.'},{id:2,u:'deniz.wav',t:'img',cap:'Yeni şarkıyı yüklemeden önce.'},{id:3,u:'ilke_loop',t:'img',cap:'Cam kenarı kapak denemesi.'}],follow=new Set(),pu='sen',ptab=0;
+function avh(h){const u=users[h]||{};return `<div class="av" style="${u.av?`background:center/cover url('${u.av}')`:cv({id:[...h].reduce((a,c)=>a+c.charCodeAt(0),0)})}">${u.av?'':esc(h[0].toUpperCase())}</div>`}
+function openProfile(h){closeFull();pu=h;ptab=0;view='prof';setNav();render();scrollTo(0,0)}
+function renderProf(){const h=pu,u=users[h]||(users[h]={bio:'',f:0}),me=h==='sen',ss=songs.filter(s=>s.a===h),ps=posts.filter(p=>p.u===h).reverse();
+ const grid=ps.length?`<div class="gr">${ps.map(p=>`<button class="tl" data-post="${p.id}" style="${p.t==='img'&&p.src?`background:center/cover url('${p.src}')`:cv({id:p.id*13})}">${p.t==='vid'?(p.src?`<video src="${p.src}#t=0.1" muted playsinline preload="metadata"></video>`:'')+'<span class="vb">▶</span>':''}</button>`).join('')}</div>`:'<p class="empty">Henüz paylaşım yok.</p>';
+ const list=ss.length?ss.map(s=>row(s,0)).join(''):'<p class="empty">Henüz şarkı yok.</p>';
+ $('#main').innerHTML=`<div class="ph">${avh(h)}<div class="st"><b>${ss.length}</b><span>şarkı</span></div><div class="st"><b>${ps.length}</b><span>paylaşım</span></div><div class="st"><b>${fmt((u.f||0)+(follow.has(h)?1:0))}</b><span>takipçi</span></div></div><div class="ti" style="font-size:1.1rem;margin-top:10px">${esc(dn(h))}</div><p class="bio">${u.bio?esc(u.bio):'Henüz biyografi yok.'}</p>${me?`<div class="acts"><button class="pill" data-act="edp">Profili düzenle</button><button class="pill" data-act="addp">Paylaşım ekle</button></div>`:`<div class="acts"><button class="pill${follow.has(h)?' on':''}" data-act="fol">${follow.has(h)?'Takiptesin':'Takip et'}</button><button class="pill" data-act="dm">Mesaj gönder</button></div>`}<div id="pe"></div><div class="tabs"><button data-act="tab1" class="${ptab?'':'on'}">Şarkılar</button><button data-act="tab2" class="${ptab?'on':''}">Paylaşımlar</button></div>${ptab?grid:list}`}
+function openPost(id){const p=posts.find(x=>x.id==id);if(!p)return;if(p.t==='vid'&&playing)toggle();
+ const m=p.src?(p.t==='vid'?`<video src="${p.src}" controls playsinline autoplay></video>`:`<img src="${p.src}" alt="">`):`<div class="big" style="${cv({id:p.id*13})}"></div>`;
+ $('#lb').innerHTML=`<div class="lbc"><div class="top"><span class="ti">${esc(p.u)}</span><button class="lk" data-act="lbx" aria-label="Kapat">✕</button></div>${m}<p class="bio" style="margin-top:12px">${esc(p.cap||'')}</p></div>`;$('#lb').style.display='block'}
+function act2(a){
+ if(a==='amode'){amode=amode==='su'?'li':'su';showAuth();return 1}
+ if(a==='auth'){doAuth();return 1}
+ if(a==='out'){SB.auth.signOut().then(()=>{stop();playing=false;cur=null;ME=null;songs=[];closeFull();ui();view='home';setNav();showAuth('li')});return 1}
+ if(a==='sblk'){ssub='blk';render();scrollTo(0,0);return 1}
+ if(a==='sback'){ssub='main';render();return 1}
+ if(a==='spro'){openProfile('sen');act2('edp');return 1}
+ if(a==='soon'){toast('Bu sayfa yakında eklenecek');return 1}
+ if(a==='mt1'||a==='mt2'||a==='mt3'){mtab=a==='mt3'?2:a==='mt2'?1:0;render();scrollTo(0,mtab===2?document.body.scrollHeight:0);return 1}
+ if(a==='rsend'){const x=$('#ri').value.trim();if(!x)return 1;if(Date.now()-rlast<1e4){toast('10 saniyede bir mesaj yazabilirsin');return 1}rlast=Date.now();room.push({u:'sen',x});render();scrollTo(0,document.body.scrollHeight);rtick();$('#ri').focus();return 1}
+ if(a==='back'){view='msg';render();scrollTo(0,0);return 1}
+ if(a==='blk'){blocked.add(mc);view='msg';render();scrollTo(0,0);toast('Engellendi');return 1}
+ if(a==='dm'){openChat(pu);return 1}
+ if(a==='send'){const x=$('#mi').value.trim();if(!x)return 1;const c=chats[mc];c.m.push({f:'sen',x});c.acc=1;render();scrollTo(0,document.body.scrollHeight);$('#mi').focus();return 1}
+ if(a==='tab1'||a==='tab2'){ptab=a==='tab2'?1:0;render();return 1}
+ if(a==='fol'){follow.has(pu)?follow.delete(pu):follow.add(pu);render();return 1}
+ if(a==='lbx'){$('#lb').style.display='none';$('#lb').innerHTML='';return 1}
+ if(a==='edp'){$('#pe').innerHTML=`<div class="fm"><label>Profil fotoğrafı<input type="file" id="pav" accept="image/*"></label><label>Biyografi<textarea id="pbio" rows="3" maxlength="150">${esc(users.sen.bio||'')}</textarea></label><button class="go" data-act="svp">Kaydet</button></div>`;return 1}
+ if(a==='svp'){const f=$('#pav').files[0],set=av=>{users.sen.bio=$('#pbio').value.trim();if(av)users.sen.av=av;render();toast('Profil güncellendi')};
+  if(f&&f.type.startsWith('image/')){const r=new FileReader();r.onload=()=>set(r.result);r.readAsDataURL(f)}else set('');return 1}
+ if(a==='addp'){$('#pe').innerHTML=`<div class="fm"><label>Fotoğraf veya video<input type="file" id="pmd" accept="image/*,video/*"></label><label>Açıklama<input type="text" id="pcp" maxlength="140"></label><div id="pm" role="alert" class="mt"></div><button class="go" data-act="sp">Paylaş</button></div>`;return 1}
+ if(a==='sp'){const f=$('#pmd').files[0];if(!f){$('#pm').textContent='Bir fotoğraf veya video seç.';return 1}
+  const vid=f.type.startsWith('video/');if(!vid&&!f.type.startsWith('image/')){$('#pm').textContent='Sadece fotoğraf veya video paylaşılabilir.';return 1}
+  const add=src=>{posts.push({id:Date.now()%1e9,u:'sen',t:vid?'vid':'img',src,cap:$('#pcp').value.trim()});ptab=1;render();toast('Paylaşıldı')};
+  if(vid)add(URL.createObjectURL(f));else{const r=new FileReader();r.onload=()=>add(r.result);r.readAsDataURL(f)}return 1}
+ return 0}
+let chats={'mert.ai':{acc:0,un:1,m:[{f:'mert.ai',x:'Şarkın çok güzel olmuş, tebrikler!'}]},'bulutlu':{acc:0,un:1,m:[{f:'bulutlu',x:'Beat’ini bir videoda kullanabilir miyim?'}]},'ilke_loop':{acc:0,un:1,m:[{f:'ilke_loop',x:'Selam! Kapak tasarımın çok hoş.'}]},'deniz.wav':{acc:1,un:0,m:[{f:'sen',x:'Merhaba, yeni şarkı için teşekkürler.'},{f:'deniz.wav',x:'Rica ederim, sevindim!'}]}},blocked=new Set(),mtab=0,mc='';
+const isMain=h=>follow.has(h)||chats[h].acc;
+function hb(){const n=!S.nmsg?0:Object.keys(chats).filter(h=>!blocked.has(h)&&isMain(h)).reduce((a,h)=>a+chats[h].un,0),b=$('#mb');b.textContent=n||'';b.style.display=n?'grid':'none'}
+function openChat(h){closeFull();if(!chats[h])chats[h]={acc:1,un:0,m:[]};mc=h;chats[h].un=0;view='chat';setNav();render();scrollTo(0,document.body.scrollHeight)}
+function renderMsg(){if(mtab===2){renderRoom();return}const ks=Object.keys(chats).filter(h=>!blocked.has(h)),main=ks.filter(isMain),fan=S.dm==='all'?ks.filter(h=>!isMain(h)):[],L=mtab?fan:main;
+ $('#main').innerHTML=`<h2>Mesajlar</h2><div class="tabs"><button data-act="mt1" class="${mtab?'':'on'}">Mesajlar</button><button data-act="mt2" class="${mtab?'on':''}">Hayran mesajları${fan.length?` (${fan.length})`:''}</button><button data-act="mt3">Genel sohbet</button></div>${mtab?'<p class="mt" style="margin:8px 0">Takip etmediğin kişilerden gelen mesajlar burada toplanır. Yanıtlarsan ya da takip edersen Mesajlar’a geçer.</p>':''}${L.length?L.map(h=>{const c=chats[h],l=c.m[c.m.length-1];return `<button class="row" data-chat="${h}" style="width:100%;text-align:left">${avh(h)}<div class="in" style="flex:1"><div class="ti">${esc(h)}</div><div class="mt" style="${c.un?'color:var(--tx);font-weight:600':''}">${esc(l?l.x:'')}</div></div>${c.un?'<i class="dot" style="background:var(--ac)"></i>':''}</button>`}).join(''):'<p class="empty">Burada mesaj yok.</p>'}`}
+function renderChat(){const h=mc,c=chats[h];
+ $('#main').innerHTML=`<div class="top" style="margin-top:8px"><button class="lk" data-act="back" aria-label="Geri">‹</button><button class="ti u" data-user="${h}" style="flex:1;text-align:center">${esc(h)}</button><button class="lk" data-act="blk" aria-label="Engelle" style="font-size:.85rem">Engelle</button></div>${isMain(h)?'':'<p class="mt" style="margin:10px 0">Bu kişiyi takip etmiyorsun. Yanıtlarsan sohbet Mesajlar’a taşınır.</p>'}<div class="bb">${c.m.length?c.m.map(m=>`<div class="b ${m.f==='sen'?'me':''}">${esc(m.x)}</div>`).join(''):'<p class="empty">İlk mesajı sen gönder.</p>'}</div><div id="cmp"><input type="text" id="mi" maxlength="500" placeholder="Mesaj yaz" aria-label="Mesaj"><button class="go" data-act="send">Gönder</button></div>`}
+document.addEventListener('keydown',e=>{if(e.key==='Enter'){if(e.target.id==='mi')act2('send');else if(e.target.id==='ri')act2('rsend')}});
+let S={priv:0,act:1,dm:'all',nmsg:1,nlike:1,nfol:1,theme:'auto',lang:(navigator.language||'tr').startsWith('tr')?'tr':'en'},ssub='main';
+try{Object.assign(S,JSON.parse(localStorage.getItem('yanki-s')||'{}'))}catch(e){}
+function sv_(){try{localStorage.setItem('yanki-s',JSON.stringify(S))}catch(e){}}
+function applyTheme(){const r=document.documentElement;S.theme==='auto'?r.removeAttribute('data-theme'):r.setAttribute('data-theme',S.theme)}
+applyTheme();
+document.addEventListener('change',e=>{const k=e.target.dataset&&e.target.dataset.sel;if(k){S[k]=e.target.value;sv_();if(k==='theme')applyTheme();if(k==='lang')applyLang();render()}});
+function setHTML(){
+ if(ssub==='blk'){const L=[...blocked];return `<div class="top"><button class="lk" data-act="sback" aria-label="Geri">‹</button><h2 style="font-size:1.25rem">Engellenenler</h2><span style="width:44px"></span></div>${L.length?L.map(h=>`<div class="row">${avh(h)}<div class="in" style="flex:1"><div class="ti">${esc(h)}</div></div><button class="pill" data-unb="${h}">Engeli kaldır</button></div>`).join(''):'<p class="empty">Kimseyi engellemedin.</p>'}`}
+ const sw=(k,t,d)=>`<div class="sr"><div class="in"><div class="ti">${t}</div><div class="mt">${d}</div></div><button class="sw${S[k]?' on':''}" role="switch" aria-checked="${S[k]?'true':'false'}" aria-label="${t}" data-set="${k}"></button></div>`;
+ const opt=(k,v,t)=>`<option value="${v}"${S[k]===v?' selected':''}>${t}</option>`;
+ const lnk=(a,t,d)=>`<button class="sr" data-act="${a}"><div class="in"><div class="ti">${t}</div>${d?`<div class="mt">${d}</div>`:''}</div><span class="chev">›</span></button>`;
+ return `<h2>Ayarlar</h2><div class="sec">Hesap</div>${lnk('spro','Profili düzenle','Fotoğraf ve biyografi')}
+ <div class="sec">Gizlilik</div>${sw('priv','Özel hesap','Paylaşımlarını sadece takipçilerin görür')}
+ <div class="sr"><div class="in"><div class="ti">Mesaj izni</div><div class="mt">Sana kimler mesaj gönderebilir</div></div><select data-sel="dm" aria-label="Mesaj izni">${opt('dm','all','Herkes')}${opt('dm','fol','Takip ettiklerim')}${opt('dm','none','Kimse')}</select></div>
+ ${sw('act','Etkinlik durumu','Çevrimiçi olduğunu başkaları görsün')}${lnk('sblk','Engellenenler',blocked.size+' kişi')}
+ <div class="sec">Bildirimler</div>${sw('nmsg','Mesajlar','Yeni mesaj geldiğinde')}${sw('nlike','Beğeniler','Şarkını biri beğendiğinde')}${sw('nfol','Yeni takipçiler','Biri seni takip ettiğinde')}
+ <div class="sec">Genel</div><div class="sr"><div class="in"><div class="ti">Tema</div></div><select data-sel="theme" aria-label="Tema">${opt('theme','auto','Sistem')}${opt('theme','light','Açık')}${opt('theme','dark','Koyu')}</select></div>
+ <div class="sr"><div class="in"><div class="ti">Dil</div></div><select data-sel="lang" aria-label="Dil">${opt('lang','tr','Türkçe')}${opt('lang','en','English')}</select></div>
+ <div class="sec">Destek</div>${lnk('soon','Topluluk kuralları')}${lnk('soon','Gizlilik politikası')}${lnk('soon','Kullanım koşulları')}${lnk('soon','Yardım ve geri bildirim')}
+ <div class="sr"><div class="in"><div class="ti">Sürüm</div></div><span class="mt">0.1 (test)</span></div>
+ ${lnk('out','Çıkış yap')}<button class="del" data-act="askdel">Hesabı sil</button><div id="dc"></div>`}
+const EN={'Yapay zekayla yapılan şarkılar, haftanın listeleriyle.':'AI-made songs, with the week’s charts.','Ayarlar':'Settings','Mesajlar':'Messages','Ana sayfa':'Home','Şarkı yükle':'Upload song','Profil':'Profile','Öne çıkanlar':'Featured','Sponsorlu':'Sponsored','Haftanın en çok dinlenenleri':'Most played this week','Haftanın en çok beğenilenleri':'Most liked this week','Yeni yüklenenler':'New uploads','Ses dosyası':'Audio file','Kapak fotoğrafı (isteğe bağlı)':'Cover photo (optional)','Şarkı adı':'Song title','Şarkı sözleri (isteğe bağlı)':'Lyrics (optional)','Hangi araçla yapıldı?':'Which tool made it?','Diğer':'Other','Boost (isteğe bağlı)':'Boost (optional)','Boost yok':'No boost','1 gün · 100 ₺':'1 day · ₺100','1 hafta · 550 ₺':'1 week · ₺550','1 ay · 1.500 ₺':'1 month · ₺1,500','Boostlu şarkılar ana sayfada “Öne çıkanlar” bölümünde, sponsorlu olarak gösterilir.':'Boosted songs appear on the home page under “Featured”, labeled as sponsored.','Bu şarkıyı paylaşma hakkım var ve yapay zeka aracının kurallarına uyuyor.':'I have the right to share this song and it follows the AI tool’s terms.','Yükle':'Upload','Bir ses dosyası seç.':'Choose an audio file.','Bu bir ses dosyası değil. MP3 veya WAV seç.':'This isn’t an audio file. Choose an MP3 or WAV.','Şarkıya bir ad ver.':'Give the song a title.','Paylaşma hakkını onaylaman gerekiyor.':'You need to confirm you have the right to share it.','Ödemeyi tamamla (test)':'Complete payment (test)','Yüklendi':'Uploaded','Yüklendi, boost aktif':'Uploaded, boost is active','Çalıyor':'Now playing','Sıradakiler':'Up next','Sözler':'Lyrics','Bu şarkı için söz eklenmemiş.':'No lyrics were added for this song.','şarkı':'songs','paylaşım':'posts','takipçi':'followers','Henüz biyografi yok.':'No bio yet.','Profili düzenle':'Edit profile','Paylaşım ekle':'Add post','Takip et':'Follow','Takiptesin':'Following','Mesaj gönder':'Send message','Şarkılar':'Songs','Paylaşımlar':'Posts','Henüz paylaşım yok.':'No posts yet.','Henüz şarkı yok.':'No songs yet.','Profil fotoğrafı':'Profile photo','Biyografi':'Bio','Kaydet':'Save','Fotoğraf veya video':'Photo or video','Açıklama':'Caption','Paylaş':'Share','Bir fotoğraf veya video seç.':'Choose a photo or video.','Sadece fotoğraf veya video paylaşılabilir.':'Only photos or videos can be shared.','Profil güncellendi':'Profile updated','Paylaşıldı':'Shared','Hayran mesajları':'Fan messages','Takip etmediğin kişilerden gelen mesajlar burada toplanır. Yanıtlarsan ya da takip edersen Mesajlar’a geçer.':'Messages from people you don’t follow are collected here. If you reply or follow them, they move to Messages.','Burada mesaj yok.':'No messages here.','Bu kişiyi takip etmiyorsun. Yanıtlarsan sohbet Mesajlar’a taşınır.':'You don’t follow this person. If you reply, the chat moves to Messages.','İlk mesajı sen gönder.':'Send the first message.','Gönder':'Send','Engelle':'Block','Engellendi':'Blocked','Engellenenler':'Blocked accounts','Engeli kaldır':'Unblock','Engel kaldırıldı':'Unblocked','Kimseyi engellemedin.':'You haven’t blocked anyone.','Hesap':'Account','Fotoğraf ve biyografi':'Photo and bio','Gizlilik':'Privacy','Özel hesap':'Private account','Paylaşımlarını sadece takipçilerin görür':'Only your followers see your posts','Mesaj izni':'Who can message you','Sana kimler mesaj gönderebilir':'Choose who can send you messages','Herkes':'Everyone','Takip ettiklerim':'People I follow','Kimse':'No one','Etkinlik durumu':'Activity status','Çevrimiçi olduğunu başkaları görsün':'Let others see when you’re online','Bildirimler':'Notifications','Yeni mesaj geldiğinde':'When you get a new message','Beğeniler':'Likes','Şarkını biri beğendiğinde':'When someone likes your song','Yeni takipçiler':'New followers','Biri seni takip ettiğinde':'When someone follows you','Genel':'General','Tema':'Theme','Sistem':'System','Açık':'Light','Koyu':'Dark','Dil':'Language','Destek':'Support','Topluluk kuralları':'Community guidelines','Gizlilik politikası':'Privacy policy','Kullanım koşulları':'Terms of use','Yardım ve geri bildirim':'Help and feedback','Sürüm':'Version','Hesabı sil':'Delete account','Beğenilerin ve yüklediğin tüm şarkılar kalıcı olarak silinecek. Bu geri alınamaz.':'Your likes and all songs you uploaded will be permanently deleted. This can’t be undone.','Evet, hesabımı sil':'Yes, delete my account','Vazgeç':'Cancel','Hesabın silindi':'Account deleted','Bu sayfa yakında eklenecek':'This page is coming soon','Mesaj yaz':'Write a message','Sözleri buraya yapıştır':'Paste lyrics here','Örn. Gece Yarısı Otobanı':'e.g. Midnight Highway','Beğen':'Like','Kapat':'Close','İlerleme':'Progress','Karışık çal':'Shuffle','Önceki':'Previous','Sonraki':'Next','Tekrar oynat':'Repeat','Oynat veya duraklat':'Play or pause','Geri':'Back','Sözleri kapat':'Close lyrics','Mesaj':'Message'};
+Object.assign(EN,{'Genel sohbet':'Global chat','Herkese açık sohbet. Herkes 10 saniyede bir mesaj yazabilir. Bu test sürümünde sohbeti sadece sen görüyorsun.':'Public chat. Everyone can post one message every 10 seconds. In this test version only you can see the chat.','Herkese yaz':'Write to everyone','10 saniyede bir mesaj yazabilirsin':'You can send one message every 10 seconds'});
+const DUR={'1 gün':'1 day','1 hafta':'1 week','1 ay':'1 month'};
+const RX=[[/dinleme/g,'plays'],[/^(\d+) sn$/,'$1 s'],[/^(\d+) kişi$/,'$1 people'],[/^Hayran mesajları \((\d+)\)$/,'Fan messages ($1)'],[/^Ödeme özeti: (.+) boost, (.+) ₺\. Bu test sürümünde ödeme alınmaz\.$/,(m,a,b)=>`Payment summary: ${DUR[a]||a} boost, ₺${b.replace('.',',')}. No payment is taken in this test version.`]];
+function tx(s){if(S.lang!=='en')return s;const m=s.match(/^(\s*)([\s\S]*?)(\s*)$/),k=m[2];if(!k)return s;if(EN[k])return m[1]+EN[k]+m[3];let o=k;for(const[r,v]of RX)o=o.replace(r,v);return m[1]+o+m[3]}
+function trNode(n,f){const own=n.__t!==undefined&&n.data===n.__t;if(own&&!f)return;const o=own?n.__o:n.data;n.__o=o;const out=tx(o);n.__t=out;if(n.data!==out)n.data=out}
+function trAttr(el,f){for(const a of ['placeholder','aria-label']){const v=el.getAttribute(a);if(v==null)continue;el.__a=el.__a||{};const r=el.__a[a],own=r&&v===r.t;if(own&&!f)continue;const o=own?r.o:v,out=tx(o);el.__a[a]={o,t:out};if(v!==out)el.setAttribute(a,out)}}
+function walk(n,f){if(n.nodeType===3){trNode(n,f);return}if(n.nodeType!==1||n.tagName==='SCRIPT'||n.tagName==='STYLE')return;trAttr(n,f);n.childNodes.forEach(c=>walk(c,f))}
+function applyLang(){document.documentElement.lang=S.lang;walk(document.body,true)}
+new MutationObserver(ms=>{for(const m of ms){if(m.type==='characterData')trNode(m.target);else if(m.type==='attributes')trAttr(m.target);else m.addedNodes.forEach(x=>walk(x))}}).observe(document.body,{childList:true,subtree:true,characterData:true,attributes:true,attributeFilter:['placeholder','aria-label']});
+applyLang();
+let room=[{u:'deniz.wav',x:'Selam herkese! Bugün yeni bir şarkı yükledim.'},{u:'ilke_loop',x:'Siz hangi araçla üretiyorsunuz, Suno mu Udio mu?'},{u:'mert.ai',x:'Ben Suno kullanıyorum, sözleri kendim yazıyorum.'},{u:'bulutlu',x:'Hafta sonu için lo-fi önerisi olan var mı?'}],rlast=0;
+function renderRoom(){const n=Object.keys(chats).filter(h=>!blocked.has(h)&&!isMain(h)).length;
+ $('#main').innerHTML=`<h2>Mesajlar</h2><div class="tabs"><button data-act="mt1">Mesajlar</button><button data-act="mt2">Hayran mesajları${n&&S.dm==='all'?` (${n})`:''}</button><button data-act="mt3" class="on">Genel sohbet</button></div><p class="mt" style="margin:8px 0">Herkese açık sohbet. Herkes 10 saniyede bir mesaj yazabilir. Bu test sürümünde sohbeti sadece sen görüyorsun.</p><div class="bb">${room.filter(m=>!blocked.has(m.u)).map(m=>`<div class="b ${m.u==='sen'?'me':''}"><div class="mt" style="${m.u==='sen'?'color:inherit;opacity:.8':''}"><span class="u" data-user="${m.u}">${esc(m.u)}</span></div>${esc(m.x)}</div>`).join('')}</div><div id="cmp"><input type="text" id="ri" maxlength="200" placeholder="Herkese yaz" aria-label="Mesaj"><button class="go" id="rb" data-act="rsend">Gönder</button></div>`;rtick()}
+function rtick(){const b=$('#rb');if(!b)return;const r=Math.ceil(10-(Date.now()-rlast)/1000),t=r>0?r+' sn':'Gönder';b.disabled=r>0;if(b.textContent!==t&&b.textContent!==tx(t))b.textContent=t}
+setInterval(rtick,500);
+const SB=supabase.createClient('https://kuprruzewqrptrxbfnbs.supabase.co','sb_publishable_SMKkfOgozhI3JcHYSQrtsQ_ive7LRen');
+let ME=null,amode='li',nid=1;const idmap=new Map();
+function dn(h){return h==='sen'&&ME?ME.username:h}
+function showAuth(m){if(m)amode=m;const su=amode==='su';const a=$('#auth');a.style.display='block';
+ a.innerHTML=`<div class="authc"><h1>Doredor<span>.</span></h1><p class="sub">Yapay zekayla yapılan şarkılar, haftanın listeleriyle.</p><div class="fm"><label>E-posta<input type="email" id="ae" autocomplete="email" inputmode="email"></label>${su?'<label>Kullanıcı adı<input type="text" id="au" maxlength="20" autocapitalize="none" placeholder="ornek_kullanici"></label>':''}<label>Şifre<input type="password" id="ap" autocomplete="${su?'new-password':'current-password'}"></label><div id="aerr" role="alert" class="mt" style="color:var(--ac)"></div><button class="go" data-act="auth">${su?'Hesap oluştur':'Giriş yap'}</button><button class="pill" data-act="amode">${su?'Zaten hesabın var mı? Giriş yap':'Hesabın yok mu? Kaydol'}</button></div></div>`}
+async function doAuth(){const e=$('#ae').value.trim(),p=$('#ap').value,er=$('#aerr');er.textContent='';
+ if(!e||!p){er.textContent='E-posta ve şifre gerekli.';return}
+ if(amode==='su'){const u=($('#au').value||'').trim().toLowerCase();
+  if(!/^[a-z0-9_.]{3,20}$/.test(u)){er.textContent='Kullanıcı adı 3-20 karakter olmalı: harf, rakam, _ veya .';return}
+  if(p.length<6){er.textContent='Şifre en az 6 karakter olmalı.';return}
+  const {data,error}=await SB.auth.signUp({email:e,password:p,options:{data:{username:u}}});
+  if(error){const m=error.message||'';er.textContent=/already/i.test(m)?'Bu e-posta zaten kayıtlı.':/database error/i.test(m)?'Bu kullanıcı adı alınmış olabilir, başka bir tane dene.':m;return}
+  if(!data.session){er.textContent='Hesap oluşturuldu. E-postana gelen bağlantıya tıkla, sonra giriş yap.';amode='li';return}
+  await enter(data.user)
+ }else{const {data,error}=await SB.auth.signInWithPassword({email:e,password:p});if(error){er.textContent='E-posta veya şifre hatalı.';return}await enter(data.user)}}
+async function enter(u){const {data:p}=await SB.from('profiles').select('id,username').eq('id',u.id).maybeSingle();
+ ME={id:u.id,username:p?p.username:'kullanici'};$('#auth').style.display='none';$('#auth').innerHTML='';view='home';setNav();await loadSongs();render();scrollTo(0,0)}
+async function boot(){try{const {data}=await SB.auth.getSession();if(data.session)await enter(data.session.user);else showAuth('li')}catch(e){showAuth('li')}}
+async function loadSongs(){const [a,b]=await Promise.all([SB.from('song_stats').select('*').order('created_at',{ascending:false}).limit(300),SB.from('likes').select('song_id,created_at').eq('user_id',ME.id)]);
+ if(a.error){toast('Şarkılar yüklenemedi');return}
+ const mine=new Map((b.data||[]).map(x=>[x.song_id,Date.parse(x.created_at)])),wk=Date.now()-6048e5;liked=new Set();
+ songs=a.data.map(s=>{if(!idmap.has(s.id))idmap.set(s.id,nid++);const id=idmap.get(s.id),lk=mine.has(s.id);if(lk)liked.add(id);
+  return{id,sid:s.id,t:s.title,a:s.user_id===ME.id?'sen':s.artist,ai:s.ai_tool,p:+s.plays_week,l:Math.max(0,+s.likes_week-(lk&&mine.get(s.id)>wk?1:0)),d:0,ly:s.lyrics||'',bo:s.boost_until?Date.parse(s.boost_until):0,img:s.cover_url||'',src:s.audio_url,mine:s.user_id===ME.id}});
+ if(cur)cur=songs.find(x=>x.id===cur.id)||cur}
+async function likeDb(id){const s=songs.find(x=>x.id===id);if(!s||!ME)return;
+ if(liked.has(id))await SB.from('likes').insert({song_id:s.sid,user_id:ME.id});else await SB.from('likes').delete().eq('song_id',s.sid).eq('user_id',ME.id)}
+function playDb(s){if(ME&&s.sid)SB.from('plays').insert({song_id:s.sid,user_id:ME.id}).then(()=>{},()=>{})}
+Object.assign(EN,{'E-posta':'Email','Kullanıcı adı':'Username','Şifre':'Password','Hesap oluştur':'Create account','Giriş yap':'Log in','Zaten hesabın var mı? Giriş yap':'Already have an account? Log in','Hesabın yok mu? Kaydol':'No account? Sign up','E-posta ve şifre gerekli.':'Email and password are required.','Kullanıcı adı 3-20 karakter olmalı: harf, rakam, _ veya .':'Username must be 3-20 characters: letters, numbers, _ or .','Şifre en az 6 karakter olmalı.':'Password must be at least 6 characters.','Bu e-posta zaten kayıtlı.':'This email is already registered.','Bu kullanıcı adı alınmış olabilir, başka bir tane dene.':'This username may be taken, try another.','Hesap oluşturuldu. E-postana gelen bağlantıya tıkla, sonra giriş yap.':'Account created. Click the link in your email, then log in.','E-posta veya şifre hatalı.':'Wrong email or password.','Çıkış yap':'Log out','Yükleniyor...':'Uploading...','Dosya çok büyük (en fazla 15 MB).':'File too large (max 15 MB).','Şarkılar yüklenemedi':'Couldn’t load songs'});
+RX.push([/^Yükleme başarısız: (.*)$/,'Upload failed: $1'],[/^Hesap silinemedi: (.*)$/,'Couldn’t delete account: $1']);
+const esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+['touchstart','touchmove','wheel','pointerdown'].forEach(v=>document.addEventListener(v,e=>{if(e.target.closest&&e.target.closest('#lyb'))lyHold=Date.now()},{passive:true}));
+const mm=s=>Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2,'0');
+const dur=()=>cur?(cur.src?(aud.duration||0):cur.d):0;
+function nextList(){const i=songs.findIndex(x=>x.id==cur.id);let r=songs.slice(i+1).concat(songs.slice(0,i));if(shuf)r=r.map(x=>[Math.sin(x.id*9+cur.id),x]).sort((a,b)=>a[0]-b[0]).map(x=>x[1]);return r}
+function next(){const r=nextList();if(r.length)play(r[0].id,true)}
+function prev(){if(t>3){seekTo(0);return}const i=songs.findIndex(x=>x.id==cur.id);play(songs[(i-1+songs.length)%songs.length].id,true)}
+function seekTo(s){t=s;if(cur.src)aud.currentTime=s;ui()}
+function end(){clearInterval(timer);t=0;const i=songs.findIndex(x=>x.id==cur.id);if(rep==2)play(cur.id,true);else if(rep==1||i<songs.length-1)next();else{playing=false;ui()}}
+function uiFull(d){const s=$('#sk');if(!s||!cur)return;if(!drag)s.value=d?Math.min(1000,t/d*1000):0;$('#tc').textContent=mm(t);$('#td').textContent=mm(d);const b=$('#pp2');if(b)b.textContent=playing?'❚❚':'▶';
+ const ly=$('#lyb');if(ly&&d){const mx=ly.scrollHeight-ly.clientHeight,tg=Math.min(1,t/d)*mx;
+  if(Date.now()-lyHold<2500){lyDirty=true}else{if(lyDirty){lyOff=ly.scrollTop-tg;lyDirty=false}ly.scrollTop=Math.max(0,Math.min(mx,tg+lyOff))}}}
+function renderFull(){const f=$('#full');if(!cur||f.style.display!=='block')return;lyOff=0;lyDirty=false;
+ f.innerHTML=`<div class="top"><button class="lk" data-act="close" aria-label="Kapat">⌄</button><span class="mt">Çalıyor</span><span style="width:44px"></span></div><div class="big" style="${cv(cur)}"></div><h2>${cur.t}</h2><p class="sub" style="text-align:center;margin:4px 0 14px"><span class="u" data-user="${cur.a}">${cur.a}</span> · ${cur.ai}</p><input type="range" id="sk" min="0" max="1000" value="0" aria-label="İlerleme"><div class="tm"><span id="tc">0:00</span><span id="td">0:00</span></div><div class="ctl"><button data-act="shuf" class="${shuf?'on':''}" aria-label="Karışık çal">⇄</button><button data-act="prev" aria-label="Önceki">⏮&#xFE0E;</button><button class="main" data-act="pp" id="pp2" aria-label="Oynat veya duraklat">${playing?'❚❚':'▶'}</button><button data-act="next" aria-label="Sonraki">⏭&#xFE0E;</button><button data-act="rep" class="${rep?'on':''}" aria-label="Tekrar oynat">${rep==2?'↻¹':'↻'}</button></div><div style="text-align:center;margin-top:12px"><button class="pill${lyOpen?' on':''}" data-act="ly">Sözler</button></div><h2 style="font-size:1.1rem;margin-top:18px">Sıradakiler</h2>${nextList().slice(0,6).map(s=>row(s,0)).join('')}${lyOpen?`<div id="lyp"><div class="lyh"><span class="mt">Sözler</span><button class="lk" data-act="ly" aria-label="Sözleri kapat">⌄</button></div><div id="lyb"><div class="lyt">${cur.ly?esc(cur.ly):'Bu şarkı için söz eklenmemiş.'}</div></div></div>`:''}`;ui()}
+function openFull(){if(!cur)return;$('#full').style.display='block';document.body.style.overflow='hidden';renderFull()}
+function closeFull(){const f=$('#full');f.style.display='none';f.innerHTML='';document.body.style.overflow=''}
+async function delAcc(){try{stop();playing=false;
+ for(const b of ['audio','covers','avatars','posts']){const {data}=await SB.storage.from(b).list(ME.id,{limit:1000});if(data&&data.length)await SB.storage.from(b).remove(data.map(x=>ME.id+'/'+x.name))}
+ const {error}=await SB.rpc('delete_my_account');if(error)throw error;
+ await SB.auth.signOut();ME=null;songs=[];liked=new Set();cur=null;closeFull();ui();view='home';setNav();showAuth('su');toast('Hesabın silindi')
+ }catch(e){toast('Hesap silinemedi: '+(e.message||e))}}
+function act(a){if(act2(a))return;if(a==='close')closeFull();else if(a==='pp')toggle();else if(a==='next')next();else if(a==='prev')prev();
+ else if(a==='ly'){lyOpen=!lyOpen;renderFull()}else if(a==='shuf'){shuf=!shuf;renderFull()}else if(a==='rep'){rep=(rep+1)%3;renderFull()}
+ else if(a==='askdel')$('#dc').innerHTML=`<p class="empty">Beğenilerin ve yüklediğin tüm şarkılar kalıcı olarak silinecek. Bu geri alınamaz.</p><button class="del" data-act="del">Evet, hesabımı sil</button><button class="del" style="border-color:var(--line);color:var(--mut)" data-act="no">Vazgeç</button>`;
+ else if(a==='no')$('#dc').innerHTML='';else if(a==='del')delAcc();else if(a==='pay'){up.ok=true;up({preventDefault(){}})}}
+document.addEventListener('input',e=>{if(e.target.id==='sk'&&cur){drag=true;seekTo(e.target.value/1000*dur())}});
+document.addEventListener('change',e=>{if(e.target.id==='sk')drag=false});
+function toast(x){const e=$('#toast');e.textContent=x;e.style.display='block';setTimeout(()=>e.style.display='none',2500)}
+async function up(e){e.preventDefault();const f=$('#file').files[0],ti=$('#ttl').value.trim(),msg=$('#msg');
+ if(!f){msg.textContent='Bir ses dosyası seç.';return}
+ if(!f.type.startsWith('audio/')){msg.textContent='Bu bir ses dosyası değil. MP3 veya WAV seç.';return}
+ if(f.size>15728640){msg.textContent='Dosya çok büyük (en fazla 15 MB).';return}
+ if(!ti){msg.textContent='Şarkıya bir ad ver.';return}
+ if(!$('#rt').checked){msg.textContent='Paylaşma hakkını onaylaman gerekiyor.';return}
+ const btn=$('#f button[type=submit]');btn.disabled=true;msg.textContent='Yükleniyor...';
+ try{const ext=(f.name.split('.').pop()||'mp3').toLowerCase().replace(/[^a-z0-9]/g,'').slice(0,5)||'mp3',id=crypto.randomUUID(),ap=ME.id+'/'+id+'.'+ext;
+  let r=await SB.storage.from('audio').upload(ap,f,{contentType:f.type});if(r.error)throw r.error;
+  const audio_url=SB.storage.from('audio').getPublicUrl(ap).data.publicUrl;let cover_url=null;
+  const im=$('#img').files[0];
+  if(im&&/^image\/(jpeg|png|webp)$/.test(im.type)&&im.size<=5242880){const cp=ME.id+'/'+id+'.'+im.type.split('/')[1];r=await SB.storage.from('covers').upload(cp,im,{contentType:im.type});if(r.error)throw r.error;cover_url=SB.storage.from('covers').getPublicUrl(cp).data.publicUrl}
+  r=await SB.from('songs').insert({user_id:ME.id,title:ti,ai_tool:$('#tool').value,audio_url,cover_url,lyrics:$('#lyr').value.trim()});if(r.error)throw r.error;
+  await loadSongs();view='home';setNav();render();toast('Yüklendi')
+ }catch(err){msg.textContent='Yükleme başarısız: '+(err.message||err);btn.disabled=false}}
+function setNav(){document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b.dataset.view===view&&(view!=='prof'||pu==='sen')))}
+document.addEventListener('click',e=>{
+ const p=e.target.closest('[data-play]'),l=e.target.closest('[data-like]'),n=e.target.closest('[data-view]');
+ const ac=e.target.closest('[data-act]');
+ if(ac)act(ac.dataset.act);
+ else if(e.target.closest('#mini')&&!e.target.closest('#pp'))openFull();
+ else if(e.target.closest('[data-user]'))openProfile(e.target.closest('[data-user]').dataset.user);
+ else if(e.target.closest('[data-set]')){const k=e.target.closest('[data-set]').dataset.set;S[k]=S[k]?0:1;sv_();render()}
+ else if(e.target.closest('[data-unb]')){blocked.delete(e.target.closest('[data-unb]').dataset.unb);render();toast('Engel kaldırıldı')}
+ else if(e.target.closest('[data-chat]'))openChat(e.target.closest('[data-chat]').dataset.chat);
+ else if(e.target.closest('[data-post]'))openPost(e.target.closest('[data-post]').dataset.post);
+ else if(p)play(+p.dataset.play);
+ else if(l){const id=+l.dataset.like;liked.has(id)?liked.delete(id):liked.add(id);
+  likeDb(id);render();renderFull()}
+ else if(n){view=n.dataset.view;if(view==='prof'){pu='sen';ptab=0}if(view==='set')ssub='main';setNav();render();scrollTo(0,0)}});
+$('#pp').onclick=toggle;
+render();
+boot();
+</script>
+</body>
+</html>
