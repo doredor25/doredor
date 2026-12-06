@@ -162,3 +162,7 @@ begin
     execute 'alter publication supabase_realtime add table public.messages';
   end if;
 end $$;
+
+-- Explicit grants; row-level security remains the enforcement boundary.
+grant select on public.profiles, public.follows, public.song_feedback, public.profile_posts to anon, authenticated;
+grant select, insert, update, delete on public.follows, public.song_feedback, public.messages, public.profile_posts, public.boost_campaigns to authenticated;
