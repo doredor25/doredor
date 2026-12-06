@@ -1,5 +1,55 @@
-const C='doredor-v10',F=['./','index.html','manifest.webmanifest','icon-192.png','icon-512.png'];
-self.addEventListener('install',e=>{e.waitUntil(caches.open(C).then(c=>c.addAll(F)).then(()=>self.skipWaiting()))});
-self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==C).map(x=>caches.delete(x)))).then(()=>self.clients.claim()))});
-self.addEventListener('fetch',e=>{const r=e.request;if(r.method!=='GET'||new URL(r.url).origin!==location.origin)return;
- e.respondWith(fetch(r).then(res=>{const cp=res.clone();caches.open(C).then(c=>c.put(r,cp));return res}).catch(()=>caches.match(r).then(m=>m||caches.match('index.html'))))});
+const CACHE_NAME = 'doredor-v11';
+const APP_SHELL = [
+  './',
+  './index.html',
+  './manifest.webmanifest',
+  './icon-192.png',
+  './icon-512.png',
+  './icon-maskable-512.png'
+];
+const API_PATH = /\/(?:rest\/v1|auth\/v1|storage\/v1|realtime\/v1|functions\/v1)(?:\/|$)/i;
+const MEDIA_PATH = /\.(?:mp3|m4a|aac|wav|wave|ogg|oga|flac|mp4|m4v|webm|mov|m3u8|mpd)$/i;
+
+self.addEventListener('install', event => {
+  event.waitUntil(
+    caches.open(CACHE_NAME)
+      .then(cache => cache.addAll(APP_SHELL))
+      .then(() => self.skipWaiting())
+  );
+});
+
+self.addEventListener('activate', event => {
+  event.waitUntil(
+    caches.keys()
+      .then(keys => Promise.all(
+        keys.filter(key => key !== CACHE_NAME).map(key => caches.delete(key))
+      ))
+      .then(() => self.clients.claim())
+  );
+});
+
+self.addEventListener('fetch', event => {
+  const request = event.request;
+  if (request.method !== 'GET') return;
+
+  const url = new URL(request.url);
+  if (url.origin !== self.location.origin) return;
+  if (API_PATH.test(url.pathname)) return;
+  if (MEDIA_PATH.test(url.pathname)) return;
+  if (request.destination === 'audio' || request.destination === 'video') return;
+
+  event.respondWith(
+    fetch(request).then(response => {
+      if (response.ok && response.type === 'basic') {
+        const contentType = response.headers.get('content-type') || '';
+        if (!/^(?:audio|video)\//i.test(contentType)) {
+          const copy = response.clone();
+          caches.open(CACHE_NAME).then(cache => cache.put(request, copy));
+        }
+      }
+      return response;
+    }).catch(() =>
+      caches.match(request).then(cached => cached || caches.match('./index.html'))
+    )
+  );
+});
