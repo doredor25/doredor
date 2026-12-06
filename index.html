@@ -123,9 +123,10 @@
   let sb = null;
   try { if (window.supabase?.createClient) sb = window.supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY); } catch(err) { console.warn('Supabase başlatılamadı',err); }
   let currentUser = null, profile = null, songs = [], users = [...DEMO_USERS], currentSong = null, playing = false, currentView = 'home', activeProfile = null, chatTarget = null;
-  let liked = new Set(), following = new Set(), disliked = new Set(), localMessages = {}, localPosts = [], localSongs = [], searchTerm = '', selectedGenre = '', messageTab = 'chats', reelIndex = 0, reelStartedAt = 0, reelDuration = 30, reelTimer = null, localRequests = [], localGlobalMessages = [], toastTimer = null, boostTarget = {type:'profile',id:''}, messageChannel = null, followers = new Set(); const preferences=storage.get('preferences',{autoplay:false,notifications:true,reduceMotion:false,dataSaver:false});
+  let liked = new Set(), following = new Set(), disliked = new Set(), localMessages = {}, localPosts = [], localSongs = [], searchTerm = '', selectedGenre = '', messageTab = 'chats', reelIndex = 0, reelStartedAt = 0, reelDuration = 30, reelTimer = null, localRequests = [], localGlobalMessages = [], toastTimer = null, boostTarget = {type:'profile',id:''}, messageChannel = null, followers = new Set();
   const audio = $('#audio');
   const storage = {get(k,fallback){try{return JSON.parse(localStorage.getItem('doredor:'+k)) ?? fallback}catch{return fallback}},set(k,v){try{localStorage.setItem('doredor:'+k,JSON.stringify(v))}catch{}}};
+  const preferences=storage.get('preferences',{autoplay:false,notifications:true,reduceMotion:false,dataSaver:false});
   liked = new Set(storage.get('likes',[])); following = new Set(storage.get('follows',[])); disliked = new Set(storage.get('dislikes',[])); localMessages = storage.get('messages',{}); localPosts = storage.get('posts',[]); localSongs = storage.get('localSongs',[]); localRequests=storage.get('messageRequests',[]);localGlobalMessages=storage.get('globalMessages',[]);
   const fmt = n => Intl.NumberFormat('tr-TR',{notation:n>=10000?'compact':'standard',maximumFractionDigits:1}).format(Number(n)||0);
   const initials = name => (String(name||'D').trim()[0]||'D').toUpperCase();
