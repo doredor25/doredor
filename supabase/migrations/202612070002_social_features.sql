@@ -77,6 +77,20 @@ alter table public.messages enable row level security;
 drop policy if exists "messages_read_participants_or_global" on public.messages;
 create policy "messages_read_participants_or_global" on public.messages for select to authenticated
 using (room = 'global' or sender_id = auth.uid() or recipient_id = auth.uid());
+create or replace function public.doredor_has_accepted_conversation(a uuid, b uuid)
+returns boolean language sql stable security definer
+set search_path = public
+set row_security = off
+as $
+  select exists (
+    select 1 from public.messages m
+     where m.room = 'direct' and m.status = 'accepted'
+       and ((m.sender_id = a and m.recipient_id = b)
+         or (m.sender_id = b and m.recipient_id = a))
+  );
+$;
+grant execute on function public.doredor_has_accepted_conversation(uuid,uuid) to authenticated;
+
 drop policy if exists "messages_insert_own" on public.messages;
 create policy "messages_insert_own" on public.messages for insert to authenticated
 with check (
@@ -86,9 +100,10 @@ with check (
     or
     (room = 'direct' and recipient_id is not null and (
       status = 'pending'
-      or (status = 'accepted' and exists (
-        select 1 from public.follows f
-         where f.follower_id = recipient_id and f.following_id = sender_id
+      or (status = 'accepted' and (
+        exists (select 1 from public.follows f
+                 where f.follower_id = recipient_id and f.following_id = sender_id)
+        or public.doredor_has_accepted_conversation(sender_id, recipient_id)
       ))
     ))
   )
