@@ -131,7 +131,15 @@ button:disabled{opacity:.5;cursor:default}
 @media (prefers-reduced-motion:no-preference){.row,.cd{transition:opacity .2s}}
 </style>
 </head>
-<body>
+<script>
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('./service-worker.js')
+      .then(reg => console.log('Doredor PWA aktif:', reg.scope))
+      .catch(err => console.error('PWA hatası:', err));
+  });
+}
+</script><body>
 <header class="hd"><button class="hb" data-view="set" aria-label="Ayarlar">⚙&#xFE0E;</button><h1>Doredor<span>.</span></h1><button class="hb" data-view="msg" aria-label="Mesajlar"><svg viewBox="0 0 24 24"><path d="M22 3L2 11l7 3 3 7 10-18zM9 14L22 3"/></svg><span class="bd" id="mb" style="display:none"></span></button></header>
 <p class="sub">Yapay zekayla yapılan şarkılar, haftanın listeleriyle.</p>
 <main id="main"></main>
