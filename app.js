@@ -47,22 +47,22 @@
   const GENRE_SYMBOLS={"Pop":"✦","Türkçe Pop":"♫","Rap":"♬","Hip-Hop":"◈","Trap":"▰","Drill":"◆","Arabesk":"♩","Damar":"❧","Fantezi":"✧","Türk Halk Müziği":"♬","Türk Sanat Müziği":"❖","Anadolu Rock":"♬","Rock":"⚡","Alternatif Rock":"◉","Metal":"✹","Punk":"✕","Elektronik":"⌁","House":"⌂","Techno":"▥","Trance":"✧","R&B":"♡","Soul":"♥","Jazz":"♬","Blues":"♪","Lo-fi":"☾","Indie":"✳","Akustik":"♩","Folk":"❀","Klasik":"♜","Film / Oyun Müzikleri":"✧","Reggae":"☀","Latin":"✺","Afrobeat":"◉","Ambient":"☁","Chill":"☾","Diğer":"♫","Rap / Hip-hop":"♬","R&B / Soul":"♡","Jazz / Blues":"♬","Indie / Alternatif":"✳","Akustik / Folk":"♩"};
   const genreGradient=s=>{const a=GENRE_COLORS[s.genre]||GENRE_COLORS["Diğer"],seed=String(s.id||s.title||"D").split("").reduce((n,x)=>n+x.charCodeAt(0),0);return `background:radial-gradient(circle at ${20+seed%60}% ${20+seed%50}%,#ffffff55,transparent 24%),linear-gradient(${115+seed%90}deg,${a[0]},${a[1]})`;};
   // Kurgusal demo kataloğu: gerçek kullanıcı veya yayınlanmış şarkı değildir.
-  const DEMO_AUDIO=['https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3','https://www.soundhelix.com/examples/mp3/SoundHelix-Song-2.mp3','https://www.soundhelix.com/examples/mp3/SoundHelix-Song-3.mp3'];
+  // Demo metadata only: no fabricated or third-party audio files are attached.
   const DEMO_SONGS=[
-    {id:'demo-1',title:'Gece Yarısı',artist:'deniz.wav',genre:'Indie',plays:2840,likes_count:328,duration:197,tool:'Suno',audio_url:DEMO_AUDIO[0],is_demo:true},
-    {id:'demo-2',title:'Kırık Saatler',artist:'aylin.ses',genre:'Arabesk',plays:2630,likes_count:304,duration:214,tool:'Udio',audio_url:DEMO_AUDIO[1],is_demo:true},
-    {id:'demo-3',title:'Sokak Lambaları',artist:'kaan_beats',genre:'Rap',plays:2310,likes_count:286,duration:188,tool:'Suno',audio_url:DEMO_AUDIO[2],is_demo:true},
-    {id:'demo-4',title:'Lavanta Rüyası',artist:'ilke_loop',genre:'Lo-fi',plays:2160,likes_count:291,duration:183,tool:'Udio',audio_url:DEMO_AUDIO[0],is_demo:true},
-    {id:'demo-5',title:'Son Bir Dans',artist:'ece.mp3',genre:'Türkçe Pop',plays:1980,likes_count:260,duration:204,tool:'Suno',audio_url:DEMO_AUDIO[1],is_demo:true},
-    {id:'demo-6',title:'Kül ve Ateş',artist:'mert.ai',genre:'Damar',plays:1780,likes_count:246,duration:211,tool:'Suno',audio_url:DEMO_AUDIO[2],is_demo:true},
-    {id:'demo-7',title:'Boğazda Akşam',artist:'sude.wav',genre:'Jazz',plays:1620,likes_count:221,duration:205,tool:'Udio',audio_url:DEMO_AUDIO[0],is_demo:true},
-    {id:'demo-8',title:'Yol Uzun',artist:'baran.music',genre:'Anadolu Rock',plays:1490,likes_count:203,duration:223,tool:'Suno',audio_url:DEMO_AUDIO[1],is_demo:true},
-    {id:'demo-9',title:'Neon Kalp',artist:'mert.ai',genre:'Elektronik',plays:1380,likes_count:192,duration:211,tool:'Udio',audio_url:DEMO_AUDIO[2],is_demo:true},
-    {id:'demo-10',title:'Bir Şans Daha',artist:'aylin.ses',genre:'Fantezi',plays:1320,likes_count:184,duration:218,tool:'Suno',audio_url:DEMO_AUDIO[0],is_demo:true},
-    {id:'demo-11',title:'Gece Vardiyası',artist:'kaan_beats',genre:'Drill',plays:1180,likes_count:166,duration:225,tool:'Suno',audio_url:DEMO_AUDIO[1],is_demo:true},
-    {id:'demo-12',title:'Yağmurdan Sonra',artist:'sude.wav',genre:'Akustik',plays:980,likes_count:152,duration:190,tool:'Udio',audio_url:DEMO_AUDIO[2],is_demo:true},
-    {id:'demo-13',title:'Karanlıkta Dans',artist:'baran.music',genre:'Trap',plays:860,likes_count:130,duration:225,tool:'Suno',audio_url:DEMO_AUDIO[0],is_demo:true},
-    {id:'demo-14',title:'Gönül Defteri',artist:'ece.mp3',genre:'Türk Sanat Müziği',plays:740,likes_count:118,duration:232,tool:'Udio',audio_url:DEMO_AUDIO[1],is_demo:true}
+    {id:'demo-1',title:'Gece Yarısı',artist:'deniz.wav',genre:'Indie',plays:2840,likes_count:328,duration:197,tool:'Suno',is_demo:true},
+    {id:'demo-2',title:'Kırık Saatler',artist:'aylin.ses',genre:'Arabesk',plays:2630,likes_count:304,duration:214,tool:'Udio',is_demo:true},
+    {id:'demo-3',title:'Sokak Lambaları',artist:'kaan_beats',genre:'Rap',plays:2310,likes_count:286,duration:188,tool:'Suno',is_demo:true},
+    {id:'demo-4',title:'Lavanta Rüyası',artist:'ilke_loop',genre:'Lo-fi',plays:2160,likes_count:291,duration:183,tool:'Udio',is_demo:true},
+    {id:'demo-5',title:'Son Bir Dans',artist:'ece.mp3',genre:'Türkçe Pop',plays:1980,likes_count:260,duration:204,tool:'Suno',is_demo:true},
+    {id:'demo-6',title:'Kül ve Ateş',artist:'mert.ai',genre:'Damar',plays:1780,likes_count:246,duration:211,tool:'Suno',is_demo:true},
+    {id:'demo-7',title:'Boğazda Akşam',artist:'sude.wav',genre:'Jazz',plays:1620,likes_count:221,duration:205,tool:'Udio',is_demo:true},
+    {id:'demo-8',title:'Yol Uzun',artist:'baran.music',genre:'Anadolu Rock',plays:1490,likes_count:203,duration:223,tool:'Suno',is_demo:true},
+    {id:'demo-9',title:'Neon Kalp',artist:'mert.ai',genre:'Elektronik',plays:1380,likes_count:192,duration:211,tool:'Udio',is_demo:true},
+    {id:'demo-10',title:'Bir Şans Daha',artist:'aylin.ses',genre:'Fantezi',plays:1320,likes_count:184,duration:218,tool:'Suno',is_demo:true},
+    {id:'demo-11',title:'Gece Vardiyası',artist:'kaan_beats',genre:'Drill',plays:1180,likes_count:166,duration:225,tool:'Suno',is_demo:true},
+    {id:'demo-12',title:'Yağmurdan Sonra',artist:'sude.wav',genre:'Akustik',plays:980,likes_count:152,duration:190,tool:'Udio',is_demo:true},
+    {id:'demo-13',title:'Karanlıkta Dans',artist:'baran.music',genre:'Trap',plays:860,likes_count:130,duration:225,tool:'Suno',is_demo:true},
+    {id:'demo-14',title:'Gönül Defteri',artist:'ece.mp3',genre:'Türk Sanat Müziği',plays:740,likes_count:118,duration:232,tool:'Udio',is_demo:true}
   ];
   const DEMO_USERS=[
     {username:'deniz.wav',bio:'Gece sürüşleri için indie ve alternatif sesler.',followers:1280,is_demo:true},
