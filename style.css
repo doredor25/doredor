@@ -251,3 +251,61 @@ body{
   background:rgba(27,21,43,.96)!important;
  }
 }
+
+/* DOREDOR — FROSTED GLASS THEME */
+:root {
+  --glass-bg: rgba(255,255,255,.065);
+  --glass-border: rgba(255,255,255,.14);
+  --glass-blur: blur(22px) saturate(160%);
+}
+
+/* Main navigation */
+.topbar,
+.bottom-nav {
+  background: rgba(17,14,27,.72) !important;
+  -webkit-backdrop-filter: var(--glass-blur);
+  backdrop-filter: var(--glass-blur);
+  border-color: var(--glass-border) !important;
+}
+
+.bottom-nav {
+  box-shadow: 0 12px 40px rgba(0,0,0,.38);
+}
+
+/* Music player and content surfaces */
+.player,
+.song-card,
+.side-card,
+.settings-group,
+.chat-item {
+  background-color: var(--glass-bg);
+  -webkit-backdrop-filter: var(--glass-blur);
+  backdrop-filter: var(--glass-blur);
+  border: 1px solid var(--glass-border);
+}
+
+/* Dialogs and overlays */
+.modal {
+  background: rgba(25,19,39,.86);
+  -webkit-backdrop-filter: blur(30px) saturate(160%);
+  backdrop-filter: blur(30px) saturate(160%);
+  border: 1px solid rgba(255,255,255,.17);
+}
+
+/* Reels controls */
+.rd-reel-action,
+.rd-reel-top-button {
+  background: rgba(30,25,43,.52) !important;
+  -webkit-backdrop-filter: blur(20px) saturate(160%);
+  backdrop-filter: blur(20px) saturate(160%);
+  border: 1px solid rgba(255,255,255,.22) !important;
+}
+
+/* Keep glass surfaces readable on browsers without backdrop-filter */
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .topbar, .bottom-nav, .player, .song-card, .side-card,
+  .settings-group, .chat-item, .modal, .rd-reel-action,
+  .rd-reel-top-button {
+    background-color: rgba(25,20,38,.96) !important;
+  }
+}
