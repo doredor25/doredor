@@ -79,7 +79,8 @@
   let currentUser = null, profile = null, songs = [], users = [...DEMO_USERS], currentSong = null, playing = false, currentView = 'home', activeProfile = null, chatTarget = null, playRequestId = 0;
   let liked = new Set(), following = new Set(), disliked = new Set(), localMessages = {}, localPosts = [], localSongs = [], searchTerm = '', selectedGenre = '', messageTab = 'chats', reelIndex = 0, reelStartedAt = 0, reelDuration = 30, reelTimer = null, localRequests = [], localGlobalMessages = [], toastTimer = null, boostTarget = {type:'profile',id:''}, messageChannel = null, followers = new Set();
   let reelList=[],reelObserver=null,reelMuted=true,tapTimer=null;
-  const reelVideos=()=>songs.filter(s=>safeUrl(s.video_url)).sort((a,b)=>Number(disliked.has(String(a.id)))-Number(disliked.has(String(b.id))));\n  const audio = $('#audio');
+  const reelVideos=()=>songs.filter(s=>safeUrl(s.video_url)).sort((a,b)=>Number(disliked.has(String(a.id)))-Number(disliked.has(String(b.id))));
+  const audio = $('#audio');
   const storage = {get(k,fallback){try{return JSON.parse(localStorage.getItem('doredor:'+k)) ?? fallback}catch{return fallback}},set(k,v){try{localStorage.setItem('doredor:'+k,JSON.stringify(v))}catch{}}};
   const preferences=storage.get('preferences',{autoplay:false,notifications:true,reduceMotion:false,dataSaver:false});
   let recentPlayed=storage.get('recentPlayed',[]), listeningHistory=[], activeLibrary='', libraryRouteActive=false;let repeatMode=storage.get('repeatMode',0),shuffleEnabled=storage.get('shuffleEnabled',false),playOrder=[],queuedSongIds=[],isSeeking=false,queueTab='next';
