@@ -1,4 +1,4 @@
-const CACHE_NAME = 'doredor-v28';
+const CACHE_NAME = 'doredor-v29';
 const APP_SHELL = [
   './',
   './index.html',
