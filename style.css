@@ -324,3 +324,6 @@ body{
 @media(max-width:700px){.mobile-menu-toggle{display:grid;place-items:center}.topbar{gap:9px}.brand{font-size:20px}.top-search{min-width:0}.bottom-nav{display:none;position:fixed;z-index:45;top:70px;left:12px;right:12px;bottom:auto;padding:10px;flex-direction:column;gap:6px;background:rgba(23,18,34,.97);border:1px solid rgba(255,255,255,.2);border-radius:16px;box-shadow:0 18px 50px #0009;backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px)}.bottom-nav.menu-open{display:flex}.bottom-nav .nav-btn{justify-content:flex-start;width:100%;min-height:44px}.player{gap:7px;padding:9px 10px}.volume-control{display:none}.player .progress{bottom:-5px}.join-form-row{flex-direction:column}.join-form-row .btn{width:100%}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
 @supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.topbar,.song-card,.side-card,.player,.bottom-nav.menu-open{background:#211b32!important}}
+
+/* WCAG-oriented contrast corrections for secondary text */
+.rank,.top-search input::placeholder,.footer-note,.section-sub,.card-by,.song-by,.side-user span,.hint,.settings-row span{color:#c0b5d0}
