@@ -1,0 +1,209 @@
+package com.doredor.app;
+
+import android.annotation.SuppressLint;
+import android.content.ActivityNotFoundException;
+import android.content.Intent;
+import android.graphics.Color;
+import android.net.Uri;
+import android.os.Bundle;
+import android.view.View;
+import android.webkit.CookieManager;
+import android.webkit.ValueCallback;
+import android.webkit.WebChromeClient;
+import android.webkit.WebResourceError;
+import android.webkit.WebResourceRequest;
+import android.webkit.WebSettings;
+import android.webkit.WebView;
+import android.webkit.WebViewClient;
+import android.widget.FrameLayout;
+
+import androidx.activity.ComponentActivity;
+import androidx.activity.OnBackPressedCallback;
+import androidx.activity.result.ActivityResultLauncher;
+import androidx.activity.result.contract.ActivityResultContracts;
+
+/**
+ * Doredor web uygulamasını tam ekran bir WebView içinde açar.
+ * Site her açılışta canlı adresten yüklenir; sitedeki güncellemeler APK'yı yeniden kurmadan gelir.
+ */
+public class MainActivity extends ComponentActivity {
+
+    private static final String HOME = "https://doredor25.github.io/doredor/";
+    private static final String HOST = "doredor25.github.io";
+    private static final int BG = Color.parseColor("#030303");
+
+    private static final String OFFLINE =
+            "<!DOCTYPE html><html><head><meta name='viewport' content='width=device-width,initial-scale=1'>"
+            + "<style>body{margin:0;height:100vh;display:grid;place-items:center;background:#030303;color:#fff;"
+            + "font-family:sans-serif;text-align:center;padding:24px;box-sizing:border-box}"
+            + "p{color:#aaa}button{margin-top:16px;padding:12px 24px;border:0;border-radius:99px;background:#fff;"
+            + "color:#000;font-weight:700;font-size:16px}</style></head><body><div>"
+            + "<h2>İnternet bağlantısı yok</h2><p>Bağlantını kontrol edip tekrar dene.<br>No internet connection.</p>"
+            + "<button onclick=\"location.href='" + HOME + "'\">Tekrar dene / Retry</button></div></body></html>";
+
+    private WebView web;
+    private FrameLayout root;
+    private WebChromeClient chrome;
+    private View fullView;
+    private WebChromeClient.CustomViewCallback fullCallback;
+    private ValueCallback<Uri[]> fileCallback;
+    private ActivityResultLauncher<Intent> filePicker;
+
+    @SuppressLint("SetJavaScriptEnabled")
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+
+        filePicker = registerForActivityResult(new ActivityResultContracts.StartActivityForResult(), result -> {
+            if (fileCallback == null) return;
+            fileCallback.onReceiveValue(
+                    WebChromeClient.FileChooserParams.parseResult(result.getResultCode(), result.getData()));
+            fileCallback = null;
+        });
+
+        root = new FrameLayout(this);
+        root.setBackgroundColor(BG);
+        web = new WebView(this);
+        web.setBackgroundColor(BG);
+        root.addView(web, new FrameLayout.LayoutParams(
+                FrameLayout.LayoutParams.MATCH_PARENT, FrameLayout.LayoutParams.MATCH_PARENT));
+        setContentView(root);
+
+        WebSettings s = web.getSettings();
+        s.setJavaScriptEnabled(true);
+        s.setDomStorageEnabled(true);
+        s.setDatabaseEnabled(true);
+        s.setMediaPlaybackRequiresUserGesture(false);
+        s.setAllowFileAccess(false);
+        s.setAllowContentAccess(true);
+        s.setMixedContentMode(WebSettings.MIXED_CONTENT_NEVER_ALLOW);
+        s.setUserAgentString(s.getUserAgentString() + " DoredorApp/1");
+        CookieManager.getInstance().setAcceptCookie(true);
+        CookieManager.getInstance().setAcceptThirdPartyCookies(web, true);
+
+        web.setWebViewClient(new WebViewClient() {
+            @Override
+            public boolean shouldOverrideUrlLoading(WebView view, WebResourceRequest request) {
+                Uri u = request.getUrl();
+                String scheme = u.getScheme();
+                // Site, Supabase, iyzico ve bankaların 3D Secure sayfaları uygulama içinde açılır.
+                if ("https".equals(scheme) || "http".equals(scheme)) return false;
+                openExternal(u);
+                return true;
+            }
+
+            @Override
+            public void onReceivedError(WebView view, WebResourceRequest request, WebResourceError error) {
+                if (request.isForMainFrame()) {
+                    view.loadDataWithBaseURL(null, OFFLINE, "text/html", "utf-8", null);
+                }
+            }
+        });
+
+        chrome = new WebChromeClient() {
+            @Override
+            public boolean onShowFileChooser(WebView view, ValueCallback<Uri[]> callback, FileChooserParams params) {
+                if (fileCallback != null) fileCallback.onReceiveValue(null);
+                fileCallback = callback;
+                try {
+                    filePicker.launch(params.createIntent());
+                    return true;
+                } catch (ActivityNotFoundException e) {
+                    fileCallback = null;
+                    return false;
+                }
+            }
+
+            @Override
+            public void onShowCustomView(View view, CustomViewCallback callback) {
+                if (fullView != null) {
+                    callback.onCustomViewHidden();
+                    return;
+                }
+                fullView = view;
+                fullCallback = callback;
+                root.addView(view, new FrameLayout.LayoutParams(
+                        FrameLayout.LayoutParams.MATCH_PARENT, FrameLayout.LayoutParams.MATCH_PARENT));
+                web.setVisibility(View.GONE);
+            }
+
+            @Override
+            public void onHideCustomView() {
+                if (fullView == null) return;
+                root.removeView(fullView);
+                fullView = null;
+                web.setVisibility(View.VISIBLE);
+                if (fullCallback != null) fullCallback.onCustomViewHidden();
+                fullCallback = null;
+            }
+        };
+        web.setWebChromeClient(chrome);
+
+        getOnBackPressedDispatcher().addCallback(this, new OnBackPressedCallback(true) {
+            @Override
+            public void handleOnBackPressed() {
+                if (fullView != null) {
+                    chrome.onHideCustomView();
+                    return;
+                }
+                // Önce sitedeki açık pencere, oynatıcı veya sekme kapatılır.
+                web.evaluateJavascript("(window.drBack&&window.drBack())?1:0", r -> {
+                    if ("1".equals(r)) return;
+                    if (web.canGoBack()) web.goBack();
+                    else moveTaskToBack(true); // Müzik arka planda çalmaya devam eder.
+                });
+            }
+        });
+
+        if (savedInstanceState != null) web.restoreState(savedInstanceState);
+        else web.loadUrl(startUrl(getIntent()));
+    }
+
+    @Override
+    protected void onNewIntent(Intent intent) {
+        super.onNewIntent(intent);
+        Uri u = intent.getData();
+        if (u != null && HOST.equals(u.getHost())) web.loadUrl(u.toString());
+    }
+
+    @Override
+    protected void onSaveInstanceState(Bundle outState) {
+        super.onSaveInstanceState(outState);
+        web.saveState(outState);
+    }
+
+    @Override
+    protected void onPause() {
+        super.onPause();
+        CookieManager.getInstance().flush();
+    }
+
+    @Override
+    protected void onDestroy() {
+        if (web != null) {
+            web.destroy();
+            web = null;
+        }
+        super.onDestroy();
+    }
+
+    private String startUrl(Intent intent) {
+        Uri u = intent == null ? null : intent.getData();
+        if (u != null && HOST.equals(u.getHost())) return u.toString();
+        return HOME;
+    }
+
+    private void openExternal(Uri u) {
+        try {
+            Intent i = "intent".equals(u.getScheme())
+                    ? Intent.parseUri(u.toString(), Intent.URI_INTENT_SCHEME)
+                    : new Intent(Intent.ACTION_VIEW, u);
+            i.addCategory(Intent.CATEGORY_BROWSABLE);
+            i.setComponent(null);
+            startActivity(i);
+        } catch (Exception ignored) {
+            // Açabilecek uygulama yoksa bağlantı yok sayılır.
+        }
+    }
+
+}
