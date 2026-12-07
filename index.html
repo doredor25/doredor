@@ -46,13 +46,13 @@
       <button class="big-play" data-action="togglePlay" aria-label="Oynat veya duraklat" id="toggleBtn"></button>
       <button data-action="next" aria-label="Sonraki" id="nextBtn"></button>
     </div>
-    <div class="progress"><span id="progressBar"></span></div>
+    <div class="progress"><span id="progressBar"></span><input id="progressSeek" type="range" min="0" max="0" step="0.1" value="0" aria-label="Şarkıda konum" style="position:absolute;inset:-8px 0;width:100%;height:20px;opacity:0;pointer-events:auto;cursor:pointer"></div>
   </section>
   <div class="modal-backdrop" id="modalBackdrop" role="presentation"><section class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle"></section></div>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
   <div class="auth-screen" id="authScreen" hidden></div>
   <audio id="audio" preload="metadata"></audio>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-  <script src="./app.js?v=20261207-7"></script>
+  <script src="./app.js?v=20261207-8"></script>
 </body>
 </html>
