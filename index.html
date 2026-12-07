@@ -88,6 +88,13 @@ dialog label{display:grid;gap:4px;color:var(--mu);font-size:12px}dialog input,di
 .bil{border:1px solid var(--ed);border-radius:12px;padding:10px 12px 12px;display:grid;gap:8px}.bil legend{padding:0 6px;color:var(--mu);font-size:12px}.g2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .ck{display:flex!important;gap:10px;align-items:flex-start;font-size:12px!important;line-height:1.5;color:var(--mu)}.ck input{width:18px;height:18px;flex:none;margin-top:1px;accent-color:#ff3b5c}.ck a,.lf a{color:#fff}
 .sec{font-size:12px;color:var(--mu);text-align:center}.lf{margin:40px 0 8px;padding-top:16px;border-top:1px solid var(--ed);font-size:12px;color:var(--mu);text-align:center;line-height:2}.lf a{color:var(--mu)}.lf a:hover{color:#fff}
+.hb{flex:none}.hb[aria-current=page]{background:rgba(255,255,255,.16)}
+.cg{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}.cg .cd{width:auto}.cg .th{aspect-ratio:9/14}
+.tp{display:flex;align-items:center;justify-content:space-between;margin:-4px 0 4px}
+.sg{margin:18px 0 0;border:1px solid var(--ed);border-radius:14px;overflow:hidden;background:rgba(255,255,255,.04)}.sg h3{font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--mu);padding:12px 14px 4px}
+.sr{display:flex;align-items:center;gap:12px;justify-content:space-between;padding:12px 14px;border-top:1px solid var(--ed);min-height:52px}.sg h3+.sr{border-top:0}.sr>span{min-width:0;display:grid}.sr small{color:var(--mu);font-size:12px}a.sr{color:#fff;text-decoration:none}a.sr:hover{background:rgba(255,255,255,.05)}
+.sw{appearance:none;-webkit-appearance:none;width:44px;height:26px;border-radius:99px;background:rgba(255,255,255,.2);position:relative;cursor:pointer;flex:none;transition:background .2s}.sw::after{content:"";position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:#fff;transition:transform .2s}.sw:checked{background:#ff3b5c}.sw:checked::after{transform:translateX(18px)}
+html.rm *{animation:none!important;transition:none!important}
 @media(max-width:800px){:root{--sb:0px;--nav:56px;--logo-h:16px}#top{gap:8px;padding:0 10px}.logo{flex:0 0 68px;width:68px}.logo img{width:100%;max-height:16px}#sf{flex:1;min-width:0;width:0;padding:0 9px;gap:5px}#sf svg{width:19px;height:19px}#sf input{width:0;min-width:0;font-size:12px}#ub{width:34px;height:34px;flex:0 0 34px}#sb{top:auto;inset:auto 0 0;width:auto;height:calc(var(--nav) + env(safe-area-inset-bottom));flex-direction:row;justify-content:space-around;align-items:center;padding:0 0 env(safe-area-inset-bottom);border-width:1px 0 0}
 #pl{inset:auto 0 calc(var(--nav) + env(safe-area-inset-bottom));height:var(--pl);padding:0 16px;gap:8px;transition:bottom .3s}body:has(#np.on) #pl{bottom:0;height:var(--pb);padding-bottom:env(safe-area-inset-bottom)}body:has(#np.on) #sb{visibility:hidden}
 #main{bottom:calc(var(--pl) + var(--nav) + env(safe-area-inset-bottom));padding:12px 16px 24px}#pv,#tm,#vl,.vi{display:none}
@@ -109,10 +116,10 @@ dialog label{display:grid;gap:4px;color:var(--mu);font-size:12px}dialog input,di
 <symbol id="i-trash" viewBox="0 0 24 24"><path d="M6 19a2 2 0 002 2h8a2 2 0 002-2V7H6zM19 4h-3.5l-1-1h-5l-1 1H5v2h14z"/></symbol>
 <symbol id="i-note" viewBox="0 0 24 24"><path d="M12 3v10.55A4 4 0 1014 17V7h4V3z"/></symbol><symbol id="i-vol" viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9zm13.5 3A4.5 4.5 0 0014 7.97v8.05c1.5-.7 2.5-2.2 2.5-4.02z"/></symbol>
 <symbol id="i-chat" viewBox="0 0 24 24"><path d="M20 2H4a2 2 0 00-2 2v18l4-4h14a2 2 0 002-2V4a2 2 0 00-2-2z"/></symbol><symbol id="i-user" viewBox="0 0 24 24"><path d="M12 12a4 4 0 100-8 4 4 0 000 8zm0 2c-2.7 0-8 1.3-8 4v2h16v-2c0-2.7-5.3-4-8-4z"/></symbol>
-<symbol id="i-check" viewBox="0 0 24 24"><path d="M12 2a10 10 0 100 20 10 10 0 000-20zm-2 15-5-5 1.4-1.4L10 14.2l7.6-7.6L19 8z"/></symbol><symbol id="i-send" viewBox="0 0 24 24"><path d="M2 21l21-9L2 3v7l15 2-15 2z"/></symbol><symbol id="i-back" viewBox="0 0 24 24"><path d="M20 11H7.8l5.6-5.6L12 4l-8 8 8 8 1.4-1.4L7.8 13H20z"/></symbol>
+<symbol id="i-check" viewBox="0 0 24 24"><path d="M12 2a10 10 0 100 20 10 10 0 000-20zm-2 15-5-5 1.4-1.4L10 14.2l7.6-7.6L19 8z"/></symbol><symbol id="i-clip" viewBox="0 0 24 24"><path d="M18 3v2h-2V3H8v2H6V3H4v18h2v-2h2v2h8v-2h2v2h2V3h-2zM8 17H6v-2h2v2zm0-4H6v-2h2v2zm0-4H6V7h2v2zm10 8h-2v-2h2v2zm0-4h-2v-2h2v2zm0-4h-2V7h2v2zm-8 6V9l5 3z"/></symbol><symbol id="i-gear" viewBox="0 0 24 24"><path d="M19.4 13a7.6 7.6 0 000-2l2.1-1.6-2-3.5-2.5 1a7.4 7.4 0 00-1.7-1L15 3h-4l-.4 2.7a7.4 7.4 0 00-1.7 1l-2.5-1-2 3.5L6.6 11a7.6 7.6 0 000 2l-2.1 1.6 2 3.5 2.5-1a7.4 7.4 0 001.7 1L11 21h4l.4-2.7a7.4 7.4 0 001.7-1l2.5 1 2-3.5zM13 15.5a3.5 3.5 0 110-7 3.5 3.5 0 010 7z" transform="translate(-1 0)"/></symbol><symbol id="i-send" viewBox="0 0 24 24"><path d="M2 21l21-9L2 3v7l15 2-15 2z"/></symbol><symbol id="i-back" viewBox="0 0 24 24"><path d="M20 11H7.8l5.6-5.6L12 4l-8 8 8 8 1.4-1.4L7.8 13H20z"/></symbol>
 </svg>
-<header id="top" class="gl"><a class="logo" href="./" aria-label="Doredor ana sayfa"><img src="logo.png" alt="" width="126" height="28" decoding="async" onerror="this.parentNode.classList.add('nologo')"><span class="logo-t">Doredor<i>.</i></span></a><label id="sf"><svg><use href="#i-search"/></svg><input id="qs" type="search" placeholder="Şarkı veya sanatçı ara" aria-label="Ara" autocomplete="off"></label></header>
-<nav id="sb" class="gl" aria-label="Ana menü"><div class="tabs"><button class="tab" data-v="home" aria-current="page"><svg><use href="#i-home"/></svg>Ana sayfa</button><button class="tab" data-v="explore"><svg><use href="#i-explore"/></svg>Keşfet</button></div><button class="add" id="ub" aria-label="Şarkı yükle"><svg><use href="#i-plus"/></svg></button><div class="tabs"><button class="tab" data-v="msgs"><svg><use href="#i-chat"/></svg>Mesajlar</button><button class="tab" data-v="me"><svg><use href="#i-user"/></svg>Profil</button></div></nav>
+<header id="top" class="gl"><button class="ib hb" id="mb" data-v="msgs" aria-label="Mesajlar"><svg><use href="#i-chat"/></svg></button><a class="logo" href="./" aria-label="Doredor ana sayfa"><img src="logo.png" alt="" width="126" height="28" decoding="async" onerror="this.parentNode.classList.add('nologo')"><span class="logo-t">Doredor<i>.</i></span></a><label id="sf"><svg><use href="#i-search"/></svg><input id="qs" type="search" placeholder="Şarkı veya sanatçı ara" aria-label="Ara" autocomplete="off"></label></header>
+<nav id="sb" class="gl" aria-label="Ana menü"><div class="tabs"><button class="tab" data-v="home" aria-current="page"><svg><use href="#i-home"/></svg>Ana sayfa</button><button class="tab" data-v="explore"><svg><use href="#i-explore"/></svg>Keşfet</button></div><button class="add" id="ub" aria-label="Şarkı yükle"><svg><use href="#i-plus"/></svg></button><div class="tabs"><button class="tab" data-v="clips"><svg><use href="#i-clip"/></svg>Klipler</button><button class="tab" data-v="me"><svg><use href="#i-user"/></svg>Profil</button></div></nav>
 <main id="main"><noscript><p class="em">Doredor için JavaScript gerekli.</p></noscript></main>
 <section id="np" aria-label="Şimdi çalıyor"><div id="nb"></div><button class="ib" id="nc" aria-label="Kapat"><svg><use href="#i-down"/></svg></button><div id="sg"><div id="bw"></div><video id="m" playsinline preload="metadata" hidden></video></div><div class="nm"><b id="nt"></b><button id="nu" class="a"></button></div></section>
 <footer id="pl" class="gl"><input id="pr" type="range" min="0" max="1000" value="0" aria-label="İlerleme"><div class="pc"><button class="ib" id="pv" aria-label="Önceki"><svg><use href="#i-prev"/></svg></button><button id="pp" aria-label="Oynat"><svg><use href="#i-play"/></svg></button><button class="ib" id="nx" aria-label="Sonraki"><svg><use href="#i-next"/></svg></button></div><span id="tm">0:00 / 0:00</span><button id="pi" aria-label="Şimdi çalıyor ekranını aç"><span id="pt"></span><span><b class="t" id="ti" style="margin:0">Bir şarkı seç</b><span class="a" id="ar" style="display:block"></span></span></button><svg class="vi" style="color:var(--mu)"><use href="#i-vol"/></svg><input id="vl" type="range" min="0" max="100" value="100" aria-label="Ses" style="--p:100%"></footer>
@@ -180,8 +187,10 @@ const Local={
 };
 const Store=remote?Cloud:Local,U=new Map();
 /* Demo içerik: yalnızca adres ?demo ile açılınca görünür, veritabanına yazılmaz. */
-const DEMO=/[?&]demo\b/.test(location.search),H=36e5;
-const DEMO_T=[["neon-gece","Neon Gece","Nova AI","Elektronik","video",48210,720],["yagmurda-istanbul","Yağmurda İstanbul","Lofi Kedi","Lo-fi","audio",31877,160],["kirmizi-isik","Kırmızı Işık","Mira","Pop","video",22904,20],["sessiz-liman","Sessiz Liman","Derin Mavi","Lo-fi","audio",9412,0],["sokak-ritmi","Sokak Ritmi","Beton Beat","Rap","video",15630,0],["yildiz-tozu","Yıldız Tozu","Atlas Orkestra","Sinematik","audio",4120,0]].map(([id,title,artist,genre,kind,plays,bh],i)=>({id:"demo-"+id,uid:null,demo:true,title,artist,genre,kind,plays,media:"demo/"+id+(kind==="video"?".mp4":".mp3"),cover:"demo/"+id+".jpg",ts:Date.now()-i*H*5,paths:[],bh}));
+const PREF={autoplay:true,demo:true,reduce:false};try{Object.assign(PREF,JSON.parse(localStorage.getItem("dr_pref")||"{}"))}catch(e){}
+const savePref=()=>{try{localStorage.setItem("dr_pref",JSON.stringify(PREF))}catch(e){}};
+let DEMO=PREF.demo||/[?&]demo\b/.test(location.search);const H=36e5;document.documentElement.classList.toggle("rm",!!PREF.reduce);
+const DEMO_T=[["neon-gece","Neon Gece","Nova AI","Elektronik","video",48210,720],["yagmurda-istanbul","Yağmurda İstanbul","Lofi Kedi","Lo-fi","audio",31877,160],["kirmizi-isik","Kırmızı Işık","Mira","Pop","video",22904,20],["sessiz-liman","Sessiz Liman","Derin Mavi","Lo-fi","audio",9412,0],["sokak-ritmi","Sokak Ritmi","Beton Beat","Rap","video",15630,0],["yildiz-tozu","Yıldız Tozu","Atlas Orkestra","Sinematik","audio",4120,0],["gece-treni","Gece Treni","Rota","Elektronik","video",12780,0],["mavi-dalga","Mavi Dalga","Ece Sky","Pop","video",8650,0],["kuzey-isiklari","Kuzey Işıkları","Atlas Orkestra","Sinematik","video",3940,0]].map(([id,title,artist,genre,kind,plays,bh],i)=>({id:"demo-"+id,uid:null,demo:true,title,artist,genre,kind,plays,media:"demo/"+id+(kind==="video"?".mp4":".mp3"),cover:"demo/"+id+".jpg",poster:kind==="video"?"demo/"+id+"-poster.jpg":null,ts:Date.now()-i*H*5,paths:[],bh}));
 /* Boost ve reklamsız paket */
 const PLAN={day:["Günlük",100],week:["Haftalık",550],month:["Aylık",1500]};
 let BOOST=new Map(),myBoosts=[],premium=false;
@@ -201,13 +210,15 @@ async function loadBiz(){
 const boostNote=t=>{if(boosted(t))return'<span class="bs ok">🚀 Boost aktif · '+left(BOOST.get(t.id))+' kaldı</span>';const nx=myBoosts.find(b=>b.track_id===t.id&&b.status==="active"&&Date.parse(b.starts_at)>Date.now());if(nx)return'<span class="bs">🗓️ Boost '+new Date(nx.starts_at).toLocaleDateString("tr-TR",{day:"numeric",month:"long"})+' tarihinde başlayacak</span>';return""};
 const adHtml=()=>premium?"":'<div class="ad" role="complementary" aria-label="Reklam"><small>Reklam</small><div style="flex:1;min-width:0"><b>Şarkını binlerce dinleyiciye ulaştır 🚀</b><p>Boost ile ana sayfanın en üstüne çık — günlük 100 TL\'den başlayan fiyatlarla.</p></div><button class="bt" data-go="me">Boost\'la</button></div><p style="text-align:right"><button class="mu" style="font-size:12px;text-decoration:underline" data-premium>Reklamları kaldır</button></p>';
 const foot='<footer class="lf"><a href="kullanim-sartlari.html">Kullanım Şartları</a> · <a href="gizlilik.html">Gizlilik ve KVKK</a> · <a href="mesafeli-satis-sozlesmesi.html">Mesafeli Satış Sözleşmesi</a> · <a href="on-bilgilendirme.html">Ön Bilgilendirme Formu</a> · <a href="iptal-iade.html">İptal ve İade</a> · <a href="iletisim.html">İletişim</a><br>🔒 Ödemeler iyzico güvencesiyle alınır.</footer>';
+const demoBar='<div class="dm"><span>👀 Örnek (demo) şarkı ve klipler gösteriliyor.</span><button style="color:#fff;font-weight:600;text-decoration:underline" data-go="settings">Kapat</button></div>';
 const played=new Set();
 function countPlay(t){if(!remote||t.demo||played.has(t.id)||!/^[0-9a-f-]{36}$/i.test(t.id))return;played.add(t.id);t.plays=(t.plays||0)+1;api("/rest/v1/rpc/doredor_count_play",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({p_track:t.id})}).catch(e=>console.error(e))}
 const url=(t,k)=>{const v=t[k];if(!v)return"";if(typeof v==="string")return v;const key=t.id+k;if(!U.has(key))U.set(key,URL.createObjectURL(v));return U.get(key)};
 const hue=t=>[...t.id].reduce((a,c)=>a+c.charCodeAt(0),0)%360,byId=id=>tracks.find(t=>t.id===id);
 const list=()=>{const s=q.trim().toLocaleLowerCase("tr");return tracks.filter(t=>(!genre||t.genre===genre)&&(!s||(t.title+" "+t.artist+" "+t.genre).toLocaleLowerCase("tr").includes(s)))};
 const thumb=(t,b)=>'<span class="th" style="--h:'+hue(t)+'">'+(b&&boosted(t)?'<span class="bdg">🚀 BOOST</span>':'')+(t.cover?'<img src="'+url(t,"cover")+'" alt="" decoding="async">':ic("note"))+'<span class="ov">'+ic("play")+'</span></span>';
-const card=t=>'<button class="cd" data-id="'+esc(t.id)+'">'+thumb(t,true)+'<span class="t">'+esc(t.title)+'</span><span class="a">'+esc(t.artist)+(t.kind==="video"?" · Klip":"")+(t.plays?" · "+nf(t.plays):"")+'</span></button>';
+const card=t=>'<button class="cd" data-id="'+esc(t.id)+'">'+thumb(t,true)+'<span class="t">'+esc(t.title)+'</span><span class="a">'+esc(t.artist)+(t.kind==="video"?" · Klip":"")+(t.plays?" · "+nf(t.plays):"")+(t.demo?" · Demo":"")+'</span></button>';
+const ccard=t=>t.poster?'<button class="cd" data-id="'+esc(t.id)+'"><span class="th" style="--h:'+hue(t)+'">'+(boosted(t)?'<span class="bdg">🚀 BOOST</span>':'')+'<img src="'+esc(t.poster)+'" alt="" decoding="async" loading="lazy"><span class="ov">'+ic("play")+'</span></span><span class="t">'+esc(t.title)+'</span><span class="a">'+esc(t.artist)+(t.plays?" · "+nf(t.plays):"")+(t.demo?" · Demo":"")+'</span></button>':card(t);
 const fcard=t=>'<div class="fc"><span><button class="cd" style="width:100%" data-id="'+esc(t.id)+'">'+thumb(t,true)+'<span class="t">'+esc(t.title)+'</span><span class="a">'+esc(t.artist)+' · '+nf(t.plays||0)+' dinlenme</span></button></span></div>';
 const row=t=>'<div class="rw"><button class="cd2" data-id="'+esc(t.id)+'">'+thumb(t)+'<span class="rt"><b>'+esc(t.title)+'</b><span class="a">'+esc(t.artist)+(t.genre?" · "+esc(t.genre):"")+(t.plays?" · "+nf(t.plays)+" dinlenme":"")+'</span>'+boostNote(t)+'</span></button>'+(remote&&S&&t.uid===S.uid?'<button class="b3" style="padding:6px 12px;font-size:13px;flex:none" data-boost="'+esc(t.id)+'">🚀 Boost</button>':'')+'<button class="ib" data-del="'+esc(t.id)+'" aria-label="'+esc(t.title)+' şarkısını sil">'+ic("trash")+'</button></div>';
 /* Profiller */
@@ -223,9 +234,11 @@ const json=(method,body,extra)=>({method,headers:{"Content-Type":"application/js
 function go(v,o={}){view=v;thread=o.thread||null;pid=o.pid||null;if(v==="user"&&S&&pid===S.uid)view="me";q="";auto=false;genre="";$("#qs").value="";np.classList.remove("on");lastSig="";render();main.scrollTop=0}
 function render(){
  const k=++rv;main.classList.remove("cm");
- $$(".tab").forEach(b=>b.dataset.v===view?b.setAttribute("aria-current","page"):b.removeAttribute("aria-current"));
+ $$(".tab,#mb").forEach(b=>b.dataset.v===(view==="settings"?"me":view)?b.setAttribute("aria-current","page"):b.removeAttribute("aria-current"));
  if(view==="msgs")return renderMsgs(k);
  if(view==="me"||view==="user")return renderProfile(k);
+ if(view==="settings")return renderSettings(k);
+ if(view==="clips"){const C=list().filter(t=>t.kind==="video").sort((a,b)=>boosted(b)-boosted(a)||b.ts-a.ts);main.innerHTML=(DEMO?demoBar:"")+'<h2 class="sh" style="margin-top:4px">🎬 Klipler</h2>'+(C.length?'<div class="cg">'+C.map(ccard).join("")+'</div>':'<div class="em">'+ic("clip")+'<h2>Henüz klip yok</h2><p>Şarkını video olarak yüklersen burada görünür.</p><br><button class="bt" data-up>Klip yükle</button></div>')+foot;return}
  const gs=[...new Set(tracks.map(t=>t.genre).filter(Boolean))];if(genre&&!gs.includes(genre))genre="";
  const L=list(),ch=gs.length?'<div class="ch" role="group" aria-label="Tür">'+["",...gs].map(g=>'<button class="c" data-g="'+esc(g)+'" aria-pressed="'+(g===genre)+'">'+(g?esc(g):"Tümü")+'</button>').join("")+"</div>":"",none='<p class="mu">Sonuç yok.</p>';
  let h;
@@ -234,22 +247,23 @@ function render(){
  else{const B=L.filter(boosted).sort((a,b)=>BOOST.get(b.id)-BOOST.get(a.id)),V=L.filter(t=>t.kind==="video"),Pp=L.filter(t=>t.plays>0).sort((a,b)=>b.plays-a.plays).slice(0,12);
   h=ch+(B.length?'<div class="shx"><h2>🚀 Öne çıkanlar</h2><span>Sponsorlu</span></div><div class="fe">'+B.map(fcard).join("")+'</div>':"")+'<h2 class="sh">Yeni yüklenenler</h2><div class="row">'+L.map(card).join("")+'</div>'+adHtml()+(Pp.length?'<h2 class="sh">🔥 En çok dinlenenler</h2><div class="row">'+Pp.map(card).join("")+'</div>':"")+(V.length?'<h2 class="sh">Klipler</h2><div class="row">'+V.map(card).join("")+'</div>':"")}
  if(tracks.length)h+=foot;
- if(DEMO&&view!=="me")h='<div class="dm"><span>👀 Demo modu: örnek şarkı ve klipler gösteriliyor.</span><a href="./">Çık</a></div>'+h;
+ if(DEMO)h=demoBar+h;
  main.innerHTML=h;
 }
 async function renderProfile(k){
  if(!remote){const L=list();main.innerHTML='<h2 class="sh">Kitaplığım</h2>'+(L.length?L.map(row).join(""):'<p class="mu">Henüz şarkı yok.</p>');return}
  const self=view==="me";
- if(self&&!S){main.innerHTML=gate("user","Profilin için giriş yap","Profilin ve yüklediğin şarkılar burada görünür.");return}
+ const gear='<div class="tp"><button class="ib" data-go="settings" aria-label="Ayarlar">'+ic("gear")+'</button></div>';
+ if(self&&!S){main.innerHTML=gear+gate("user","Profilin için giriş yap","Profilin ve yüklediğin şarkılar burada görünür.");return}
  const id=self?S.uid:pid;if(!UUID.test(id||""))return go("home");
  main.innerHTML='<p class="mu">Yükleniyor…</p>';
  if(self)await loadMe();else await getProfiles([id]);
  if(k!==rv)return;
  const p=self?me:P.get(id);
- if(self&&!p){main.innerHTML=mkp+'<div class="rw" style="justify-content:space-between"><span class="mu">'+esc(S.email||"")+'</span><button class="b3" data-out>Çıkış yap</button></div>';return}
+ if(self&&!p){main.innerHTML=gear+mkp+'<div class="rw" style="justify-content:space-between"><span class="mu">'+esc(S.email||"")+'</span><button class="b3" data-out>Çıkış yap</button></div>';return}
  if(!p){main.innerHTML='<div class="em">'+ic("user")+'<h2>Profil bulunamadı</h2><p>Bu üye henüz bir profil oluşturmamış.</p></div>';return}
  const songs=tracks.filter(t=>t.uid===id);
- let h='<div class="ph">'+av(p,88)+'<div style="min-width:0"><h1>@'+esc(p.username)+'</h1>'+(p.bio?'<p>'+esc(p.bio)+'</p>':'')+'<p style="font-size:12px">'+songs.length+' şarkı</p></div></div><div class="pa">';
+ let h=(self?gear:"")+'<div class="ph">'+av(p,88)+'<div style="min-width:0"><h1>@'+esc(p.username)+'</h1>'+(p.bio?'<p>'+esc(p.bio)+'</p>':'')+'<p style="font-size:12px">'+songs.length+' şarkı</p></div></div><div class="pa">';
  if(self)h+='<button class="b3" data-edit>Profili düzenle</button><button class="b3" data-out>Çıkış yap</button>';
  else h+='<button class="bt" data-dm="'+esc(id)+'">'+(S?"Mesaj gönder":"Mesaj için giriş yap")+'</button>';
  h+='</div>';
@@ -258,6 +272,27 @@ async function renderProfile(k){
  h+=songs.length?(self?songs.map(row).join(""):'<div class="gd">'+songs.map(card).join("")+'</div>'):'<p class="mu">'+(self?"Henüz şarkı yüklemedin.":"Henüz şarkı yok.")+'</p>';
  main.innerHTML=h+foot;
 }
+/* Ayarlar */
+function renderSettings(k){
+ const sw=(key,t,d)=>'<label class="sr"><span><b>'+t+'</b><small>'+d+'</small></span><input type="checkbox" class="sw" data-pref="'+key+'"'+(PREF[key]?" checked":"")+'></label>';
+ const lk=(href,t,d)=>'<a class="sr" href="'+href+'"><span><b>'+t+'</b>'+(d?'<small>'+d+'</small>':'')+'</span><span class="mu">›</span></a>';
+ const mine=S?tracks.filter(t=>t.uid===S.uid&&boosted(t)):[];
+ let h='<div class="chh" style="border:0;padding:0"><button class="ib" data-go="me" aria-label="Profile dön">'+ic("back")+'</button><h2 style="font-size:22px">Ayarlar</h2></div>';
+ if(S&&remote){
+  h+='<div class="sg"><h3>Hesap</h3><div class="sr"><span><b>E-posta</b><small>'+esc(S.email||"")+'</small></span></div>'+(me?'<div class="sr"><span><b>Kullanıcı adı</b><small>@'+esc(me.username)+'</small></span><button class="b3" data-edit>Profili düzenle</button></div>':'')+'<form class="sr" id="pwf" style="flex-wrap:wrap"><span><b>Şifreyi değiştir</b><small>En az 6 karakter</small></span><span style="display:flex;gap:8px;flex:1;min-width:220px"><input class="in" type="password" name="p" minlength="6" required autocomplete="new-password" placeholder="Yeni şifre" aria-label="Yeni şifre"><button class="b3">Kaydet</button></span></form></div>';
+  h+='<div class="sg"><h3>Satın alımlar</h3><div class="sr"><span><b>Reklamsız Doredor</b><small>'+(premium?"Aktif — teşekkürler!":"Tek seferlik 400 TL")+'</small></span>'+(premium?'<span class="bs ok">✓ Aktif</span>':'<button class="bt" style="padding:8px 14px" data-premium>Satın al</button>')+'</div><div class="sr"><span><b>Aktif boostlar</b><small>'+(mine.length?mine.map(t=>esc(t.title)+" · "+left(BOOST.get(t.id))+" kaldı").join("<br>"):"Şu an aktif boostun yok.")+'</small></span><button class="b3" data-go="me">Boost\'la</button></div></div>';
+ }else if(remote)h+='<div class="sg"><h3>Hesap</h3><div class="sr"><span><b>Giriş yapmadın</b><small>Profil, mesajlar ve satın alımlar için giriş yap.</small></span><button class="bt" style="padding:8px 14px" data-auth>Giriş yap</button></div></div>';
+ h+='<div class="sg"><h3>Oynatma ve görünüm</h3>'+sw("autoplay","Otomatik sonraki şarkı","Şarkı bitince sıradakini çal")+sw("demo","Demo içerikleri göster","Örnek şarkı ve klipleri ana sayfada göster")+sw("reduce","Hareketi azalt","Animasyonları kapat")+'</div>';
+ h+='<div class="sg"><h3>Destek ve yasal</h3>'+lk("iletisim.html","İletişim ve destek","Soru, öneri ve iade talepleri")+lk("kullanim-sartlari.html","Kullanım Şartları")+lk("gizlilik.html","Gizlilik ve KVKK")+lk("mesafeli-satis-sozlesmesi.html","Mesafeli Satış Sözleşmesi")+lk("iptal-iade.html","İptal ve İade Koşulları")+'</div>';
+ if(S)h+='<div class="sg"><h3>Oturum</h3><div class="sr"><span><b>Çıkış yap</b><small>Bu cihazdaki oturumunu kapat</small></span><button class="b3" data-out>Çıkış yap</button></div><div class="sr"><span><b>Hesabı sil</b><small>Hesabının ve verilerinin silinmesi için <a href="iletisim.html" style="color:#fff">bize yaz</a>.</small></span></div></div>';
+ h+='<p class="mu" style="text-align:center;font-size:12px;margin:18px 0">Doredor · '+new Date().getFullYear()+'</p>';
+ main.innerHTML=h;
+}
+main.addEventListener("change",e=>{const i=e.target.closest("[data-pref]");if(!i)return;const k=i.dataset.pref;PREF[k]=i.checked;savePref();
+ if(k==="reduce")document.documentElement.classList.toggle("rm",PREF.reduce);
+ if(k==="demo"){DEMO=PREF.demo;tracks=tracks.filter(t=>!t.demo);if(DEMO)tracks=[...DEMO_T,...tracks];loadBiz().then(()=>{if(view==="settings")render()})}
+ toast("Ayar kaydedildi.")});
+async function changePw(f){const b=$("button",f);b.disabled=true;try{await api("/auth/v1/user",json("PUT",{password:f.elements.p.value}),true);f.reset();toast("Şifren değiştirildi.")}catch(e){toast(/different from the old/i.test(e.message)?"Yeni şifre eskisinden farklı olmalı.":e.message)}finally{b.disabled=false}}
 /* Mesajlar */
 async function renderMsgs(k){
  if(!remote){main.innerHTML='<div class="em">'+ic("chat")+'<h2>Mesajlar kullanılamıyor</h2><p>Mesajlaşma için çevrimiçi bağlantı gerekir.</p></div>';return}
@@ -323,7 +358,7 @@ function stop(){m.pause();m.removeAttribute("src");m.load();queue=[];cur=-1;$("#
 const setP=()=>pr.style.setProperty("--p",pr.value/10+"%");
 pp.onclick=toggle;$("#nx").onclick=()=>step(1);$("#pv").onclick=()=>{if(m.currentTime>3)m.currentTime=0;else step(-1)};
 m.onplay=m.onpause=()=>{const p=m.paused;pp.innerHTML=ic(p?"play":"pause");pp.setAttribute("aria-label",p?"Oynat":"Duraklat")};
-m.onended=()=>{if(queue.length>1)step(1)};m.onerror=()=>{if(m.getAttribute("src"))toast("Dosya oynatılamadı.")};
+m.onended=()=>{if(PREF.autoplay&&queue.length>1)step(1)};m.onerror=()=>{if(m.getAttribute("src"))toast("Dosya oynatılamadı.")};
 m.ontimeupdate=()=>{if(!isFinite(m.duration))return;$("#tm").textContent=fmt(m.currentTime)+" / "+fmt(m.duration);if(!seek){pr.value=m.currentTime/m.duration*1000;setP()}};
 pr.oninput=()=>{setP();if(isFinite(m.duration))m.currentTime=pr.value/1000*m.duration};pr.onpointerdown=()=>{seek=true};addEventListener("pointerup",()=>{seek=false});
 vl.oninput=()=>{m.volume=vl.value/100;vl.style.setProperty("--p",vl.value+"%")};
@@ -366,7 +401,7 @@ main.addEventListener("click",async e=>{
  if(e.target.closest("[data-edit]")){const f=$("#pf");f.reset();f.elements.b.value=(me&&me.bio)||"";return openD(pe)}
  const k=e.target.closest(".cd,.cd2");if(k){queue=[...new Set($$(".cd,.cd2",main).map(x=>x.dataset.id))];cur=queue.indexOf(k.dataset.id);load()}
 });
-main.addEventListener("submit",e=>{const f=e.target;if(!["mkp","nmf","cf"].includes(f.id))return;e.preventDefault();if(!S)return openAuth();if(f.id==="mkp")makeProfile(f);else if(f.id==="nmf")startChat(f);else sendMsg(f)});
+main.addEventListener("submit",e=>{const f=e.target;if(!["mkp","nmf","cf","pwf"].includes(f.id))return;e.preventDefault();if(!S)return openAuth();if(f.id==="pwf")changePw(f);else if(f.id==="mkp")makeProfile(f);else if(f.id==="nmf")startChat(f);else sendMsg(f)});
 $("#pc").onclick=()=>closeD(pe);
 const bd=$("#bd"),pmd=$("#pmd"),wl=$("#wl");
 $$("dialog [data-close]").forEach(b=>b.onclick=()=>closeD(b.closest("dialog")));
@@ -400,10 +435,10 @@ $("#pf").onsubmit=async e=>{
  catch(err){if(path)del(path);toast(err.message)}
  finally{bt.disabled=false}
 };
-$("#sb").addEventListener("click",e=>{const b=e.target.closest(".tab");if(b)go(b.dataset.v)});
+$("#sb").addEventListener("click",e=>{const b=e.target.closest(".tab");if(b)go(b.dataset.v)});$("#mb").onclick=()=>go("msgs");
 let sd;$("#qs").addEventListener("input",e=>{clearTimeout(sd);sd=setTimeout(()=>{q=e.target.value;if(q&&view!=="explore"){view="explore";thread=null;pid=null;auto=true}else if(!q&&auto){view="home";auto=false}render()},150)});
 document.addEventListener("keydown",e=>{if(e.key==="Escape")np.classList.remove("on");else if(e.code==="Space"&&!/INPUT|TEXTAREA|BUTTON/.test(e.target.tagName)&&queue.length){e.preventDefault();toggle()}});
-const RQ=new URLSearchParams(location.search),OD=RQ.get("odeme"),OT=RQ.get("tur");if(OD)history.replaceState(null,"",location.pathname+(DEMO?"?demo":""));
+const RQ=new URLSearchParams(location.search),OD=RQ.get("odeme"),OT=RQ.get("tur");if(OD)history.replaceState(null,"",location.pathname);
 (async()=>{try{await Store.init();if(DEMO)tracks=[...DEMO_T,...tracks];await Promise.all([loadMe(),loadBiz()]);render()}catch(e){console.error(e);main.innerHTML='<p class="em">Bir sorun oluştu. Sayfayı yenile.</p>'}if(OD){try{localStorage.setItem("dr_wl","1")}catch(e){}result(OD==="basarili",OT);if(OD==="basarili")go(OT==="boost"?"home":"me")}else try{if(!localStorage.getItem("dr_wl"))openD($("#wl"))}catch(e){}if("serviceWorker"in navigator)navigator.serviceWorker.register("service-worker.js").catch(()=>{})})();
 })();
 </script>
