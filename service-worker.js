@@ -1,10 +1,15 @@
-const CACHE_NAME = 'doredor-v30';
+const CACHE_NAME = 'doredor-v31';
 const APP_SHELL = [
   './',
   './index.html',
   './style.css',
   './app.js',
-  './manifest.webmanifest',
+  './manifest.json',
+  './tracks.json',
+  './404.html',
+  './gizlilik.html',
+  './kullanim-sartlari.html',
+  './ai-telif.html',
   './icon-192.png',
   './icon-512.png',
   './icon-maskable-512.png'
