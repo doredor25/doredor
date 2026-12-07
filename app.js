@@ -78,7 +78,7 @@
   try { if (window.supabase?.createClient) sb = window.supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY); } catch(err) { console.warn('Supabase başlatılamadı',err); }
   let currentUser = null, profile = null, songs = [], users = [...DEMO_USERS], currentSong = null, playing = false, currentView = 'home', activeProfile = null, chatTarget = null, playRequestId = 0;
   let liked = new Set(), following = new Set(), disliked = new Set(), localMessages = {}, localPosts = [], localSongs = [], searchTerm = '', selectedGenre = '', messageTab = 'chats', reelIndex = 0, reelStartedAt = 0, reelDuration = 30, reelTimer = null, localRequests = [], localGlobalMessages = [], toastTimer = null, boostTarget = {type:'profile',id:''}, messageChannel = null, followers = new Set();
-  const audio = $('#audio');
+  let reelList=[],reelObserver=null,reelMuted=true,tapTimer=null;\n  const reelVideos=()=>songs.filter(s=>safeUrl(s.video_url)).sort((a,b)=>Number(disliked.has(String(a.id)))-Number(disliked.has(String(b.id))));\n  const audio = $('#audio');
   const storage = {get(k,fallback){try{return JSON.parse(localStorage.getItem('doredor:'+k)) ?? fallback}catch{return fallback}},set(k,v){try{localStorage.setItem('doredor:'+k,JSON.stringify(v))}catch{}}};
   const preferences=storage.get('preferences',{autoplay:false,notifications:true,reduceMotion:false,dataSaver:false});
   let recentPlayed=storage.get('recentPlayed',[]), listeningHistory=[], activeLibrary='', libraryRouteActive=false;let repeatMode=storage.get('repeatMode',0),shuffleEnabled=storage.get('shuffleEnabled',false),playOrder=[],queuedSongIds=[],isSeeking=false,queueTab='next';
@@ -111,14 +111,79 @@
   };
   const userAvatar = (user,cls='avatar') => { const url=safeUrl(user?.avatar_url||user?.avatar); return `<div class="${cls}">${url?`<img src="${esc(url)}" alt="">`:esc(initials(user?.username||user?.artist))}</div>`; };
   function notify(message){const el=$('#toast');el.textContent=message;el.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>el.classList.remove('show'),2600)}
-  function setActiveNav(){document.body.classList.toggle('reels-mode',currentView==='reels');document.body.classList.toggle('library-mode',currentView==='library');$$('.nav-btn').forEach(b=>b.classList.toggle('active',b.dataset.action===currentView || (currentView==='profile'&&b.dataset.action==='profile')));}
+  function setActiveNav(){if(currentView!=='reels')reelObserver?.disconnect();document.body.classList.toggle('reels-mode',currentView==='reels');document.body.classList.toggle('library-mode',currentView==='library');$$('.nav-btn').forEach(b=>b.classList.toggle('active',b.dataset.action===currentView || (currentView==='profile'&&b.dataset.action==='profile')));}
   function songRow(song,index=0){const isLiked=liked.has(String(song.id));return `<article class="song-row ${currentSong?.id===song.id?'active':''}"><span class="rank">${index?String(index).padStart(2,'0'):ico('music',15)}</span>${coverHTML(song)}<div class="song-meta"><div class="song-title">${esc(song.title)} ${song.is_demo?'<span class="tag">Demo</span>':''} ${song.is_sponsored?'<span class="tag">Sponsorlu</span>':''}</div><div class="song-by"><button class="text-btn" data-user="${esc(users.find(u=>String(u.id)===String(song.user_id))?.username||song.artist||'Doredor üyesi')}">${esc(song.artist||'Doredor üyesi')}</button> · ${esc(song.tool||'AI music')} ${currentUser&&String(song.user_id||'')===String(currentUser.id)?`· <button class="text-btn" data-boost-song="${esc(song.id)}">Boost</button>`:''}</div></div><div class="song-stats"><span>${ico('chart',13)} ${fmt(song.plays||0)}</span><span>${ico('heart',13)} ${fmt(song.likes_count||0)}</span></div><button class="play-btn" data-play="${esc(song.id)}" aria-label="Çal">${ico(currentSong?.id===song.id&&playing?'pause':'play',17)}</button><button class="like-btn ${isLiked?'liked':''}" data-like="${esc(song.id)}" aria-label="Beğen">${ico('heart',18)}</button></article>`;}
   function songCard(song){return `<article class="song-card"><div class="card-cover">${coverHTML(song)}<button class="card-play" data-play="${esc(song.id)}" aria-label="Çal">${ico('play',17)}</button></div><div class="card-title">${esc(song.title)}</div><div class="card-by">${esc(song.artist||'Doredor üyesi')} · ${fmt(song.plays||0)} dinleme</div></article>`;}
   function section(title,subtitle,content,action=''){return `<section class="section"><div class="section-head"><div><h2 class="section-title"><span class="spark">✳</span>${title}</h2>${subtitle?`<div class="section-sub">${subtitle}</div>`:''}</div>${action?`<button class="text-btn" data-action="${action}">Tümünü gör ${ico('arrow',14)}</button>`:''}</div>${content}</section>`;}
   function emptyState(title,desc,button=''){return `<div class="empty"><strong>${title}</strong>${desc}${button?`<div style="margin-top:14px"><button class="btn btn-primary" data-action="upload">${ico('plus',16)} Şarkı yükle</button></div>`:''}</div>`;}
-  function reelCurrent(){const eligible=songs.filter(x=>x.audio_url||x.src).sort((a,b)=>Number(disliked.has(String(a.id)))-Number(disliked.has(String(b.id))));return eligible[reelIndex%Math.max(eligible.length,1)]||null;}
-  function changeReel(dir){const eligible=songs.filter(x=>x.audio_url||x.src).sort((a,b)=>Number(disliked.has(String(a.id)))-Number(disliked.has(String(b.id))));if(!eligible.length){notify('Reels için ses dosyası olan bir şarkı yüklenmeli.');return;}reelIndex=(reelIndex+dir+eligible.length)%eligible.length;playReel();}
-  async function playReel(){const song=reelCurrent();if(!song)return;clearInterval(reelTimer);currentSong=song;const src=safeUrl(song.audio_url||song.src);if(!src){notify('Bu parçanın ses dosyası yok.');return;}audio.pause();audio.src=src;const start=Math.max(0,Number(song.chorus_start)||0);const end=Number(song.chorus_end)||0;reelDuration=end>start?Math.min(30,end-start):30;const begin=async()=>{try{audio.currentTime=start;await audio.play();reelStartedAt=audio.currentTime;playing=true;updatePlayer();reelTimer=-1;renderReels();reelTimer=setInterval(()=>{const elapsed=audio.currentTime-reelStartedAt;const bar=$('#reelProgress');if(bar)bar.style.width=Math.min(100,elapsed/Math.max(1,reelDuration)*100)+'%';if(elapsed>=reelDuration){clearInterval(reelTimer);if(preferences.autoplay)changeReel(1);else notify('Kesit bitti. Sonraki parça için kaydır.');}},250);}catch(e){notify('Reels oynatılamadı.');}};if(audio.readyState>=1)await begin();else audio.addEventListener('loadedmetadata',begin,{once:true});}function renderReels(){currentView='reels';setActiveNav();const eligible=songs.filter(x=>x.audio_url||x.src).sort((a,b)=>Number(disliked.has(String(a.id)))-Number(disliked.has(String(b.id))));$('#sidebar').innerHTML='';if(!eligible.length){$('#main').innerHTML=`<div class="reels-stage reels-empty" id="reelsStage"><button class="reel-exit" data-action="home" aria-label="Reels'ten çık">×</button><div class="reel-empty-copy"><span class="eyebrow">DOREDOR REELS</span><h2>Akışa hazır mısın?</h2><p>Reels'te şarkılar tam ekran oynar. Yukarı kaydırarak sonraki, aşağı kaydırarak önceki parçaya geçebilirsin.</p><p class="hint">Henüz ses dosyası eklenmiş bir şarkı yok. Reels akışının başlaması için en az bir şarkının ses dosyası yüklenmeli.</p><button class="btn btn-primary" data-action="upload">İlk şarkını yükle</button></div></div>`;return;}reelIndex=Math.min(reelIndex,eligible.length-1);const song=eligible[reelIndex];$('#main').innerHTML=`<div class="reels-stage" id="reelsStage"><div class="reel-art">${song.video_url&&!preferences.dataSaver?`<video src="${esc(safeUrl(song.video_url))}" muted autoplay loop playsinline></video>`:coverHTML(song,'cover')}</div><div class="reel-vignette"></div><button class="reel-exit" data-action="home" aria-label="Reels'ten çık">×</button><div class="reel-top-label">DOREDOR <span>${reelIndex+1} / ${eligible.length}</span></div><div class="reel-copy"><h3>${esc(song.title)}</h3><p>${esc(song.artist||'Doredor')} · ${esc(song.genre||'Diğer')}</p><small>30 saniyelik müzik keşfi</small></div><div class="reel-actions"><button data-reel-action="like" aria-label="Beğen">♥</button><button data-reel-action="dislike" aria-label="Daha az göster">✕</button></div><div class="reel-progress"><span id="reelProgress"></span></div><div class="reel-swipe-hint">↑  Kaydırarak keşfet</div></div>`;const stage=$('#reelsStage');let startY=0,lastWheel=0;stage.ontouchstart=e=>{startY=e.touches[0].clientY;};stage.ontouchend=e=>{const delta=startY-e.changedTouches[0].clientY;if(Math.abs(delta)>45)changeReel(delta>0?1:-1);};stage.onwheel=e=>{e.preventDefault();const now=Date.now();if(now-lastWheel<650)return;lastWheel=now;if(Math.abs(e.deltaY)>18)changeReel(e.deltaY>0?1:-1);};stage.onpointerdown=e=>{if(e.pointerType==='mouse')startY=e.clientY;};stage.onpointerup=e=>{if(e.pointerType==='mouse'){const delta=startY-e.clientY;if(Math.abs(delta)>55)changeReel(delta>0?1:-1);}};if(currentSong?.id!==song.id||audio.paused||!reelTimer)playReel();}
+  function reelCurrent(){return reelList[reelIndex]||null;}
+  function changeReel(dir){const f=$('#reelsFeed');if(f)f.scrollBy({top:dir*f.clientHeight,behavior:'smooth'});}
+  function playReel(){}
+  function reelItem(s,i){
+    const id=esc(s.id),poster=safeUrl(s.cover_url);
+    return `<section class="reel" data-reel="${id}" data-i="${i}">
+      <video src="${esc(safeUrl(s.video_url))}" ${poster?`poster="${esc(poster)}"`:''} loop muted playsinline preload="${i<2&&!preferences.dataSaver?'auto':'metadata'}"></video>
+      <div class="reel-vignette"></div><div class="reel-heart">♥</div>
+      <div class="reel-top-label">DOREDOR <span>${i+1} / ${reelList.length}</span></div>
+      <div class="reel-copy"><h3>${esc(s.title)}</h3><p>${esc(s.artist||'Doredor')} · ${esc(s.genre||'Diğer')}</p><small>${esc(s.tool||'AI music')}</small></div>
+      <div class="reel-actions">
+        <button data-rlike="${id}" class="${liked.has(String(s.id))?'on':''}" aria-label="Beğen">♥<span class="rcount">${fmt(s.likes_count||0)}</span></button>
+        <button data-rskip="${id}" aria-label="Daha az göster">✕</button>
+      </div>
+      <div class="reel-progress"><span></span></div>
+    </section>`;
+  }
+  async function reelLike(id,reel,double){
+    const key=String(id);
+    if(!(double&&liked.has(key)))await toggleLike(id);
+    const on=liked.has(key),song=songs.find(s=>String(s.id)===key);
+    const btn=reel.querySelector('[data-rlike]');
+    if(btn){btn.classList.toggle('on',on);const count=btn.querySelector('.rcount');if(count)count.textContent=fmt(song?.likes_count||0);}
+    if(double||on){const h=reel.querySelector('.reel-heart');if(h){h.classList.remove('pop');void h.offsetWidth;h.classList.add('pop');}}
+  }
+  function setupReelObserver(feed){
+    reelObserver?.disconnect();
+    reelObserver=new IntersectionObserver(entries=>{
+      entries.forEach(en=>{
+        const v=en.target.querySelector('video');if(!v)return;
+        if(en.isIntersecting&&en.intersectionRatio>=.7){
+          reelIndex=+en.target.dataset.i;
+          en.target.classList.remove('paused');
+          v.muted=reelMuted;
+          v.play().catch(()=>{reelMuted=true;v.muted=true;const m=$('#reelMute');if(m)m.textContent='🔇';v.play().catch(()=>{});});
+        }else{v.pause();try{v.currentTime=0;}catch{}}
+      });
+    },{root:feed,threshold:[0,.7]});
+    $$('.reel',feed).forEach(r=>reelObserver.observe(r));
+  }
+  function renderReels(){
+    currentView='reels';setActiveNav();
+    audio.pause();playing=false;updatePlayer();
+    $('#sidebar').innerHTML='';
+    reelList=reelVideos();
+    if(!reelList.length){
+      reelObserver?.disconnect();
+      $('#main').innerHTML=`<div class="reels-wrap reels-empty"><button class="reel-exit" data-action="home" aria-label="Çık">×</button><div class="reel-empty-copy"><span class="eyebrow">DOREDOR REELS</span><h2>Akışa hazır mısın?</h2><p>Reels'te videolu şarkılar tam ekran akar. Yukarı kaydır, sonraki videoya geç.</p><p class="hint">Henüz videolu bir paylaşım yok. Şarkı yüklerken video klip ekle.</p><button class="btn btn-primary" data-action="upload">İlk videonu yükle</button></div></div>`;
+      return;
+    }
+    reelIndex=Math.min(reelIndex,reelList.length-1);
+    $('#main').innerHTML=`<div class="reels-wrap"><button class="reel-exit" data-action="home" aria-label="Çık">×</button><button class="reel-mute" id="reelMute" aria-label="Ses">${reelMuted?'🔇':'🔊'}</button><div class="reels-feed" id="reelsFeed">${reelList.map(reelItem).join('')}</div></div>`;
+    const feed=$('#reelsFeed');
+    feed.scrollTop=reelIndex*feed.clientHeight;
+    setupReelObserver(feed);
+    $('#reelMute').onclick=()=>{reelMuted=!reelMuted;$$('.reel video',feed).forEach(v=>v.muted=reelMuted);$('#reelMute').textContent=reelMuted?'🔇':'🔊';};
+    feed.addEventListener('timeupdate',e=>{const v=e.target,bar=v.parentElement?.querySelector('.reel-progress span');if(bar&&v.duration)bar.style.width=(v.currentTime/v.duration*100)+'%';},true);
+    feed.addEventListener('click',async e=>{
+      const reel=e.target.closest('.reel');if(!reel)return;
+      const lk=e.target.closest('[data-rlike]');
+      if(lk){reelLike(lk.dataset.rlike,reel,false);return;}
+      const sk=e.target.closest('[data-rskip]');
+      if(sk){await setSongFeedback(sk.dataset.rskip,'dislike');changeReel(1);return;}
+      if(e.target.closest('button'))return;
+      if(tapTimer){clearTimeout(tapTimer);tapTimer=null;reelLike(reel.dataset.reel,reel,true);return;}
+      tapTimer=setTimeout(()=>{tapTimer=null;const v=reel.querySelector('video');if(!v)return;if(v.paused){v.play().then(()=>reel.classList.remove('paused')).catch(()=>{});}else{v.pause();reel.classList.add('paused');}},280);
+    });
+  }
   function homeTabIcon(icon){
     const value=String(icon||'');
     if(/^<svg[\s\S]*<\/svg>$/i.test(value))return value;
@@ -221,7 +286,7 @@ function renderBoost(){currentView='boost';setActiveNav();const targetName=boost
   function handleTrackEnded(){if(currentView==='reels'){changeReel(1);return;}if(repeatMode===2){seekTo(0);audio.play().catch(()=>{});return;}if(queuedSongIds.length){nextSong(1);return;}const i=playOrder.indexOf(String(currentSong?.id));if(i>=playOrder.length-1){if(repeatMode===1&&playOrder.length)playSong(playOrder[0]);else{playing=false;updatePlayer();}}else nextSong(1);}
   audio.addEventListener('play',()=>{playing=true;updatePlayer();updateMediaSession();if(currentSong)recordSongPlay(currentSong);});audio.addEventListener('pause',()=>{playing=false;updatePlayer();});audio.addEventListener('timeupdate',updatePlayer);audio.addEventListener('loadedmetadata',()=>{updatePlayer();updateMediaSession();});audio.addEventListener('durationchange',updatePlayer);audio.addEventListener('seeked',()=>{isSeeking=false;updatePlayer();updateMediaPosition();});audio.addEventListener('error',()=>{playing=false;updatePlayer();console.warn('Audio element error:',audio.error?.code,audio.error?.message);});audio.addEventListener('ended',handleTrackEnded);
   async function setSongFeedback(id,reaction){const key=String(id);if(!currentUser||!sb||key.startsWith('demo-')){if(reaction==='like'){liked.add(key);disliked.delete(key);}else if(reaction==='dislike'){disliked.add(key);liked.delete(key);}storage.set('likes',[...liked]);storage.set('dislikes',[...disliked]);return true;}try{const {error}=await sb.from('song_feedback').upsert({user_id:currentUser.id,song_id:key,reaction},{onConflict:'user_id,song_id'});if(error)throw error;if(reaction==='like'){liked.add(key);disliked.delete(key);}else{disliked.add(key);liked.delete(key);}storage.set('likes',[...liked]);storage.set('dislikes',[...disliked]);return true;}catch(err){console.warn('Şarkı tercihi kaydedilemedi:',err);notify('Tercihin kaydedilemedi. SQL güncellemesini çalıştır.');return false;}}
-async function toggleLike(id){const key=String(id);const was=liked.has(key);if(was){if(sb&&currentUser&&!key.startsWith('demo-')){const {error}=await sb.from('song_feedback').delete().eq('user_id',currentUser.id).eq('song_id',key);if(error){console.warn('Beğeni kaldırılamadı:',error);notify('Beğeni kaldırılamadı.');return;}}liked.delete(key);}else{const saved=await setSongFeedback(id,'like');if(!saved)return;}storage.set('likes',[...liked]);const song=songs.find(s=>String(s.id)===key);if(song)song.likes_count=Math.max(0,(song.likes_count||0)+(was?-1:1));render();}async function toggleFollow(name){if(following.has(name))following.delete(name);else following.add(name);storage.set('follows',[...following]);const user=users.find(u=>u.username===name);if(user)user.followers=Math.max(0,(user.followers||0)+(following.has(name)?1:-1));if(sb&&currentUser){try{if(following.has(name)){const target=users.find(u=>u.username===name);if(target?.id)await sb.from('follows').insert({follower_id:currentUser.id,following_id:target.id});}else{const target=users.find(u=>u.username===name);if(target?.id)await sb.from('follows').delete().eq('follower_id',currentUser.id).eq('following_id',target.id);}}catch(e){console.warn('Takip kaydedilemedi',e);}}render();}
+async function toggleLike(id){const key=String(id);const was=liked.has(key);if(was){if(sb&&currentUser&&!key.startsWith('demo-')){const {error}=await sb.from('song_feedback').delete().eq('user_id',currentUser.id).eq('song_id',key);if(error){console.warn('Beğeni kaldırılamadı:',error);notify('Beğeni kaldırılamadı.');return;}}liked.delete(key);}else{const saved=await setSongFeedback(id,'like');if(!saved)return;}storage.set('likes',[...liked]);const song=songs.find(s=>String(s.id)===key);if(song)song.likes_count=Math.max(0,(song.likes_count||0)+(was?-1:1));if(currentView!=='reels')render();}async function toggleFollow(name){if(following.has(name))following.delete(name);else following.add(name);storage.set('follows',[...following]);const user=users.find(u=>u.username===name);if(user)user.followers=Math.max(0,(user.followers||0)+(following.has(name)?1:-1));if(sb&&currentUser){try{if(following.has(name)){const target=users.find(u=>u.username===name);if(target?.id)await sb.from('follows').insert({follower_id:currentUser.id,following_id:target.id});}else{const target=users.find(u=>u.username===name);if(target?.id)await sb.from('follows').delete().eq('follower_id',currentUser.id).eq('following_id',target.id);}}catch(e){console.warn('Takip kaydedilemedi',e);}}render();}
   function openModal(title,html){$('#modal').innerHTML=`<div class="modal-head"><h2 id="modalTitle">${title}</h2><button class="close" data-action="closeModal" aria-label="Kapat">${ico('close',18)}</button></div>${html}`;$('#modalBackdrop').classList.add('open');}
   function closeModal(){$('#modalBackdrop').classList.remove('open','player-modal-open');$('#modal').classList.remove('player-modal');closeQueueDrawer();}
   function showAuth(mode='login',message=''){const signup=mode==='signup';$('#authScreen').hidden=false;$('#authScreen').innerHTML=`<div class="auth-card"><div class="brand"><span class="brand-mark">${ico('note',22)}</span>Doredor<span>.</span></div><h1>${signup?'Topluluğa katıl.':'Tekrar hoş geldin.'}</h1><p>${signup?'Müziğini paylaşmak için hesabını oluştur.':'Müzik dünyana kaldığın yerden devam et.'}</p><form id="authForm">${signup?'<div class="field"><label for="authName">Kullanıcı adı</label><input id="authName" autocomplete="username" minlength="3" maxlength="20" pattern="[a-zA-Z0-9_.]+" required placeholder="ornek_kullanici"></div>':''}<div class="field"><label for="authEmail">E-posta</label><input id="authEmail" type="email" autocomplete="email" required placeholder="ornek@mail.com"></div><div class="field"><label for="authPassword">Şifre</label><input id="authPassword" type="password" minlength="6" autocomplete="${signup?'new-password':'current-password'}" required placeholder="En az 6 karakter"></div><div class="form-error" id="authError">${esc(message)}</div><button class="btn btn-primary" type="submit">${signup?'Hesap oluştur':'Giriş yap'}</button></form><div class="auth-switch">${signup?'Zaten hesabın var mı?':'Henüz hesabın yok mu?'} <button data-authmode="${signup?'login':'signup'}">${signup?'Giriş yap':'Kaydol'}</button></div><p class="hint" style="margin-top:18px">Devam ederek topluluk kurallarını ve kullanım koşullarını kabul etmiş olursun.</p></div>`;}
