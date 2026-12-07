@@ -119,72 +119,120 @@
   function section(title,subtitle,content,action=''){return `<section class="section"><div class="section-head"><div><h2 class="section-title"><span class="spark">✳</span>${title}</h2>${subtitle?`<div class="section-sub">${subtitle}</div>`:''}</div>${action?`<button class="text-btn" data-action="${action}">Tümünü gör ${ico('arrow',14)}</button>`:''}</div>${content}</section>`;}
   function emptyState(title,desc,button=''){return `<div class="empty"><strong>${title}</strong>${desc}${button?`<div style="margin-top:14px"><button class="btn btn-primary" data-action="upload">${ico('plus',16)} Şarkı yükle</button></div>`:''}</div>`;}
   function reelCurrent(){return reelList[reelIndex]||null;}
-  function changeReel(dir){const f=$('#reelsFeed');if(f)f.scrollBy({top:dir*f.clientHeight,behavior:'smooth'});}
-  function playReel(){}
-  function reelItem(s,i){
-    const id=esc(s.id),poster=safeUrl(s.cover_url);
-    return `<section class="reel" data-reel="${id}" data-i="${i}">
-      <video src="${esc(safeUrl(s.video_url))}" ${poster?`poster="${esc(poster)}"`:''} loop muted playsinline preload="${i<2&&!preferences.dataSaver?'auto':'metadata'}"></video>
-      <div class="reel-vignette"></div><div class="reel-heart">♥</div>
-      <div class="reel-top-label">DOREDOR <span>${i+1} / ${reelList.length}</span></div>
-      <div class="reel-copy"><h3>${esc(s.title)}</h3><p>${esc(s.artist||'Doredor')} · ${esc(s.genre||'Diğer')}</p><small>${esc(s.tool||'AI music')}</small></div>
-      <div class="reel-actions">
-        <button data-rlike="${id}" class="${liked.has(String(s.id))?'on':''}" aria-label="Beğen">♥<span class="rcount">${fmt(s.likes_count||0)}</span></button>
-        <button data-rskip="${id}" aria-label="Daha az göster">✕</button>
-      </div>
-      <div class="reel-progress"><span></span></div>
-    </section>`;
+  function changeReel(dir){
+    const feed=$('#reelsFeed');
+    if(!feed)return;
+    const next=Math.max(0,Math.min(reelList.length-1,reelIndex+Number(dir||0)));
+    const card=$('.rd-reel-card[data-i="'+next+'"]',feed);
+    if(card)feed.scrollTo({top:card.offsetTop,behavior:'smooth'});
   }
-  async function reelLike(id,reel,double){
+  function playReel(){
+    const card=$('.rd-reel-card[data-i="'+reelIndex+'"]');
+    const video=card?.querySelector('video');
+    if(!video)return;
+    if(video.paused){video.play().then(()=>card.classList.remove('is-paused')).catch(()=>notify('Video oynatılamadı.')); }
+    else{video.pause();card.classList.add('is-paused');}
+  }
+  function reelItem(s,i){
+    const id=esc(s.id),poster=safeUrl(s.cover_url||s.cover);
+    return `<article class="rd-reel-card" data-reel="${id}" data-i="${i}">
+      <video class="rd-reel-video" src="${esc(safeUrl(s.video_url))}" ${poster?`poster="${esc(poster)}"`:''} loop muted playsinline webkit-playsinline preload="${i<2&&!preferences.dataSaver?'auto':'metadata'}"></video>
+      <div class="rd-reel-shade" aria-hidden="true"></div>
+      <div class="rd-reel-center-heart" aria-hidden="true">♥</div>
+      <div class="rd-reel-caption">
+        <div class="rd-reel-artist">@${esc(s.artist||'doredor')}</div>
+        <h2>${esc(s.title||'İsimsiz parça')}</h2>
+        <p>${esc(s.genre||'Diğer')} <span>·</span> ${esc(s.tool||'AI music')}</p>
+      </div>
+      <div class="rd-reel-actions">
+        <button class="rd-reel-action ${liked.has(String(s.id))?'is-liked':''}" data-rlike="${id}" aria-label="Beğen"><span class="rd-reel-action-icon">♥</span><span class="rd-reel-count">${fmt(s.likes_count||0)}</span></button>
+        <button class="rd-reel-action" data-rskip="${id}" aria-label="Bu içeriği daha az göster"><span class="rd-reel-action-icon">⌄</span><span class="rd-reel-action-label">Geç</span></button>
+      </div>
+      <div class="rd-reel-progress"><span></span></div>
+    </article>`;
+  }
+  async function reelLike(id,card,double){
     const key=String(id);
     if(!(double&&liked.has(key)))await toggleLike(id);
     const on=liked.has(key),song=songs.find(s=>String(s.id)===key);
-    const btn=reel.querySelector('[data-rlike]');
-    if(btn){btn.classList.toggle('on',on);const count=btn.querySelector('.rcount');if(count)count.textContent=fmt(song?.likes_count||0);}
-    if(double||on){const h=reel.querySelector('.reel-heart');if(h){h.classList.remove('pop');void h.offsetWidth;h.classList.add('pop');}}
+    const btn=card?.querySelector('[data-rlike]');
+    if(btn){btn.classList.toggle('is-liked',on);const count=btn.querySelector('.rd-reel-count');if(count)count.textContent=fmt(song?.likes_count||0);}
+    if(double||on){const heart=card?.querySelector('.rd-reel-center-heart');if(heart){heart.classList.remove('is-pop');void heart.offsetWidth;heart.classList.add('is-pop');}}
   }
   function setupReelObserver(feed){
     reelObserver?.disconnect();
     reelObserver=new IntersectionObserver(entries=>{
-      entries.forEach(en=>{
-        const v=en.target.querySelector('video');if(!v)return;
-        if(en.isIntersecting&&en.intersectionRatio>=.7){
-          reelIndex=+en.target.dataset.i;
-          en.target.classList.remove('paused');
-          v.muted=reelMuted;
-          v.play().catch(()=>{reelMuted=true;v.muted=true;const m=$('#reelMute');if(m)m.textContent='🔇';v.play().catch(()=>{});});
-        }else{v.pause();try{v.currentTime=0;}catch{}}
+      entries.forEach(entry=>{
+        const card=entry.target,video=card.querySelector('video');
+        if(!video)return;
+        if(entry.isIntersecting&&entry.intersectionRatio>=.65){
+          reelIndex=Number(card.dataset.i)||0;
+          $$('.rd-reel-card',feed).forEach(other=>{if(other!==card){const v=other.querySelector('video');v?.pause();}});
+          video.muted=reelMuted;
+          const promise=video.play();
+          if(promise?.catch)promise.catch(()=>{
+            video.muted=true;reelMuted=true;
+            const mute=$('#rdReelMute');if(mute)mute.textContent='🔇';
+            video.play().catch(()=>card.classList.add('is-paused'));
+          });
+          card.classList.remove('is-paused');
+        }else{
+          video.pause();
+          card.classList.remove('is-paused');
+        }
       });
-    },{root:feed,threshold:[0,.7]});
-    $$('.reel',feed).forEach(r=>reelObserver.observe(r));
+    },{root:feed,threshold:[0,.35,.65,.85]});
+    $$('.rd-reel-card',feed).forEach(card=>reelObserver.observe(card));
   }
   function renderReels(){
     currentView='reels';setActiveNav();
     audio.pause();playing=false;updatePlayer();
     $('#sidebar').innerHTML='';
     reelList=reelVideos();
+    reelObserver?.disconnect();
     if(!reelList.length){
-      reelObserver?.disconnect();
-      $('#main').innerHTML=`<div class="reels-wrap reels-empty"><button class="reel-exit" data-action="home" aria-label="Çık">×</button><div class="reel-empty-copy"><span class="eyebrow">DOREDOR REELS</span><h2>Akışa hazır mısın?</h2><p>Reels'te videolu şarkılar tam ekran akar. Yukarı kaydır, sonraki videoya geç.</p><p class="hint">Henüz videolu bir paylaşım yok. Şarkı yüklerken video klip ekle.</p><button class="btn btn-primary" data-action="upload">İlk videonu yükle</button></div></div>`;
+      $('#main').innerHTML=`<section class="rd-reels-screen rd-reels-empty">
+        <header class="rd-reels-header"><button class="rd-reel-top-button" data-action="home" aria-label="Kapat">×</button><strong>DOREDOR <span>REELS</span></strong><span class="rd-reel-header-spacer"></span></header>
+        <div class="rd-reel-empty-content"><div class="rd-reel-empty-icon">▶</div><h1>Henüz video yok</h1><p>Reels akışında yalnızca video klip eklenmiş şarkılar görünür.</p><button class="rd-reel-upload" data-action="upload">Video klipli şarkı yükle</button></div>
+      </section>`;
       return;
     }
-    reelIndex=Math.min(reelIndex,reelList.length-1);
-    $('#main').innerHTML=`<div class="reels-wrap"><button class="reel-exit" data-action="home" aria-label="Çık">×</button><button class="reel-mute" id="reelMute" aria-label="Ses">${reelMuted?'🔇':'🔊'}</button><div class="reels-feed" id="reelsFeed">${reelList.map(reelItem).join('')}</div></div>`;
+    reelIndex=Math.max(0,Math.min(reelIndex,reelList.length-1));
+    $('#main').innerHTML=`<section class="rd-reels-screen">
+      <header class="rd-reels-header">
+        <button class="rd-reel-top-button" data-action="home" aria-label="Reels ekranını kapat">×</button>
+        <strong>DOREDOR <span>REELS</span></strong>
+        <button class="rd-reel-top-button" id="rdReelMute" aria-label="Sesi aç veya kapat">${reelMuted?'🔇':'🔊'}</button>
+      </header>
+      <div class="rd-reels-feed" id="reelsFeed">${reelList.map(reelItem).join('')}</div>
+    </section>`;
     const feed=$('#reelsFeed');
-    feed.scrollTop=reelIndex*feed.clientHeight;
+    const active=$('.rd-reel-card[data-i="'+reelIndex+'"]',feed);
+    if(active)feed.scrollTop=active.offsetTop;
     setupReelObserver(feed);
-    $('#reelMute').onclick=()=>{reelMuted=!reelMuted;$$('.reel video',feed).forEach(v=>v.muted=reelMuted);$('#reelMute').textContent=reelMuted?'🔇':'🔊';};
-    feed.addEventListener('timeupdate',e=>{const v=e.target,bar=v.parentElement?.querySelector('.reel-progress span');if(bar&&v.duration)bar.style.width=(v.currentTime/v.duration*100)+'%';},true);
-    feed.addEventListener('click',async e=>{
-      const reel=e.target.closest('.reel');if(!reel)return;
-      const lk=e.target.closest('[data-rlike]');
-      if(lk){reelLike(lk.dataset.rlike,reel,false);return;}
-      const sk=e.target.closest('[data-rskip]');
-      if(sk){await setSongFeedback(sk.dataset.rskip,'dislike');changeReel(1);return;}
-      if(e.target.closest('button'))return;
-      if(tapTimer){clearTimeout(tapTimer);tapTimer=null;reelLike(reel.dataset.reel,reel,true);return;}
-      tapTimer=setTimeout(()=>{tapTimer=null;const v=reel.querySelector('video');if(!v)return;if(v.paused){v.play().then(()=>reel.classList.remove('paused')).catch(()=>{});}else{v.pause();reel.classList.add('paused');}},280);
+    $('#rdReelMute').addEventListener('click',()=>{
+      reelMuted=!reelMuted;
+      $('#rdReelMute').textContent=reelMuted?'🔇':'🔊';
+      const card=$('.rd-reel-card[data-i="'+reelIndex+'"]',feed),video=card?.querySelector('video');
+      if(video){video.muted=reelMuted;if(!video.paused)video.play().catch(()=>{});}
     });
+    feed.addEventListener('timeupdate',event=>{
+      const video=event.target;
+      if(!(video instanceof HTMLVideoElement)||!video.duration)return;
+      const bar=video.closest('.rd-reel-card')?.querySelector('.rd-reel-progress span');
+      if(bar)bar.style.width=(video.currentTime/video.duration*100)+'%';
+    },true);
+    feed.addEventListener('click',async event=>{
+      const card=event.target.closest('.rd-reel-card');if(!card)return;
+      const like=event.target.closest('[data-rlike]');
+      if(like){event.preventDefault();event.stopPropagation();await reelLike(like.dataset.rlike,card,false);return;}
+      const skip=event.target.closest('[data-rskip]');
+      if(skip){event.preventDefault();event.stopPropagation();await setSongFeedback(skip.dataset.rskip,'dislike');changeReel(1);return;}
+      if(event.target.closest('button'))return;
+      if(tapTimer){clearTimeout(tapTimer);tapTimer=null;await reelLike(card.dataset.reel,card,true);return;}
+      tapTimer=setTimeout(()=>{tapTimer=null;if(card.dataset.i===String(reelIndex))playReel();},260);
+    });
+    feed.addEventListener('scroll',()=>{const index=Math.round(feed.scrollTop/Math.max(1,feed.clientHeight));if(Number.isFinite(index))reelIndex=Math.max(0,Math.min(index,reelList.length-1));},{passive:true});
   }
   function homeTabIcon(icon){
     const value=String(icon||'');
