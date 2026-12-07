@@ -4,19 +4,30 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
   <meta name="theme-color" content="#100d19">
+  <meta name="description" content="Doredor, yapay zekâ ile üretilen müzikleri keşfetmek ve müzik topluluğuyla paylaşmak için bir platform.">
+  <meta name="robots" content="index,follow">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="canonical" href="https://doredor25.github.io/doredor/">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23100d19'/%3E%3Cpath d='M39 10v33a9 9 0 1 1-6-8.5V18l19-4v23a9 9 0 1 1-6-8.5V10z' fill='%23b58cff'/%3E%3C/svg%3E">
+  <link rel="manifest" href="./manifest.json">
   <link rel="apple-touch-icon" href="./icon-192.png">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Doredor">
+  <meta property="og:title" content="Doredor — AI Music Community">
+  <meta property="og:description" content="Yapay zekâ ile üretilen müzikleri keşfet, paylaş ve topluluğa katıl.">
+  <meta property="og:url" content="https://doredor25.github.io/doredor/">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Doredor — AI Music Community">
+  <meta name="twitter:description" content="Yapay zekâ müzik topluluğu.">
   <title>Doredor — AI Music Community</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="./style.css?v=20261207-18">
+  <link rel="stylesheet" href="./style.css?v=20261208-1">
 </head>
 <body>
+  <a class="skip-link" href="#main">Ana içeriğe geç</a>
   <div class="shell">
     <header class="topbar">
+      <button class="mobile-menu-toggle" id="mobileMenuToggle" type="button" aria-expanded="false" aria-controls="primaryNav" aria-label="Menüyü aç">☰</button>
       <a class="brand" href="#home" aria-label="Doredor ana sayfa"><span class="brand-mark" id="brandIcon"></span>Doredor<span>.</span></a>
       <label class="top-search" aria-label="Doredor'da ara"><span class="search-symbol">⌕</span><input id="globalSearch" type="search" placeholder="Şarkı, sanatçı veya tür ara..." autocomplete="off"><button type="button" id="clearSearch" aria-label="Aramayı temizle">×</button></label>
       <div class="top-actions">
@@ -24,7 +35,7 @@
         <button class="icon-btn" data-action="settings" aria-label="Ayarlar" title="Ayarlar" id="settingsBtn"></button>
       </div>
     </header>
-  <nav class="bottom-nav" aria-label="Ana menü">
+  <nav class="bottom-nav" id="primaryNav" aria-label="Ana menü">
     <button class="nav-btn active" data-action="home" id="navHome"></button>
     <button class="nav-btn" data-action="discover" id="navDiscover"></button>
     <button class="nav-btn" data-action="reels" id="navReels"></button>
@@ -32,10 +43,30 @@
     <button class="nav-btn" data-action="profile" id="navProfile"></button>
   </nav>
     <div class="layout">
-      <main class="main-col" id="main"></main>
+      <main class="main-col" id="main" tabindex="-1">
+        <section class="static-fallback section" aria-labelledby="fallbackTitle">
+          <h1 id="fallbackTitle">Doredor müzik akışı</h1>
+          <p>Uygulama içeriği yüklenemediğinde bu alan görünür. Şarkı kataloğu yüklendiğinde parçalar burada listelenir.</p>
+          <div id="staticTrackCards" class="song-list">
+            <article class="song-row static-track-card"><span class="rank">♫</span><div class="cover" aria-hidden="true">♪</div><div class="song-meta"><div class="song-title">Henüz katalog parçası eklenmedi</div><div class="song-by">İlk parçanı paylaşmak için uygulamayı kullan.</div></div></article>
+          </div>
+        </section>
+      </main>
       <aside class="sidebar" id="sidebar"></aside>
     </div>
-    <div class="footer-note">Doredor · AI music, human connection.</div>
+    <footer class="footer-note">
+      <p>Doredor · AI music, human connection.</p>
+      <nav class="footer-links" aria-label="Yasal bilgiler">
+        <a href="./gizlilik.html">Gizlilik</a>
+        <a href="./kullanim-sartlari.html">Kullanım şartları</a>
+        <a href="./ai-telif.html">Yapay zekâ, içerik ve telif</a>
+      </nav>
+      <form class="join-form" id="joinForm" action="FORM_ENDPOINT_PLACEHOLDER" method="post">
+        <label for="joinEmail">Topluluğa katıl — e-posta adresin</label>
+        <div class="join-form-row"><input id="joinEmail" name="email" type="email" autocomplete="email" placeholder="ornek@eposta.com" required><button class="btn btn-primary" type="submit">Katıl</button></div>
+        <p class="join-help" id="joinHelp" role="status">Formu etkinleştirmek için Formspree benzeri servisten aldığın gerçek endpoint'i action alanına ekle.</p>
+      </form>
+    </footer>
   </div>
 
   <section class="player" id="player" aria-label="Müzik çalar">
@@ -46,13 +77,61 @@
       <button class="big-play" data-action="togglePlay" aria-label="Oynat veya duraklat" id="toggleBtn"></button>
       <button data-action="next" aria-label="Sonraki" id="nextBtn"></button>
     </div>
-    <div class="progress"><span id="progressBar"></span><input id="progressSeek" type="range" min="0" max="0" step="0.1" value="0" aria-label="Şarkıda konum" style="position:absolute;inset:-8px 0;width:100%;height:20px;opacity:0;pointer-events:auto;cursor:pointer"></div>
+    <div class="progress"><span id="progressBar"></span><input id="progressSeek" type="range" min="0" max="0" step="0.1" value="0" aria-label="Şarkıda konum"></div>
+    <label class="volume-control" for="volumeSeek">Ses <input id="volumeSeek" type="range" min="0" max="1" step="0.01" value="1" aria-label="Ses seviyesi"></label>
   </section>
   <div class="modal-backdrop" id="modalBackdrop" role="presentation"><section class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle"></section></div>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
   <div class="auth-screen" id="authScreen" hidden></div>
   <audio id="audio" preload="metadata"></audio>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-  <script src="./app.js?v=20261207-18"></script>
+  <script src="./app.js?v=20261208-1"></script>
+
+  <script>
+  (() => {
+    'use strict';
+    const menuButton=document.getElementById('mobileMenuToggle');
+    const nav=document.getElementById('primaryNav');
+    const closeMenu=()=>{if(!menuButton||!nav)return;nav.classList.remove('menu-open');menuButton.setAttribute('aria-expanded','false');menuButton.setAttribute('aria-label','Menüyü aç');};
+    menuButton?.addEventListener('click',()=>{const open=menuButton.getAttribute('aria-expanded')!=='true';menuButton.setAttribute('aria-expanded',String(open));menuButton.setAttribute('aria-label',open?'Menüyü kapat':'Menüyü aç');nav?.classList.toggle('menu-open',open);});
+    nav?.addEventListener('click',e=>{if(e.target.closest('button'))closeMenu();});
+    document.addEventListener('keydown',e=>{if(e.key==='Escape')closeMenu();});
+    const audio=document.getElementById('audio');
+    const volume=document.getElementById('volumeSeek');
+    if(audio&&volume){audio.volume=Number(volume.value);volume.addEventListener('input',()=>{audio.volume=Number(volume.value);});}
+    const seek=document.getElementById('progressSeek');
+    if(audio&&seek){let dragging=false;seek.addEventListener('input',()=>{dragging=true;if(Number.isFinite(audio.duration))audio.currentTime=Math.min(audio.duration,Math.max(0,Number(seek.value)));});seek.addEventListener('change',()=>{dragging=false;});audio.addEventListener('timeupdate',()=>{if(!dragging&&Number.isFinite(audio.duration)){seek.max=audio.duration;seek.value=audio.currentTime;}});}
+    document.addEventListener('keydown',e=>{
+      if(e.code!=='Space'||e.repeat||e.altKey||e.ctrlKey||e.metaKey)return;
+      const el=e.target;
+      if(el?.isContentEditable||/^(INPUT|TEXTAREA|SELECT|BUTTON|A)$/.test(el?.tagName||''))return;
+      if(!audio||!audio.src)return;
+      e.preventDefault();
+      if(audio.paused)audio.play().catch(err=>console.warn('Klavye oynatma komutu başarısız:',err));else audio.pause();
+    });
+    if('mediaSession'in navigator&&audio){
+      const handlers={play:()=>audio.play().catch(()=>{}),pause:()=>audio.pause(),seekbackward:()=>{audio.currentTime=Math.max(0,audio.currentTime-10);},seekforward:()=>{audio.currentTime=Math.min(audio.duration||Infinity,audio.currentTime+10);}};
+      Object.entries(handlers).forEach(([name,handler])=>{try{navigator.mediaSession.setActionHandler(name,handler);}catch{}});
+    }
+    const live=document.createElement('p');live.className='sr-only';live.id='resultAnnouncement';live.setAttribute('aria-live','polite');live.setAttribute('aria-atomic','true');document.querySelector('.main-col')?.prepend(live);
+    const main=document.getElementById('main');
+    if(main&&window.MutationObserver){let timer;new MutationObserver(()=>{clearTimeout(timer);timer=setTimeout(()=>{const count=main.querySelectorAll('.song-row:not(.static-track-card),.song-card').length;live.textContent=count+' şarkı sonucu gösteriliyor.';},120);}).observe(main,{childList:true,subtree:true});}
+    const join=document.getElementById('joinForm');
+    join?.addEventListener('submit',e=>{if(join.action.includes('FORM_ENDPOINT_PLACEHOLDER')){e.preventDefault();const help=document.getElementById('joinHelp');if(help)help.textContent='E-posta formu henüz bağlı değil. Form servisi endpoint adresini ekledikten sonra etkinleşecek.';}});
+    fetch('./tracks.json',{cache:'no-cache'}).then(r=>{if(!r.ok)throw new Error('tracks.json HTTP '+r.status);return r.json();}).then(tracks=>{
+      if(!Array.isArray(tracks))throw new TypeError('tracks.json bir dizi olmalı');
+      const host=document.getElementById('staticTrackCards');if(!host||!tracks.length)return;
+      host.replaceChildren(...tracks.map(track=>{
+        const article=document.createElement('article');article.className='song-row static-track-card';
+        const cover=document.createElement('div');cover.className='cover';
+        if(track.cover_url){const img=document.createElement('img');img.src=track.cover_url;img.alt=(track.title||'')+' kapak görseli';img.loading='lazy';img.width=96;img.height=96;cover.append(img);}else cover.textContent='♫';
+        const meta=document.createElement('div');meta.className='song-meta';
+        const title=document.createElement('div');title.className='song-title';title.textContent=track.title||'İsimsiz parça';
+        const by=document.createElement('div');by.className='song-by';by.textContent=[track.artist,track.genre].filter(Boolean).join(' · ');
+        meta.append(title,by);article.append(cover,meta);return article;
+      }));
+    }).catch(err=>console.warn('tracks.json yüklenemedi; HTML yedek içeriği korunuyor:',err));
+  })();
+  </script>
 </body>
 </html>
