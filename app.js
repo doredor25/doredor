@@ -260,5 +260,25 @@ const {data,error}=await sb.from('messages').insert({sender_id:currentUser.id,re
   let playerTouchY=0;$('#modalBackdrop').addEventListener('touchstart',e=>{playerTouchY=e.touches[0].clientY;},{passive:true});$('#modalBackdrop').addEventListener('touchend',e=>{if(!$('#queueDrawer')?.classList.contains('open')){if(playerTouchY-e.changedTouches[0].clientY>55)openQueueDrawer();return;}if(playerTouchY-e.changedTouches[0].clientY< -55)closeQueueDrawer();},{passive:true});
   $('#modalBackdrop').addEventListener('click',e=>{if(e.target===$('#modalBackdrop'))closeModal();});
   document.addEventListener('keydown',e=>{if(e.key==='Escape')closeModal();});
-  async function boot(){if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('./service-worker.js').catch(err=>console.info('Service worker etkin değil:',err)));}if(sb){try{const {data}=await sb.auth.getSession();if(data.session?.user){await onSignedIn(data.session.user);return;}sb.auth.onAuthStateChange((event,session)=>{if(event==='SIGNED_IN'&&session?.user){onSignedIn(session.user);}if(event==='SIGNED_OUT'){currentUser=null;profile=null;showAuth('login');}});}catch(err){console.warn(err);}}songs=[...DEMO_SONGS];users=[...DEMO_USERS];renderHome();}
+  async function boot(){
+    if('serviceWorker' in navigator){
+      window.addEventListener('load',()=>navigator.serviceWorker.register('./service-worker.js').catch(err=>console.info('Service worker etkin değil:',err)));
+    }
+    // Render the demo feed immediately; session restoration must never block the app shell.
+    songs=[...DEMO_SONGS];
+    users=[...DEMO_USERS];
+    renderHome();
+    if(!sb)return;
+    try{
+      sb.auth.onAuthStateChange((event,session)=>{
+        if(event==='SIGNED_IN'&&session?.user)onSignedIn(session.user);
+        if(event==='SIGNED_OUT'){currentUser=null;profile=null;songs=[...DEMO_SONGS];users=[...DEMO_USERS];showAuth('login');renderHome();}
+      });
+      const {data,error}=await sb.auth.getSession();
+      if(error)throw error;
+      if(data.session?.user)await onSignedIn(data.session.user);
+    }catch(err){
+      console.warn('Oturum geri yüklenemedi; demo akışı açık kalacak:',err);
+    }
+  }
   boot();
