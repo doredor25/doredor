@@ -1,127 +1,263 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="tr">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-  <meta name="theme-color" content="#100d19">
-  <meta name="description" content="Doredor, yapay zekâ ile üretilen müzikleri keşfetmek ve müzik topluluğuyla paylaşmak için bir platform.">
-  <meta name="robots" content="index,follow">
-  <meta name="apple-mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-  <link rel="canonical" href="https://doredor25.github.io/doredor/">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23100d19'/%3E%3Cpath d='M39 10v33a9 9 0 1 1-6-8.5V18l19-4v23a9 9 0 1 1-6-8.5V10z' fill='%23b58cff'/%3E%3C/svg%3E">
-  <link rel="manifest" href="./manifest.json">
-  <link rel="apple-touch-icon" href="./icon-192.png">
-  <meta property="og:type" content="website">
-  <meta property="og:site_name" content="Doredor">
-  <meta property="og:title" content="Doredor — AI Music Community">
-  <meta property="og:description" content="Yapay zekâ ile üretilen müzikleri keşfet, paylaş ve topluluğa katıl.">
-  <meta property="og:url" content="https://doredor25.github.io/doredor/">
-  <meta name="twitter:card" content="summary">
-  <meta name="twitter:title" content="Doredor — AI Music Community">
-  <meta name="twitter:description" content="Yapay zekâ müzik topluluğu.">
-  <title>Doredor — AI Music Community</title>
-  <link rel="stylesheet" href="./style.css?v=20261207-2">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#030303">
+<meta name="description" content="Doredor: yapay zeka şarkılarını yükle, dinle, paylaş.">
+<title>Doredor — AI Music</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<style>
+:root{color-scheme:dark;--bg:#030303;--mu:#aaa;--red:#ff1f3d;--gl:rgba(30,30,36,.55);--ed:rgba(255,255,255,.12);--sb:72px;--nav:0px;--pl:72px;--pb:calc(var(--pl) + env(safe-area-inset-bottom));--f:Roboto,system-ui,-apple-system,"Segoe UI",Arial,sans-serif}
+*{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%}
+body{background:var(--bg);color:#fff;font:400 14px/1.45 var(--f);overflow:hidden}
+body::before{content:"";position:fixed;inset:0;z-index:-1;background:radial-gradient(46rem 30rem at 8% 0,rgba(255,31,61,.24),transparent 70%),radial-gradient(40rem 30rem at 96% 45%,rgba(120,90,255,.22),transparent 70%)}
+button,input{font:inherit;color:inherit}
+button{background:none;border:0;cursor:pointer;text-align:left}
+svg{width:24px;height:24px;fill:currentColor;flex:none}
+:focus-visible{outline:2px solid #fff;outline-offset:2px;border-radius:6px}
+.gl{background:var(--gl);border:1px solid var(--ed)}
+@supports (backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px)){.gl{-webkit-backdrop-filter:blur(22px) saturate(150%);backdrop-filter:blur(22px) saturate(150%)}}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.gl{background:rgba(22,22,27,.97)}}
+#top{position:fixed;inset:0 0 auto;height:64px;z-index:20;display:flex;align-items:center;gap:12px;padding:0 16px;border-width:0 0 1px}
+.logo{font-weight:800;font-size:20px;letter-spacing:-.03em;min-width:56px;color:#fff;text-decoration:none}
+.logo i{color:var(--red);font-style:normal}
+#sf{flex:1;max-width:540px;margin:0 auto;display:flex;align-items:center;gap:8px;height:42px;padding:0 14px;border-radius:10px;background:rgba(255,255,255,.1);border:1px solid var(--ed)}
+#sf input{flex:1;min-width:0;background:none;border:0;outline:0}
+#sf input::placeholder{color:var(--mu)}
+.ib{width:40px;height:40px;border-radius:50%;display:grid;place-items:center}
+.ib:hover{background:rgba(255,255,255,.14)}
+#sb{position:fixed;top:64px;left:0;bottom:var(--pb);width:var(--sb);z-index:15;display:flex;flex-direction:column;align-items:center;gap:6px;padding-top:8px;border-width:0 1px 0 0}
+.tab{width:64px;padding:8px 0;border-radius:12px;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:10px;color:var(--mu);text-align:center}
+.tab[aria-current=page]{color:#fff;background:rgba(255,255,255,.14)}
+#main{position:fixed;top:64px;left:var(--sb);right:0;bottom:var(--pb);overflow:auto;padding:16px 24px 32px}
+.ch{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding-bottom:4px}
+.c{padding:7px 14px;border-radius:8px;background:rgba(255,255,255,.1);border:1px solid var(--ed);white-space:nowrap}
+.c[aria-pressed=true]{background:#fff;color:#000}
+.sh{margin:24px 0 10px;font-size:22px;font-weight:700}
+.mu{color:var(--mu)}
+.row{display:flex;gap:16px;overflow-x:auto;scrollbar-width:none;padding-bottom:12px;scroll-snap-type:x proximity}
+.gd{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:16px}
+.cd{flex:none;width:160px;scroll-snap-align:start}
+.gd .cd{width:auto}
+.th{position:relative;aspect-ratio:1;border-radius:8px;overflow:hidden;display:grid;place-items:center;background:linear-gradient(135deg,hsl(var(--h) 70% 46%),hsl(calc(var(--h) + 50) 60% 22%))}
+.th img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.ov{position:absolute;inset:0;display:grid;place-items:center;background:rgba(0,0,0,.4);opacity:0;transition:opacity .15s}
+.ov svg{width:44px;height:44px;padding:10px;border-radius:50%;background:rgba(0,0,0,.65)}
+.cd:hover .ov,.cd:focus-visible .ov,.cd2:hover .ov{opacity:1}
+.t,.a,.rt b{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.t{margin-top:8px;font-weight:500}
+.a{color:var(--mu)}
+.rw{display:flex;align-items:center;gap:8px;padding:6px 0;border-bottom:1px solid var(--ed)}
+.cd2{flex:1;min-width:0;display:flex;align-items:center;gap:12px}
+.cd2 .th{width:48px;height:48px;border-radius:6px;flex:none}
+.rt{min-width:0;display:flex;flex-direction:column}
+.em{text-align:center;padding:12vh 16px;color:var(--mu)}
+.em svg{width:56px;height:56px}.em h2{color:#fff;margin:12px 0 4px}
+.bt{background:#fff;color:#000;border-radius:99px;padding:10px 20px;font-weight:600;text-align:center}
+.bt:disabled{opacity:.5}
+.b2{padding:10px 16px;border-radius:99px}
+input[type=range]{-webkit-appearance:none;appearance:none;background:none;height:16px;width:100%;cursor:pointer}
+input[type=range]::-webkit-slider-runnable-track{height:3px;border-radius:2px;background:linear-gradient(90deg,var(--red) var(--p,0%),rgba(255,255,255,.25) 0)}
+input[type=range]::-moz-range-track{height:3px;border-radius:2px;background:linear-gradient(90deg,var(--red) var(--p,0%),rgba(255,255,255,.25) 0)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:12px;height:12px;border-radius:50%;background:#fff;margin-top:-4.5px}
+input[type=range]::-moz-range-thumb{width:12px;height:12px;border:0;border-radius:50%;background:#fff}
+#pl{position:fixed;inset:auto 0 0;height:var(--pb);padding:0 16px env(safe-area-inset-bottom);z-index:30;display:flex;align-items:center;gap:16px;border-width:1px 0 0}
+#pr{position:absolute;inset:-8px 0 auto}
+.pc{display:flex;align-items:center;gap:4px}
+#pp{width:44px;height:44px;border-radius:50%;background:#fff;color:#000;display:grid;place-items:center}
+#tm{color:var(--mu);font-size:12px;white-space:nowrap}
+#pi{flex:1;min-width:0;display:flex;align-items:center;gap:12px}
+#pt .th{width:48px;height:48px;border-radius:6px}
+#pt .ov{display:none}
+#pi>span:last-child{min-width:0}
+#vl{width:90px}
+#np{position:fixed;inset:0 0 var(--pb);z-index:25;display:flex;flex-direction:column;padding:12px 16px;background:var(--bg);overflow:hidden;transform:translateY(100%);visibility:hidden;transition:transform .3s,visibility 0s .3s}
+#np.on{transform:none;visibility:visible;transition:transform .3s}
+#nb{position:absolute;inset:-20%;z-index:-1;background:#222 center/cover;filter:blur(60px) brightness(.5)}
+#sg{flex:1;min-height:0;display:grid;place-items:center}
+#bw .th{width:min(72vw,52vh,420px)}
+#m{max-width:100%;max-height:100%;border-radius:12px;background:#000}
+dialog{margin:auto;border-radius:16px;padding:20px;width:min(420px,92vw);color:#fff}
+dialog::backdrop{background:rgba(0,0,0,.65)}
+#uf{display:grid;gap:12px}
+#uf h2{font-size:20px}
+#uf label{display:grid;gap:4px;color:var(--mu);font-size:12px}
+#uf input{background:rgba(255,255,255,.1);border:1px solid var(--ed);border-radius:8px;padding:9px 10px;min-width:0}
+.act{display:flex;justify-content:flex-end;gap:8px}
+#ts{position:fixed;left:50%;bottom:calc(var(--pb) + var(--nav) + 12px);transform:translateX(-50%);z-index:50;max-width:90vw;background:#fff;color:#000;padding:9px 16px;border-radius:99px;font-weight:600;opacity:0;pointer-events:none;transition:opacity .2s}
+#ts.on{opacity:1}
+@media (max-width:800px){
+:root{--sb:0px;--nav:56px}
+#sb{top:auto;inset:auto 0 var(--pb);width:auto;height:var(--nav);flex-direction:row;justify-content:space-around;align-items:center;padding:0;border-width:1px 0 0}
+#main{bottom:calc(var(--pb) + var(--nav));padding:12px 16px 24px}
+#pv,#tm,#vl{display:none}#pl{gap:8px}.logo{min-width:0}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
 </head>
 <body>
-  <a class="skip-link" href="#main">Ana içeriğe geç</a>
-  <div class="shell">
-    <header class="topbar">
-      <button class="mobile-menu-toggle" id="mobileMenuToggle" type="button" aria-expanded="false" aria-controls="primaryNav" aria-label="Menüyü aç">☰</button>
-      <a class="brand" href="#home" aria-label="Doredor ana sayfa"><span class="brand-mark" id="brandIcon"></span>Doredor<span>.</span></a>
-      <label class="top-search" aria-label="Doredor'da ara"><span class="search-symbol">⌕</span><input id="globalSearch" type="search" placeholder="Şarkı, sanatçı veya tür ara..." autocomplete="off"><button type="button" id="clearSearch" aria-label="Aramayı temizle">×</button></label>
-      <div class="top-actions">
-        <button class="icon-btn" data-action="messages" aria-label="Mesajlar" title="Mesajlar" id="messageBtn"></button>
-        <button class="icon-btn" data-action="settings" aria-label="Ayarlar" title="Ayarlar" id="settingsBtn"></button>
-      </div>
-    </header>
-  <nav class="bottom-nav" id="primaryNav" aria-label="Ana menü">
-    <button class="nav-btn active" data-action="home" id="navHome"></button>
-    <button class="nav-btn" data-action="discover" id="navDiscover"></button>
-    <button class="nav-btn" data-action="reels" id="navReels"></button>
-    <button class="nav-btn" data-action="upload" id="navUpload"></button>
-    <button class="nav-btn" data-action="profile" id="navProfile"></button>
-  </nav>
-    <div class="layout">
-      <main class="main-col" id="main" tabindex="-1">
-        <section class="static-fallback section" aria-labelledby="fallbackTitle">
-          <h1 id="fallbackTitle">Doredor müzik akışı</h1>
-          <p>Uygulama içeriği yüklenemediğinde bu alan görünür. Şarkı kataloğu yüklendiğinde parçalar burada listelenir.</p>
-          <div id="staticTrackCards" class="song-list">
-            <article class="song-row static-track-card"><span class="rank">01</span><div class="cover" aria-hidden="true">♫</div><div class="song-meta"><div class="song-title">Gece Yarısı <span class="tag">Demo</span></div><div class="song-by">deniz.wav · Indie · Ses dosyası henüz tanımlı değil</div></div></article>
-            <article class="song-row static-track-card"><span class="rank">02</span><div class="cover" aria-hidden="true">♫</div><div class="song-meta"><div class="song-title">Kırık Saatler <span class="tag">Demo</span></div><div class="song-by">aylin.ses · Arabesk · Ses dosyası henüz tanımlı değil</div></div></article>
-            <article class="song-row static-track-card"><span class="rank">03</span><div class="cover" aria-hidden="true">♫</div><div class="song-meta"><div class="song-title">Sokak Lambaları <span class="tag">Demo</span></div><div class="song-by">kaan_beats · Rap · Ses dosyası henüz tanımlı değil</div></div></article>
-          </div>
-        </section>
-      </main>
-      <aside class="sidebar" id="sidebar"></aside>
-    </div>
-    <footer class="footer-note">
-      <p>Doredor · AI music, human connection.</p>
-      <nav class="footer-links" aria-label="Yasal bilgiler">
-        <a href="./gizlilik.html">Gizlilik</a>
-        <a href="./kullanim-sartlari.html">Kullanım şartları</a>
-        <a href="./ai-telif.html">Yapay zekâ, içerik ve telif</a>
-      </nav>
-      <form class="join-form" id="joinForm" action="FORM_ENDPOINT_PLACEHOLDER" method="post">
-        <label for="joinEmail">Topluluğa katıl — e-posta adresin</label>
-        <div class="join-form-row"><input id="joinEmail" name="email" type="email" autocomplete="email" placeholder="ornek@eposta.com" required><button class="btn btn-primary" type="submit">Katıl</button></div>
-        <p class="join-help" id="joinHelp" role="status">Formu etkinleştirmek için Formspree benzeri servisten aldığın gerçek endpoint'i action alanına ekle.</p>
-      </form>
-    </footer>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></symbol>
+<symbol id="i-pause" viewBox="0 0 24 24"><path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/></symbol>
+<symbol id="i-prev" viewBox="0 0 24 24"><path d="M6 6h2v12H6zm3.5 6 8.5 6V6z"/></symbol>
+<symbol id="i-next" viewBox="0 0 24 24"><path d="M6 18l8.5-6L6 6v12zM16 6v12h2V6h-2z"/></symbol>
+<symbol id="i-home" viewBox="0 0 24 24"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></symbol>
+<symbol id="i-explore" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M12 2a10 10 0 100 20 10 10 0 000-20zm4 5-2 6-6 2 2-6z"/></symbol>
+<symbol id="i-lib" viewBox="0 0 24 24"><path d="M4 6H2v14a2 2 0 002 2h14v-2H4zm4-4h12a2 2 0 012 2v12a2 2 0 01-2 2H8a2 2 0 01-2-2V4a2 2 0 012-2z"/></symbol>
+<symbol id="i-search" viewBox="0 0 24 24"><path d="M15.5 14h-.8l-.3-.3A6.5 6.5 0 109.5 16a6.5 6.5 0 004.2-1.6l.3.3v.8l5 5 1.5-1.5-5-5zm-6 0a4.5 4.5 0 110-9 4.5 4.5 0 010 9z"/></symbol>
+<symbol id="i-plus" viewBox="0 0 24 24"><path d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6z"/></symbol>
+<symbol id="i-down" viewBox="0 0 24 24"><path d="M7.4 8.6 12 13.2l4.6-4.6L18 10l-6 6-6-6z"/></symbol>
+<symbol id="i-trash" viewBox="0 0 24 24"><path d="M6 19a2 2 0 002 2h8a2 2 0 002-2V7H6zM19 4h-3.5l-1-1h-5l-1 1H5v2h14z"/></symbol>
+<symbol id="i-note" viewBox="0 0 24 24"><path d="M12 3v10.55A4 4 0 1014 17V7h4V3z"/></symbol>
+<symbol id="i-vol" viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9zm13.5 3A4.5 4.5 0 0014 7.97v8.05c1.5-.7 2.5-2.2 2.5-4.02z"/></symbol>
+</svg>
+<header id="top" class="gl">
+  <a class="logo" href="./">Doredor<i>.</i></a>
+  <label id="sf"><svg><use href="#i-search"/></svg><input id="qs" type="search" placeholder="Şarkı, sanatçı veya tür ara" aria-label="Ara" autocomplete="off"></label>
+  <button class="ib" id="ub" aria-label="Şarkı yükle"><svg><use href="#i-plus"/></svg></button>
+</header>
+<nav id="sb" class="gl" aria-label="Ana menü">
+  <button class="tab" data-v="home" aria-current="page"><svg><use href="#i-home"/></svg>Ana sayfa</button>
+  <button class="tab" data-v="explore"><svg><use href="#i-explore"/></svg>Keşfet</button>
+  <button class="tab" data-v="library"><svg><use href="#i-lib"/></svg>Kitaplık</button>
+</nav>
+<main id="main"><noscript><p class="em">Doredor için JavaScript gerekli.</p></noscript></main>
+<section id="np" aria-label="Şimdi çalıyor">
+  <div id="nb"></div>
+  <button class="ib" id="nc" aria-label="Kapat"><svg><use href="#i-down"/></svg></button>
+  <div id="sg"><div id="bw"></div><video id="m" playsinline preload="metadata" hidden></video></div>
+</section>
+<footer id="pl" class="gl">
+  <input id="pr" type="range" min="0" max="1000" value="0" aria-label="İlerleme">
+  <div class="pc">
+    <button class="ib" id="pv" aria-label="Önceki"><svg><use href="#i-prev"/></svg></button>
+    <button id="pp" aria-label="Oynat"><svg><use href="#i-play"/></svg></button>
+    <button class="ib" id="nx" aria-label="Sonraki"><svg><use href="#i-next"/></svg></button>
   </div>
-
-  <section class="player" id="player" aria-label="Müzik çalar">
-    <div class="cover" id="playerCover"></div>
-    <div class="player-info"><b id="playerTitle">—</b><span id="playerArtist">—</span></div>
-    <div class="player-controls">
-      <button data-action="previous" aria-label="Önceki" id="prevBtn"></button>
-      <button class="big-play" data-action="togglePlay" aria-label="Oynat veya duraklat" id="toggleBtn"></button>
-      <button data-action="next" aria-label="Sonraki" id="nextBtn"></button>
-    </div>
-    <div class="progress"><span id="progressBar"></span><input id="progressSeek" type="range" min="0" max="0" step="0.1" value="0" aria-label="Şarkıda konum"></div>
-    <label class="volume-control" for="volumeSeek">Ses <input id="volumeSeek" type="range" min="0" max="1" step="0.01" value="1" aria-label="Ses seviyesi"></label>
-  </section>
-  <div class="modal-backdrop" id="modalBackdrop" role="presentation"><section class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle"></section></div>
-  <div class="toast" id="toast" role="status" aria-live="polite"></div>
-  <div class="auth-screen" id="authScreen" hidden></div>
-  <audio id="audio" preload="metadata"></audio>
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-  <script src="./app.js?v=20261207-2"></script>
-
-  <script>
-  (() => {
-    'use strict';
-    const menuButton=document.getElementById('mobileMenuToggle');
-    const nav=document.getElementById('primaryNav');
-    const closeMenu=()=>{if(!menuButton||!nav)return;nav.classList.remove('menu-open');menuButton.setAttribute('aria-expanded','false');menuButton.setAttribute('aria-label','Menüyü aç');};
-    menuButton?.addEventListener('click',()=>{const open=menuButton.getAttribute('aria-expanded')!=='true';menuButton.setAttribute('aria-expanded',String(open));menuButton.setAttribute('aria-label',open?'Menüyü kapat':'Menüyü aç');nav?.classList.toggle('menu-open',open);});
-    nav?.addEventListener('click',e=>{if(e.target.closest('button'))closeMenu();});
-    document.addEventListener('keydown',e=>{if(e.key==='Escape')closeMenu();});
-    const audio=document.getElementById('audio');
-    const volume=document.getElementById('volumeSeek');
-    if(audio&&volume){audio.volume=Number(volume.value);volume.addEventListener('input',()=>{audio.volume=Number(volume.value);});}
-    const seek=document.getElementById('progressSeek');
-    if(audio&&seek){let dragging=false;seek.addEventListener('input',()=>{dragging=true;if(Number.isFinite(audio.duration))audio.currentTime=Math.min(audio.duration,Math.max(0,Number(seek.value)));});seek.addEventListener('change',()=>{dragging=false;});audio.addEventListener('timeupdate',()=>{if(!dragging&&Number.isFinite(audio.duration)){seek.max=audio.duration;seek.value=audio.currentTime;}});}
-    document.addEventListener('keydown',e=>{
-      if(e.code!=='Space'||e.repeat||e.altKey||e.ctrlKey||e.metaKey)return;
-      const el=e.target;
-      if(el?.isContentEditable||/^(INPUT|TEXTAREA|SELECT|BUTTON|A)$/.test(el?.tagName||''))return;
-      if(!audio||!audio.src)return;
-      e.preventDefault();
-      if(audio.paused)audio.play().catch(err=>console.warn('Klavye oynatma komutu başarısız:',err));else audio.pause();
-    });
-    if('mediaSession'in navigator&&audio){
-      const handlers={play:()=>audio.play().catch(()=>{}),pause:()=>audio.pause(),seekbackward:()=>{audio.currentTime=Math.max(0,audio.currentTime-10);},seekforward:()=>{audio.currentTime=Math.min(audio.duration||Infinity,audio.currentTime+10);}};
-      Object.entries(handlers).forEach(([name,handler])=>{try{navigator.mediaSession.setActionHandler(name,handler);}catch{}});
-    }
-    const live=document.createElement('p');live.className='sr-only';live.id='resultAnnouncement';live.setAttribute('aria-live','polite');live.setAttribute('aria-atomic','true');document.querySelector('.main-col')?.prepend(live);
-    const main=document.getElementById('main');
-    if(main&&window.MutationObserver){let timer;new MutationObserver(()=>{clearTimeout(timer);timer=setTimeout(()=>{const count=main.querySelectorAll('.song-row:not(.static-track-card),.song-card').length;live.textContent=count+' şarkı sonucu gösteriliyor.';},120);}).observe(main,{childList:true,subtree:true});}
-    const join=document.getElementById('joinForm');
-    join?.addEventListener('submit',e=>{if(join.action.includes('FORM_ENDPOINT_PLACEHOLDER')){e.preventDefault();const help=document.getElementById('joinHelp');if(help)help.textContent='E-posta formu henüz bağlı değil. Form servisi endpoint adresini ekledikten sonra etkinleşecek.';}});
-
-  })();
-  </script>
+  <span id="tm">0:00 / 0:00</span>
+  <button id="pi" aria-label="Şimdi çalıyor ekranını aç"><span id="pt"></span><span><b class="t" id="ti" style="margin:0">Bir şarkı seç</b><span class="a" id="ar" style="display:block"></span></span></button>
+  <svg style="color:var(--mu)"><use href="#i-vol"/></svg><input id="vl" type="range" min="0" max="100" value="100" aria-label="Ses" style="--p:100%">
+</footer>
+<dialog id="up" class="gl">
+  <form id="uf">
+    <h2>Şarkı yükle</h2>
+    <label>Ses veya klip dosyası<input type="file" name="f" accept="audio/*,video/*" required></label>
+    <label>Kapak fotoğrafı (isteğe bağlı)<input type="file" name="c" accept="image/*"></label>
+    <label>Başlık<input name="t" maxlength="80"></label>
+    <label>Sanatçı<input name="a" maxlength="60"></label>
+    <label>Tür<input name="g" maxlength="24" list="gl" placeholder="Pop, Lo-fi, Rap…"></label>
+    <datalist id="gl"><option value="Pop"><option value="Lo-fi"><option value="Elektronik"><option value="Rap"><option value="Rock"><option value="Sinematik"></datalist>
+    <div class="act"><button type="button" class="b2" id="uc">Vazgeç</button><button class="bt" id="us">Yükle</button></div>
+  </form>
+</dialog>
+<div id="ts" role="status" aria-live="polite"></div>
+<script>
+(()=>{"use strict";
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const ic=n=>'<svg aria-hidden="true"><use href="#i-'+n+'"/></svg>';
+const uid=()=>crypto.randomUUID?crypto.randomUUID():Date.now()+"-"+Math.random().toString(36).slice(2);
+const fmt=s=>isFinite(s)?Math.floor(s/60)+":"+String(Math.floor(s%60)).padStart(2,"0"):"0:00";
+const main=$("#main"),m=$("#m"),pr=$("#pr"),vl=$("#vl"),ts=$("#ts"),np=$("#np"),up=$("#up"),pp=$("#pp");
+let tracks=[],view="home",genre="",q="",queue=[],cur=-1,db=null,tt,seek=false,auto=false;
+function toast(x){ts.textContent=x;ts.classList.add("on");clearTimeout(tt);tt=setTimeout(()=>ts.classList.remove("on"),2600)}
+const openDb=()=>new Promise((ok,no)=>{try{const r=indexedDB.open("doredor",1);r.onupgradeneeded=()=>r.result.createObjectStore("t",{keyPath:"id"});r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error);r.onblocked=()=>no(new Error("blocked"))}catch(e){no(e)}});
+const run=(mode,f)=>new Promise((ok,no)=>{const t=db.transaction("t",mode),r=f(t.objectStore("t"));t.oncomplete=()=>ok(r.result);t.onerror=t.onabort=()=>no(t.error)});
+const Store={
+  async init(){try{db=await openDb();tracks=await run("readonly",s=>s.getAll())}catch(e){db=null;toast("Depolama kullanılamıyor: yüklemeler yalnızca bu oturumda kalır.")}},
+  async add(t){if(db)await run("readwrite",s=>s.put(t));tracks.push(t);tracks.sort((a,b)=>b.ts-a.ts)},
+  async del(id){if(db)await run("readwrite",s=>s.delete(id));tracks=tracks.filter(t=>t.id!==id)}
+};
+const U=new Map();
+const url=(t,k)=>{if(!t[k])return"";const key=t.id+k;if(!U.has(key))U.set(key,URL.createObjectURL(t[k]));return U.get(key)};
+const hue=t=>[...t.id].reduce((a,c)=>a+c.charCodeAt(0),0)%360;
+const byId=id=>tracks.find(t=>t.id===id);
+const list=()=>{const s=q.trim().toLocaleLowerCase("tr");return tracks.filter(t=>(!genre||t.genre===genre)&&(!s||(t.title+" "+t.artist+" "+t.genre).toLocaleLowerCase("tr").includes(s)))};
+const thumb=t=>'<span class="th" style="--h:'+hue(t)+'">'+(t.cover?'<img src="'+url(t,"cover")+'" alt="" decoding="async">':ic("note"))+'<span class="ov">'+ic("play")+'</span></span>';
+const card=t=>'<button class="cd" data-id="'+esc(t.id)+'">'+thumb(t)+'<span class="t">'+esc(t.title)+'</span><span class="a">'+esc(t.artist)+(t.kind==="video"?" · Klip":"")+'</span></button>';
+const row=t=>'<div class="rw"><button class="cd2" data-id="'+esc(t.id)+'">'+thumb(t)+'<span class="rt"><b>'+esc(t.title)+'</b><span class="a">'+esc(t.artist)+(t.genre?" · "+esc(t.genre):"")+'</span></span></button><button class="ib" data-del="'+esc(t.id)+'" aria-label="'+esc(t.title)+' şarkısını sil">'+ic("trash")+'</button></div>';
+function render(){
+  $$(".tab").forEach(b=>b.dataset.v===view?b.setAttribute("aria-current","page"):b.removeAttribute("aria-current"));
+  const gs=[...new Set(tracks.map(t=>t.genre).filter(Boolean))];
+  if(genre&&!gs.includes(genre))genre="";
+  const L=list();
+  const ch=gs.length&&view!=="library"?'<div class="ch" role="group" aria-label="Tür">'+["",...gs].map(g=>'<button class="c" data-g="'+esc(g)+'" aria-pressed="'+(g===genre)+'">'+(g?esc(g):"Tümü")+'</button>').join("")+'</div>':"";
+  const none='<p class="mu">Sonuç yok.</p>';
+  let h;
+  if(!tracks.length)h='<div class="em">'+ic("note")+'<h2>Henüz şarkı yok</h2><p>İlk şarkıyı ses dosyası veya klip olarak yükle.</p><br><button class="bt" data-up>Şarkı yükle</button></div>';
+  else if(view==="library")h='<h2 class="sh">Kitaplığım</h2>'+(L.length?L.map(row).join(""):none);
+  else if(view==="explore"||q)h=ch+'<h2 class="sh">'+(q?"Arama sonuçları":"Keşfet")+'</h2>'+(L.length?'<div class="gd">'+L.map(card).join("")+'</div>':none);
+  else{const V=L.filter(t=>t.kind==="video");h=ch+'<h2 class="sh">Yeni yüklenenler</h2><div class="row">'+L.map(card).join("")+'</div>'+(V.length?'<h2 class="sh">Klipler</h2><div class="row">'+V.map(card).join("")+'</div>':"")}
+  main.innerHTML=h;
+}
+function load(){
+  const t=byId(queue[cur]);if(!t)return;
+  m.src=url(t,"media");m.hidden=t.kind!=="video";
+  const bw=$("#bw");bw.hidden=t.kind==="video";bw.innerHTML=thumb(t);
+  $("#pt").innerHTML=thumb(t);$("#ti").textContent=t.title;$("#ar").textContent=t.artist;
+  $("#nb").style.backgroundImage=t.cover?'url("'+url(t,"cover")+'")':"";
+  const p=m.play();if(p)p.catch(()=>toast("Oynatma başlatılamadı."));
+  if("mediaSession" in navigator&&window.MediaMetadata)navigator.mediaSession.metadata=new MediaMetadata({title:t.title,artist:t.artist,artwork:t.cover?[{src:url(t,"cover")}]:[]});
+}
+function step(d){if(!queue.length)return;cur=(cur+d+queue.length)%queue.length;load()}
+function toggle(){if(!queue.length)return toast("Önce bir şarkı seç.");m.paused?m.play():m.pause()}
+function stop(){m.pause();m.removeAttribute("src");m.load();queue=[];cur=-1;$("#ti").textContent="Bir şarkı seç";$("#ar").textContent="";$("#pt").innerHTML="";$("#bw").innerHTML="";np.classList.remove("on")}
+const setP=()=>pr.style.setProperty("--p",pr.value/10+"%");
+pp.onclick=toggle;$("#nx").onclick=()=>step(1);
+$("#pv").onclick=()=>{if(m.currentTime>3)m.currentTime=0;else step(-1)};
+m.onplay=m.onpause=()=>{const p=m.paused;pp.innerHTML=ic(p?"play":"pause");pp.setAttribute("aria-label",p?"Oynat":"Duraklat")};
+m.onended=()=>{if(queue.length>1)step(1)};
+m.onerror=()=>{if(m.getAttribute("src"))toast("Dosya oynatılamadı.")};
+m.ontimeupdate=()=>{if(!isFinite(m.duration))return;$("#tm").textContent=fmt(m.currentTime)+" / "+fmt(m.duration);if(!seek){pr.value=m.currentTime/m.duration*1000;setP()}};
+pr.oninput=()=>{setP();if(isFinite(m.duration))m.currentTime=pr.value/1000*m.duration};
+pr.onpointerdown=()=>{seek=true};addEventListener("pointerup",()=>{seek=false});
+vl.oninput=()=>{m.volume=vl.value/100;vl.style.setProperty("--p",vl.value+"%")};
+$("#pi").onclick=()=>{if(queue.length)np.classList.add("on")};$("#nc").onclick=()=>np.classList.remove("on");
+if("mediaSession" in navigator){const a=(n,f)=>{try{navigator.mediaSession.setActionHandler(n,f)}catch(e){}};a("play",()=>m.play());a("pause",()=>m.pause());a("previoustrack",()=>step(-1));a("nexttrack",()=>step(1))}
+const openUp=()=>up.showModal?up.showModal():up.setAttribute("open","");
+const closeUp=()=>up.close?up.close():up.removeAttribute("open","");
+$("#ub").onclick=openUp;$("#uc").onclick=closeUp;
+$("#uf").onsubmit=async e=>{
+  e.preventDefault();
+  const d=new FormData(e.target),f=d.get("f"),c=d.get("c"),us=$("#us");
+  if(!f||!f.size)return toast("Bir ses veya video dosyası seç.");
+  const k=f.type.startsWith("video/")?"video":(f.type.startsWith("audio/")||/\.(mp3|m4a|aac|wav|flac|ogg|opus)$/i.test(f.name))?"audio":"";
+  if(!k)return toast("Yalnızca ses veya video dosyası yüklenebilir.");
+  if(c&&c.size&&!c.type.startsWith("image/"))return toast("Kapak bir resim olmalı.");
+  const t={id:uid(),title:(d.get("t")||"").trim()||f.name.replace(/\.[^.]+$/,""),artist:(d.get("a")||"").trim()||"Bilinmeyen sanatçı",genre:(d.get("g")||"").trim(),kind:k,media:f,cover:c&&c.size?c:null,ts:Date.now()};
+  us.disabled=true;
+  try{await Store.add(t);e.target.reset();closeUp();view="library";q="";$("#qs").value="";render();toast("Şarkı yüklendi.")}
+  catch(err){console.error(err);toast("Kaydedilemedi. Depolama alanı dolu olabilir.")}
+  finally{us.disabled=false}
+};
+main.addEventListener("click",async e=>{
+  const d=e.target.closest("[data-del]");
+  if(d){const id=d.dataset.del,t=byId(id);if(!t||!confirm("“"+t.title+"” silinsin mi?"))return;
+    if(queue.includes(id))stop();
+    try{await Store.del(id)}catch(err){return toast("Silinemedi.")}
+    ["media","cover"].forEach(k=>{const u=U.get(id+k);if(u){URL.revokeObjectURL(u);U.delete(id+k)}});
+    return render()}
+  if(e.target.closest("[data-up]"))return openUp();
+  const c=e.target.closest(".c");if(c){genre=c.dataset.g;return render()}
+  const k=e.target.closest(".cd,.cd2");if(k){queue=list().map(t=>t.id);cur=queue.indexOf(k.dataset.id);load()}
+});
+$("#sb").addEventListener("click",e=>{const b=e.target.closest(".tab");if(!b)return;view=b.dataset.v;q="";auto=false;genre="";$("#qs").value="";render();main.scrollTop=0});
+let sd;$("#qs").addEventListener("input",e=>{clearTimeout(sd);sd=setTimeout(()=>{q=e.target.value;
+  if(q&&view==="home"){view="explore";auto=true}else if(!q&&auto){view="home";auto=false}render()},150)});
+document.addEventListener("keydown",e=>{
+  if(e.key==="Escape")np.classList.remove("on");
+  else if(e.code==="Space"&&!/INPUT|TEXTAREA|BUTTON/.test(e.target.tagName)&&queue.length){e.preventDefault();toggle()}
+});
+(async()=>{
+  try{await Store.init();render()}
+  catch(e){console.error(e);main.innerHTML='<p class="em">Bir sorun oluştu. Sayfayı yenile.</p>'}
+  if("serviceWorker" in navigator)navigator.serviceWorker.register("./service-worker.js").catch(()=>{});
+})();
+})();
+</script>
 </body>
 </html>
