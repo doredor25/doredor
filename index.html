@@ -10,7 +10,7 @@
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
 <style>
-:root{color-scheme:dark;--bg:#030303;--mu:#aaa;--red:#ff1f3d;--gl:rgba(38,38,52,.42);--ed:rgba(255,255,255,.12);--sb:72px;--nav:0px;--pl:72px;--pb:calc(var(--pl) + env(safe-area-inset-bottom));--f:Roboto,system-ui,-apple-system,"Segoe UI",Arial,sans-serif}
+:root{color-scheme:dark;--logo-h:28px;--bg:#030303;--mu:#aaa;--red:#ff1f3d;--gl:rgba(38,38,52,.42);--ed:rgba(255,255,255,.12);--sb:72px;--nav:0px;--pl:72px;--pb:calc(var(--pl) + env(safe-area-inset-bottom));--f:Roboto,system-ui,-apple-system,"Segoe UI",Arial,sans-serif}
 *{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
 html,body{height:100%}body{background:var(--bg);color:#fff;font:400 14px/1.45 var(--f);overflow:hidden}
 body::before{content:"";position:fixed;inset:0;z-index:-1;background:radial-gradient(46rem 30rem at 8% 0,rgba(255,31,61,.36),transparent 70%),radial-gradient(40rem 30rem at 96% 45%,rgba(120,90,255,.34),transparent 70%),radial-gradient(36rem 26rem at 30% 105%,rgba(255,120,70,.2),transparent 70%)}
@@ -19,7 +19,12 @@ button,input{font:inherit;color:inherit}button{background:none;border:0;cursor:p
 @supports (backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px)){.gl{-webkit-backdrop-filter:blur(22px) saturate(150%);backdrop-filter:blur(22px) saturate(150%)}}
 @supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.gl{background:rgba(22,22,27,.97)}}
 #top{position:fixed;inset:0 0 auto;height:64px;z-index:20;display:flex;align-items:center;gap:12px;padding:0 16px;border-width:0 0 1px}
-.logo{font-weight:800;font-size:20px;letter-spacing:-.03em;flex:none;color:#fff;text-decoration:none}.logo i{color:var(--red);font-style:normal}
+.logo{display:flex;align-items:center;flex:none;color:#fff;text-decoration:none;font-weight:800;font-size:20px;letter-spacing:-.03em}
+.logo img{display:block;height:var(--logo-h);width:auto;max-width:140px;object-fit:contain}
+.logo-t{display:none}
+.logo.nologo img{display:none}
+.logo.nologo .logo-t{display:inline}
+.logo i{color:var(--red);font-style:normal}
 #sf{flex:1;min-width:0;max-width:540px;margin:0 auto;display:flex;align-items:center;gap:8px;height:42px;padding:0 14px;border-radius:10px;background:rgba(255,255,255,.1);border:1px solid var(--ed)}
 #sf input{flex:1;min-width:0;background:none;border:0;outline:0}#sf input::placeholder{color:var(--mu)}
 .ib{width:40px;height:40px;border-radius:50%;display:grid;place-items:center}.ib:hover{background:rgba(255,255,255,.14)}
@@ -68,7 +73,7 @@ dialog label{display:grid;gap:4px;color:var(--mu);font-size:12px}dialog input{ba
 <symbol id="i-trash" viewBox="0 0 24 24"><path d="M6 19a2 2 0 002 2h8a2 2 0 002-2V7H6zM19 4h-3.5l-1-1h-5l-1 1H5v2h14z"/></symbol>
 <symbol id="i-note" viewBox="0 0 24 24"><path d="M12 3v10.55A4 4 0 1014 17V7h4V3z"/></symbol><symbol id="i-vol" viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9zm13.5 3A4.5 4.5 0 0014 7.97v8.05c1.5-.7 2.5-2.2 2.5-4.02z"/></symbol>
 </svg>
-<header id="top" class="gl"><a class="logo" href="./">Doredor<i>.</i></a><label id="sf"><svg><use href="#i-search"/></svg><input id="qs" type="search" placeholder="Şarkı veya sanatçı ara" aria-label="Ara" autocomplete="off"></label><button class="ib" id="ub" aria-label="Şarkı yükle"><svg><use href="#i-plus"/></svg></button></header>
+<header id="top" class="gl"><a class="logo" href="./" aria-label="Doredor ana sayfa"><img src="logo.png" alt="" width="28" height="28" decoding="async" onerror="this.parentNode.classList.add('nologo')"><span class="logo-t">Doredor<i>.</i></span></a><label id="sf"><svg><use href="#i-search"/></svg><input id="qs" type="search" placeholder="Şarkı veya sanatçı ara" aria-label="Ara" autocomplete="off"></label><button class="ib" id="ub" aria-label="Şarkı yükle"><svg><use href="#i-plus"/></svg></button></header>
 <nav id="sb" class="gl" aria-label="Ana menü"><button class="tab" data-v="home" aria-current="page"><svg><use href="#i-home"/></svg>Ana sayfa</button><button class="tab" data-v="explore"><svg><use href="#i-explore"/></svg>Keşfet</button><button class="tab" data-v="library"><svg><use href="#i-lib"/></svg>Kitaplık</button></nav>
 <main id="main"><noscript><p class="em">Doredor için JavaScript gerekli.</p></noscript></main>
 <section id="np" aria-label="Şimdi çalıyor"><div id="nb"></div><button class="ib" id="nc" aria-label="Kapat"><svg><use href="#i-down"/></svg></button><div id="sg"><div id="bw"></div><video id="m" playsinline preload="metadata" hidden></video></div></section>
