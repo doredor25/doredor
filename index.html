@@ -28,6 +28,9 @@ button,input{font:inherit;color:inherit}button{background:none;border:0;cursor:p
 #sf{flex:1;min-width:0;max-width:540px;margin:0 auto;display:flex;align-items:center;gap:8px;height:42px;padding:0 14px;border-radius:10px;background:rgba(255,255,255,.1);border:1px solid var(--ed)}
 #sf input{flex:1;min-width:0;background:none;border:0;outline:0}#sf input::placeholder{color:var(--mu)}
 .ib{width:40px;height:40px;border-radius:50%;display:grid;place-items:center}.ib:hover{background:rgba(255,255,255,.14)}
+.tabs{display:contents}
+.add{width:46px;height:46px;flex:none;border-radius:50%;display:grid;place-items:center;color:#fff;background:linear-gradient(135deg,#ff3b5c,#8b5cff);order:9}
+.add:hover{filter:brightness(1.12)}
 #sb{position:fixed;top:64px;left:0;bottom:var(--pb);width:var(--sb);z-index:15;display:flex;flex-direction:column;align-items:center;gap:6px;padding-top:8px;border-width:0 1px 0 0}
 .tab{width:64px;padding:8px 0;border-radius:12px;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:10px;color:var(--mu);text-align:center}.tab[aria-current=page]{color:#fff;background:rgba(255,255,255,.14)}
 #main{position:fixed;top:64px;left:var(--sb);right:0;bottom:var(--pb);overflow:auto;padding:16px 24px 32px}
@@ -58,7 +61,12 @@ dialog label{display:grid;gap:4px;color:var(--mu);font-size:12px}dialog input{ba
 .act{display:flex;justify-content:flex-end;gap:8px}#ts{position:fixed;left:50%;bottom:calc(var(--pb) + var(--nav) + 12px);transform:translateX(-50%);z-index:50;max-width:90vw;background:#fff;color:#000;padding:9px 16px;border-radius:99px;font-weight:600;opacity:0;pointer-events:none;transition:opacity .2s}#ts.on{opacity:1}
 @media(max-width:800px){:root{--sb:0px;--nav:56px;--logo-h:16px}#top{gap:8px;padding:0 10px}.logo{flex:0 0 68px;width:68px}.logo img{width:100%;max-height:16px}#sf{flex:1;min-width:0;width:0;padding:0 9px;gap:5px}#sf svg{width:19px;height:19px}#sf input{width:0;min-width:0;font-size:12px}#ub{width:34px;height:34px;flex:0 0 34px}#sb{top:auto;inset:auto 0 0;width:auto;height:calc(var(--nav) + env(safe-area-inset-bottom));flex-direction:row;justify-content:space-around;align-items:center;padding:0 0 env(safe-area-inset-bottom);border-width:1px 0 0}
 #pl{inset:auto 0 calc(var(--nav) + env(safe-area-inset-bottom));height:var(--pl);padding:0 16px;gap:8px;transition:bottom .3s}body:has(#np.on) #pl{bottom:0;height:var(--pb);padding-bottom:env(safe-area-inset-bottom)}body:has(#np.on) #sb{visibility:hidden}
-#main{bottom:calc(var(--pl) + var(--nav) + env(safe-area-inset-bottom));padding:12px 16px 24px}#pv,#tm,#vl,.vi{display:none}}
+#main{bottom:calc(var(--pl) + var(--nav) + env(safe-area-inset-bottom));padding:12px 16px 24px}#pv,#tm,#vl,.vi{display:none}
+#sb{display:grid;grid-template-columns:1fr auto 1fr;align-items:center}
+.tabs{display:flex;justify-content:space-around}
+.add{order:0;margin:0 8px}
+#sb>.tab{justify-self:center}
+#sb .add{width:46px;height:46px;flex:none}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
@@ -73,8 +81,8 @@ dialog label{display:grid;gap:4px;color:var(--mu);font-size:12px}dialog input{ba
 <symbol id="i-trash" viewBox="0 0 24 24"><path d="M6 19a2 2 0 002 2h8a2 2 0 002-2V7H6zM19 4h-3.5l-1-1h-5l-1 1H5v2h14z"/></symbol>
 <symbol id="i-note" viewBox="0 0 24 24"><path d="M12 3v10.55A4 4 0 1014 17V7h4V3z"/></symbol><symbol id="i-vol" viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9zm13.5 3A4.5 4.5 0 0014 7.97v8.05c1.5-.7 2.5-2.2 2.5-4.02z"/></symbol>
 </svg>
-<header id="top" class="gl"><a class="logo" href="./" aria-label="Doredor ana sayfa"><img src="logo.png" alt="" width="126" height="28" decoding="async" onerror="this.parentNode.classList.add('nologo')"><span class="logo-t">Doredor<i>.</i></span></a><label id="sf"><svg><use href="#i-search"/></svg><input id="qs" type="search" placeholder="Şarkı veya sanatçı ara" aria-label="Ara" autocomplete="off"></label><button class="ib" id="ub" aria-label="Şarkı yükle"><svg><use href="#i-plus"/></svg></button></header>
-<nav id="sb" class="gl" aria-label="Ana menü"><button class="tab" data-v="home" aria-current="page"><svg><use href="#i-home"/></svg>Ana sayfa</button><button class="tab" data-v="explore"><svg><use href="#i-explore"/></svg>Keşfet</button><button class="tab" data-v="library"><svg><use href="#i-lib"/></svg>Kitaplık</button></nav>
+<header id="top" class="gl"><a class="logo" href="./" aria-label="Doredor ana sayfa"><img src="logo.png" alt="" width="126" height="28" decoding="async" onerror="this.parentNode.classList.add('nologo')"><span class="logo-t">Doredor<i>.</i></span></a><label id="sf"><svg><use href="#i-search"/></svg><input id="qs" type="search" placeholder="Şarkı veya sanatçı ara" aria-label="Ara" autocomplete="off"></label></header>
+<nav id="sb" class="gl" aria-label="Ana menü"><div class="tabs"><button class="tab" data-v="home" aria-current="page"><svg><use href="#i-home"/></svg>Ana sayfa</button><button class="tab" data-v="explore"><svg><use href="#i-explore"/></svg>Keşfet</button></div><button class="add" id="ub" aria-label="Şarkı yükle"><svg><use href="#i-plus"/></svg></button><button class="tab" data-v="library"><svg><use href="#i-lib"/></svg>Kitaplık</button></nav>
 <main id="main"><noscript><p class="em">Doredor için JavaScript gerekli.</p></noscript></main>
 <section id="np" aria-label="Şimdi çalıyor"><div id="nb"></div><button class="ib" id="nc" aria-label="Kapat"><svg><use href="#i-down"/></svg></button><div id="sg"><div id="bw"></div><video id="m" playsinline preload="metadata" hidden></video></div></section>
 <footer id="pl" class="gl"><input id="pr" type="range" min="0" max="1000" value="0" aria-label="İlerleme"><div class="pc"><button class="ib" id="pv" aria-label="Önceki"><svg><use href="#i-prev"/></svg></button><button id="pp" aria-label="Oynat"><svg><use href="#i-play"/></svg></button><button class="ib" id="nx" aria-label="Sonraki"><svg><use href="#i-next"/></svg></button></div><span id="tm">0:00 / 0:00</span><button id="pi" aria-label="Şimdi çalıyor ekranını aç"><span id="pt"></span><span><b class="t" id="ti" style="margin:0">Bir şarkı seç</b><span class="a" id="ar" style="display:block"></span></span></button><svg class="vi" style="color:var(--mu)"><use href="#i-vol"/></svg><input id="vl" type="range" min="0" max="100" value="100" aria-label="Ses" style="--p:100%"></footer>
