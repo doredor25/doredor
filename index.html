@@ -48,7 +48,9 @@
           <h1 id="fallbackTitle">Doredor müzik akışı</h1>
           <p>Uygulama içeriği yüklenemediğinde bu alan görünür. Şarkı kataloğu yüklendiğinde parçalar burada listelenir.</p>
           <div id="staticTrackCards" class="song-list">
-            <article class="song-row static-track-card"><span class="rank">♫</span><div class="cover" aria-hidden="true">♪</div><div class="song-meta"><div class="song-title">Henüz katalog parçası eklenmedi</div><div class="song-by">İlk parçanı paylaşmak için uygulamayı kullan.</div></div></article>
+            <article class="song-row static-track-card"><span class="rank">01</span><div class="cover" aria-hidden="true">♫</div><div class="song-meta"><div class="song-title">Gece Yarısı <span class="tag">Demo</span></div><div class="song-by">deniz.wav · Indie · Ses dosyası henüz tanımlı değil</div></div></article>
+            <article class="song-row static-track-card"><span class="rank">02</span><div class="cover" aria-hidden="true">♫</div><div class="song-meta"><div class="song-title">Kırık Saatler <span class="tag">Demo</span></div><div class="song-by">aylin.ses · Arabesk · Ses dosyası henüz tanımlı değil</div></div></article>
+            <article class="song-row static-track-card"><span class="rank">03</span><div class="cover" aria-hidden="true">♫</div><div class="song-meta"><div class="song-title">Sokak Lambaları <span class="tag">Demo</span></div><div class="song-by">kaan_beats · Rap · Ses dosyası henüz tanımlı değil</div></div></article>
           </div>
         </section>
       </main>
@@ -118,19 +120,7 @@
     if(main&&window.MutationObserver){let timer;new MutationObserver(()=>{clearTimeout(timer);timer=setTimeout(()=>{const count=main.querySelectorAll('.song-row:not(.static-track-card),.song-card').length;live.textContent=count+' şarkı sonucu gösteriliyor.';},120);}).observe(main,{childList:true,subtree:true});}
     const join=document.getElementById('joinForm');
     join?.addEventListener('submit',e=>{if(join.action.includes('FORM_ENDPOINT_PLACEHOLDER')){e.preventDefault();const help=document.getElementById('joinHelp');if(help)help.textContent='E-posta formu henüz bağlı değil. Form servisi endpoint adresini ekledikten sonra etkinleşecek.';}});
-    fetch('./tracks.json',{cache:'no-cache'}).then(r=>{if(!r.ok)throw new Error('tracks.json HTTP '+r.status);return r.json();}).then(tracks=>{
-      if(!Array.isArray(tracks))throw new TypeError('tracks.json bir dizi olmalı');
-      const host=document.getElementById('staticTrackCards');if(!host||!tracks.length)return;
-      host.replaceChildren(...tracks.map(track=>{
-        const article=document.createElement('article');article.className='song-row static-track-card';
-        const cover=document.createElement('div');cover.className='cover';
-        if(track.cover_url){const img=document.createElement('img');img.src=track.cover_url;img.alt=(track.title||'')+' kapak görseli';img.loading='lazy';img.width=96;img.height=96;cover.append(img);}else cover.textContent='♫';
-        const meta=document.createElement('div');meta.className='song-meta';
-        const title=document.createElement('div');title.className='song-title';title.textContent=track.title||'İsimsiz parça';
-        const by=document.createElement('div');by.className='song-by';by.textContent=[track.artist,track.genre].filter(Boolean).join(' · ');
-        meta.append(title,by);article.append(cover,meta);return article;
-      }));
-    }).catch(err=>console.warn('tracks.json yüklenemedi; HTML yedek içeriği korunuyor:',err));
+
   })();
   </script>
 </body>
