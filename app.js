@@ -145,11 +145,17 @@
     try{
       const {data,error}=await sb.from('listening_history').select('song_id,played_at').eq('user_id',currentUser.id).order('played_at',{ascending:false}).limit(50);
       if(error)throw error;
-      listeningHistory=data||[];
-      recentPlayed=listeningHistory.map(x=>String(x.song_id));
+      const remote=data||[];
+      const local=recentPlayed.map(id=>({song_id:String(id),played_at:null}));
+      const merged=[...local,...remote].filter((row,index,all)=>all.findIndex(x=>String(x.song_id)===String(row.song_id))===index).slice(0,50);
+      listeningHistory=merged;
+      recentPlayed=merged.map(x=>String(x.song_id));
       storage.set('recentPlayed',recentPlayed);
       await fetchMissingLibrarySongs(recentPlayed);
-    }catch(err){console.warn('Sunucu dinleme geçmişi alınamadı; yerel geçmiş kullanılacak:',err);}
+    }catch(err){
+      listeningHistory=recentPlayed.map(id=>({song_id:String(id),played_at:null}));
+      console.warn('Sunucu dinleme geçmişi alınamadı; yerel geçmiş kullanılacak:',err);
+    }
   }
   async function recordSongPlay(song){
     if(!song)return;
