@@ -56,7 +56,7 @@ input[type=range]::-moz-range-thumb{width:12px;height:12px;border:0;border-radiu
 #np{position:fixed;inset:0 0 var(--pb);z-index:25;display:flex;flex-direction:column;padding:12px 16px;background:var(--bg);overflow:hidden;transform:translateY(100%);visibility:hidden;transition:transform .3s,visibility 0s .3s}
 #np.on{transform:none;visibility:visible;transition:transform .3s}#nb{position:absolute;inset:-20%;z-index:-1;background:#222 center/cover;filter:blur(60px) brightness(.5)}
 #sg{flex:1;min-height:0;display:grid;place-items:center}#bw .th{width:min(72vw,52vh,420px)}#m{max-width:100%;max-height:100%;border-radius:12px;background:#000}
-dialog{margin:auto;border-radius:16px;padding:20px;width:min(420px,92vw);color:#fff}dialog::backdrop{background:rgba(0,0,0,.65)}dialog form{display:grid;gap:12px}dialog form[hidden]{display:none}dialog h2{font-size:20px}
+dialog{max-height:calc(100dvh - 24px);overflow:auto;margin:auto;border-radius:16px;padding:20px;width:min(420px,92vw);color:#fff}dialog::backdrop{background:rgba(0,0,0,.65)}dialog form{display:grid;gap:12px}dialog form[hidden]{display:none}dialog h2{font-size:20px}
 dialog label{display:grid;gap:4px;color:var(--mu);font-size:12px}dialog input,dialog textarea{resize:none;background:rgba(255,255,255,.1);border:1px solid var(--ed);border-radius:8px;padding:9px 10px;min-width:0}
 .act{display:flex;justify-content:flex-end;gap:8px}#ts{position:fixed;left:50%;bottom:calc(var(--pb) + var(--nav) + 12px);transform:translateX(-50%);z-index:50;max-width:90vw;background:#fff;color:#000;padding:9px 16px;border-radius:99px;font-weight:600;opacity:0;pointer-events:none;transition:opacity .2s}#ts.on{opacity:1}
 .av{width:var(--s,40px);height:var(--s,40px);border-radius:50%;flex:none;overflow:hidden;display:grid;place-items:center;font-weight:700;background:linear-gradient(135deg,hsl(var(--h) 70% 46%),hsl(calc(var(--h) + 50) 60% 22%))}.av img{width:100%;height:100%;object-fit:cover}
@@ -85,6 +85,9 @@ dialog label{display:grid;gap:4px;color:var(--mu);font-size:12px}dialog input,di
 .wl{width:min(440px,92vw);padding:0;overflow:hidden}.wl .hd{padding:26px 22px 18px;background:radial-gradient(120% 140% at 0 0,rgba(255,59,92,.55),transparent 60%),radial-gradient(120% 140% at 100% 0,rgba(139,92,255,.55),transparent 60%)}.wl .hd img{height:26px;margin-bottom:12px}.wl h2{font-size:24px}.wl .hd p{color:rgba(255,255,255,.8);margin-top:4px}
 .wl ul{list-style:none;padding:16px 22px 4px;display:grid;gap:12px}.wl li{display:flex;gap:12px;align-items:flex-start}.wl li i{font-style:normal;font-size:20px;width:36px;height:36px;flex:none;display:grid;place-items:center;border-radius:10px;background:rgba(255,255,255,.08)}.wl li b{display:block}.wl li span{color:var(--mu);font-size:13px}.wl .act{padding:16px 22px 22px}
 .pm{display:flex;align-items:center;gap:12px;margin:16px 0 0;padding:12px 14px;border-radius:12px;border:1px solid var(--ed);background:linear-gradient(120deg,rgba(255,179,64,.12),rgba(139,92,255,.12))}.pm div{flex:1;min-width:0}.pm b{display:block}.pm span{color:var(--mu);font-size:13px}
+.bil{border:1px solid var(--ed);border-radius:12px;padding:10px 12px 12px;display:grid;gap:8px}.bil legend{padding:0 6px;color:var(--mu);font-size:12px}.g2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.ck{display:flex!important;gap:10px;align-items:flex-start;font-size:12px!important;line-height:1.5;color:var(--mu)}.ck input{width:18px;height:18px;flex:none;margin-top:1px;accent-color:#ff3b5c}.ck a,.lf a{color:#fff}
+.sec{font-size:12px;color:var(--mu);text-align:center}.lf{margin:40px 0 8px;padding-top:16px;border-top:1px solid var(--ed);font-size:12px;color:var(--mu);text-align:center;line-height:2}.lf a{color:var(--mu)}.lf a:hover{color:#fff}
 @media(max-width:800px){:root{--sb:0px;--nav:56px;--logo-h:16px}#top{gap:8px;padding:0 10px}.logo{flex:0 0 68px;width:68px}.logo img{width:100%;max-height:16px}#sf{flex:1;min-width:0;width:0;padding:0 9px;gap:5px}#sf svg{width:19px;height:19px}#sf input{width:0;min-width:0;font-size:12px}#ub{width:34px;height:34px;flex:0 0 34px}#sb{top:auto;inset:auto 0 0;width:auto;height:calc(var(--nav) + env(safe-area-inset-bottom));flex-direction:row;justify-content:space-around;align-items:center;padding:0 0 env(safe-area-inset-bottom);border-width:1px 0 0}
 #pl{inset:auto 0 calc(var(--nav) + env(safe-area-inset-bottom));height:var(--pl);padding:0 16px;gap:8px;transition:bottom .3s}body:has(#np.on) #pl{bottom:0;height:var(--pb);padding-bottom:env(safe-area-inset-bottom)}body:has(#np.on) #sb{visibility:hidden}
 #main{bottom:calc(var(--pl) + var(--nav) + env(safe-area-inset-bottom));padding:12px 16px 24px}#pv,#tm,#vl,.vi{display:none}
@@ -119,6 +122,7 @@ dialog label{display:grid;gap:4px;color:var(--mu);font-size:12px}dialog input,di
 <dialog id="wl" class="gl wl" aria-labelledby="wlt"><div class="hd"><img src="logo.png" alt="Doredor"><h2 id="wlt">Doredor'a hoş geldin! 🎶</h2><p>Yapay zekâ ile ürettiğin müziğin yeni evi.</p></div><ul><li><i>🎵</i><div><b>Şarkılarını yayınla</b><span>Ses dosyası ya da klip yükle, saniyeler içinde herkes dinlesin.</span></div></li><li><i>📈</i><div><b>Dinlendikçe popüler ol</b><span>Her dinlenme sayılır; en çok dinlenenler ana sayfada öne çıkar.</span></div></li><li><i>🚀</i><div><b>Boost ile öne çık</b><span>Şarkını ana sayfanın en üstüne taşı, daha çok dinleyiciye ulaş.</span></div></li><li><i>💬</i><div><b>Topluluğa katıl</b><span>Genel sohbette konuş, diğer müzisyenlere özel mesaj at.</span></div></li></ul><div class="act"><button type="button" class="b2" id="wlx">Keşfetmeye başla</button><button type="button" class="bt" id="wlj">Ücretsiz hesap oluştur</button></div></dialog>
 <dialog id="bd" class="gl"><form id="bf"><h2>🚀 Şarkını öne çıkar</h2><p class="mu" id="bdt"></p><div class="pls"><label class="pl"><input type="radio" name="p" value="day"><span><b>Günlük</b><small>24 saat ana sayfada öne çıkanlarda</small></span><strong>100 TL</strong></label><label class="pl"><input type="radio" name="p" value="week" checked><em>%21 tasarruf</em><span><b>Haftalık</b><small>7 gün boyunca öne çıkanlarda</small></span><strong>550 TL</strong></label><label class="pl"><input type="radio" name="p" value="month"><em>EN AVANTAJLI · %50</em><span><b>Aylık</b><small>30 gün boyunca öne çıkanlarda</small></span><strong>1.500 TL</strong></label></div><p class="mu" style="font-size:12px">Boostlu şarkılar ana sayfanın en üstünde, "Keşfet"te ilk sırada ve dikkat çeken bir rozetle gösterilir.</p><div class="act"><button type="button" class="b2" data-close>Vazgeç</button><button class="bt">Ödemeye geç</button></div></form></dialog>
 <dialog id="pmd" class="gl"><form id="pmf"><h2>✨ Reklamsız Doredor</h2><p class="mu">Reklamları kalıcı olarak kaldır, müziğe odaklan.</p><div class="pl" style="cursor:default"><span><b>Reklamsız paket</b><small>Tek seferlik ödeme · süresiz</small></span><strong>400 TL</strong></div><ul class="mu" style="padding-left:18px;display:grid;gap:4px;font-size:13px"><li>Ana sayfa ve Keşfet'te reklam yok</li><li>Hesabına bağlı, tüm cihazlarında geçerli</li></ul><div class="act"><button type="button" class="b2" data-close>Vazgeç</button><button class="bt">Ödemeye geç</button></div></form></dialog>
+<dialog id="rs" class="gl"><div class="ok2"><div id="rsi"></div><h2 id="rst"></h2><p class="mu" id="rsp"></p><button class="bt" type="button" data-close>Tamam</button></div></dialog>
 <div id="ts" role="status" aria-live="polite"></div>
 <script>
 (()=>{"use strict";
@@ -180,22 +184,23 @@ const DEMO=/[?&]demo\b/.test(location.search),H=36e5;
 const DEMO_T=[["neon-gece","Neon Gece","Nova AI","Elektronik","video",48210,720],["yagmurda-istanbul","Yağmurda İstanbul","Lofi Kedi","Lo-fi","audio",31877,160],["kirmizi-isik","Kırmızı Işık","Mira","Pop","video",22904,20],["sessiz-liman","Sessiz Liman","Derin Mavi","Lo-fi","audio",9412,0],["sokak-ritmi","Sokak Ritmi","Beton Beat","Rap","video",15630,0],["yildiz-tozu","Yıldız Tozu","Atlas Orkestra","Sinematik","audio",4120,0]].map(([id,title,artist,genre,kind,plays,bh],i)=>({id:"demo-"+id,uid:null,demo:true,title,artist,genre,kind,plays,media:"demo/"+id+(kind==="video"?".mp4":".mp3"),cover:"demo/"+id+".jpg",ts:Date.now()-i*H*5,paths:[],bh}));
 /* Boost ve reklamsız paket */
 const PLAN={day:["Günlük",100],week:["Haftalık",550],month:["Aylık",1500]};
-let BOOST=new Map(),myBoosts=[],premium=false,premiumPending=false;
+let BOOST=new Map(),myBoosts=[],premium=false;
 const boosted=t=>(BOOST.get(t.id)||0)>Date.now();
 const nf=n=>n>=1e6?(n/1e6).toFixed(1).replace(".",",")+" Mn":n>=1e3?(n/1e3).toFixed(1).replace(".",",")+" B":String(n);
 const left=ms=>{const h=(ms-Date.now())/H;return h<24?Math.max(1,Math.ceil(h))+" saat":Math.ceil(h/24)+" gün"};
 async function loadBiz(){
- BOOST=new Map();myBoosts=[];premium=false;premiumPending=false;
+ BOOST=new Map();myBoosts=[];premium=false;
  if(DEMO)DEMO_T.forEach(t=>{if(t.bh)BOOST.set(t.id,Date.now()+t.bh*H)});
  if(!remote)return;
  const now=new Date().toISOString();
  try{(await api("/rest/v1/doredor_boosts?select=track_id,ends_at&status=eq.active&starts_at=lte."+now+"&ends_at=gt."+now)||[]).forEach(b=>{const e=Date.parse(b.ends_at);if(e>(BOOST.get(b.track_id)||0))BOOST.set(b.track_id,e)})}catch(e){console.error(e)}
  if(!S)return;
- try{myBoosts=await api("/rest/v1/doredor_boosts?select=*&user_id=eq."+S.uid+"&order=created_at.desc",{},true)||[];
-  const o=await api("/rest/v1/doredor_premium_orders?select=status&user_id=eq."+S.uid,{},true)||[];premium=o.some(x=>x.status==="paid");premiumPending=o.some(x=>x.status==="pending")}catch(e){console.error(e)}
+ try{myBoosts=await api("/rest/v1/doredor_boosts?select=id,track_id,plan,status,starts_at,ends_at,created_at&user_id=eq."+S.uid+"&order=created_at.desc",{},true)||[];
+  const o=await api("/rest/v1/doredor_premium_orders?select=status&user_id=eq."+S.uid,{},true)||[];premium=o.some(x=>x.status==="paid");}catch(e){console.error(e)}
 }
-const boostNote=t=>{if(boosted(t))return'<span class="bs ok">🚀 Boost aktif · '+left(BOOST.get(t.id))+' kaldı</span>';if(myBoosts.some(b=>b.track_id===t.id&&b.status==="pending"))return'<span class="bs">⏳ Boost ödemesi bekleniyor</span>';return""};
+const boostNote=t=>{if(boosted(t))return'<span class="bs ok">🚀 Boost aktif · '+left(BOOST.get(t.id))+' kaldı</span>';const nx=myBoosts.find(b=>b.track_id===t.id&&b.status==="active"&&Date.parse(b.starts_at)>Date.now());if(nx)return'<span class="bs">🗓️ Boost '+new Date(nx.starts_at).toLocaleDateString("tr-TR",{day:"numeric",month:"long"})+' tarihinde başlayacak</span>';return""};
 const adHtml=()=>premium?"":'<div class="ad" role="complementary" aria-label="Reklam"><small>Reklam</small><div style="flex:1;min-width:0"><b>Şarkını binlerce dinleyiciye ulaştır 🚀</b><p>Boost ile ana sayfanın en üstüne çık — günlük 100 TL\'den başlayan fiyatlarla.</p></div><button class="bt" data-go="me">Boost\'la</button></div><p style="text-align:right"><button class="mu" style="font-size:12px;text-decoration:underline" data-premium>Reklamları kaldır</button></p>';
+const foot='<footer class="lf"><a href="kullanim-sartlari.html">Kullanım Şartları</a> · <a href="gizlilik.html">Gizlilik ve KVKK</a> · <a href="mesafeli-satis-sozlesmesi.html">Mesafeli Satış Sözleşmesi</a> · <a href="on-bilgilendirme.html">Ön Bilgilendirme Formu</a> · <a href="iptal-iade.html">İptal ve İade</a> · <a href="iletisim.html">İletişim</a><br>🔒 Ödemeler iyzico güvencesiyle alınır.</footer>';
 const played=new Set();
 function countPlay(t){if(!remote||t.demo||played.has(t.id)||!/^[0-9a-f-]{36}$/i.test(t.id))return;played.add(t.id);t.plays=(t.plays||0)+1;api("/rest/v1/rpc/doredor_count_play",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({p_track:t.id})}).catch(e=>console.error(e))}
 const url=(t,k)=>{const v=t[k];if(!v)return"";if(typeof v==="string")return v;const key=t.id+k;if(!U.has(key))U.set(key,URL.createObjectURL(v));return U.get(key)};
@@ -228,6 +233,7 @@ function render(){
  else if(view==="explore"||q){const E=[...L].sort((a,b)=>boosted(b)-boosted(a));h=ch+'<h2 class="sh">'+(q?"Arama sonuçları":"Keşfet")+'</h2>'+(E.length?'<div class="gd">'+E.map(card).join("")+'</div>':none)+(q?"":adHtml())}
  else{const B=L.filter(boosted).sort((a,b)=>BOOST.get(b.id)-BOOST.get(a.id)),V=L.filter(t=>t.kind==="video"),Pp=L.filter(t=>t.plays>0).sort((a,b)=>b.plays-a.plays).slice(0,12);
   h=ch+(B.length?'<div class="shx"><h2>🚀 Öne çıkanlar</h2><span>Sponsorlu</span></div><div class="fe">'+B.map(fcard).join("")+'</div>':"")+'<h2 class="sh">Yeni yüklenenler</h2><div class="row">'+L.map(card).join("")+'</div>'+adHtml()+(Pp.length?'<h2 class="sh">🔥 En çok dinlenenler</h2><div class="row">'+Pp.map(card).join("")+'</div>':"")+(V.length?'<h2 class="sh">Klipler</h2><div class="row">'+V.map(card).join("")+'</div>':"")}
+ if(tracks.length)h+=foot;
  if(DEMO&&view!=="me")h='<div class="dm"><span>👀 Demo modu: örnek şarkı ve klipler gösteriliyor.</span><a href="./">Çık</a></div>'+h;
  main.innerHTML=h;
 }
@@ -247,10 +253,10 @@ async function renderProfile(k){
  if(self)h+='<button class="b3" data-edit>Profili düzenle</button><button class="b3" data-out>Çıkış yap</button>';
  else h+='<button class="bt" data-dm="'+esc(id)+'">'+(S?"Mesaj gönder":"Mesaj için giriş yap")+'</button>';
  h+='</div>';
- if(self)h+='<div class="pm"><span style="font-size:26px">✨</span><div><b>'+(premium?"Reklamsız Doredor aktif":"Reklamsız Doredor")+'</b><span>'+(premium?"Teşekkürler! Reklam görmeyeceksin.":premiumPending?"Ödemen bekleniyor.":"Tek seferlik 400 TL ile reklamları kaldır.")+'</span></div>'+(premium||premiumPending?"":'<button class="bt" style="padding:8px 14px" data-premium>Satın al</button>')+'</div>';
+ if(self)h+='<div class="pm"><span style="font-size:26px">✨</span><div><b>'+(premium?"Reklamsız Doredor aktif":"Reklamsız Doredor")+'</b><span>'+(premium?"Teşekkürler! Reklam görmeyeceksin.":"Tek seferlik 400 TL ile reklamları kaldır.")+'</span></div>'+(premium?"":'<button class="bt" style="padding:8px 14px" data-premium>Satın al</button>')+'</div>';
  h+='<h2 class="sh">'+(self?"Şarkılarım":"Şarkıları")+'</h2>'+(self&&songs.length?'<p class="mu" style="font-size:13px;margin:-4px 0 6px">Şarkını ana sayfada öne çıkarmak için 🚀 Boost\'a dokun.</p>':"");
  h+=songs.length?(self?songs.map(row).join(""):'<div class="gd">'+songs.map(card).join("")+'</div>'):'<p class="mu">'+(self?"Henüz şarkı yüklemedin.":"Henüz şarkı yok.")+'</p>';
- main.innerHTML=h;
+ main.innerHTML=h+foot;
 }
 /* Mesajlar */
 async function renderMsgs(k){
@@ -350,8 +356,8 @@ main.addEventListener("click",async e=>{
  if(e.target.closest("[data-up]"))return startUp();
  if(e.target.closest("[data-auth]"))return openAuth();
  if(e.target.closest("[data-out]")){await Auth.out();me=null;await loadBiz();go("home");return toast("Çıkış yapıldı.")}
- const bb=e.target.closest("[data-boost]");if(bb){const t=byId(bb.dataset.boost);if(!t)return;bd.dataset.t=t.id;$("#bdt").textContent="“"+t.title+"” için bir paket seç.";return openD(bd)}
- if(e.target.closest("[data-premium]")){if(!S)return openAuth();if(premium)return toast("Reklamsız paket zaten aktif.");return openD(pmd)}
+ const bb=e.target.closest("[data-boost]");if(bb){const t=byId(bb.dataset.boost);if(!t)return;bd.dataset.t=t.id;$("#bdt").textContent="“"+t.title+"” için bir paket seç.";fillBill($("#bf"));return openD(bd)}
+ if(e.target.closest("[data-premium]")){if(!S)return openAuth();if(premium)return toast("Reklamsız paket zaten aktif.");fillBill($("#pmf"));return openD(pmd)}
  const u=e.target.closest("[data-u]");if(u){if(u.dataset.u)go("user",{pid:u.dataset.u});return}
  const th=e.target.closest("[data-t]");if(th)return go("msgs",{thread:th.dataset.t});
  if(e.target.closest("[data-back]"))return go("msgs");
@@ -364,18 +370,20 @@ main.addEventListener("submit",e=>{const f=e.target;if(!["mkp","nmf","cf"].inclu
 $("#pc").onclick=()=>closeD(pe);
 const bd=$("#bd"),pmd=$("#pmd"),wl=$("#wl");
 $$("dialog [data-close]").forEach(b=>b.onclick=()=>closeD(b.closest("dialog")));
-const done=(d,title,text)=>{const f=$("form",d);f.hidden=true;const x=document.createElement("div");x.id=d.id+"ok";x.className="ok2";x.innerHTML='<svg><use href="#i-check"/></svg><h2>'+title+'</h2><p class="mu">'+text+'</p><button class="bt" type="button">Tamam</button>';$("button",x).onclick=()=>{closeD(d);x.remove();f.hidden=false};d.appendChild(x)};
-$("#bf").onsubmit=async e=>{e.preventDefault();if(!S){closeD(bd);return openAuth()}
- const plan=new FormData(e.target).get("p"),bt=$(".bt",e.target);bt.disabled=true;
- try{const r=await api("/rest/v1/doredor_boosts",{method:"POST",headers:{"Content-Type":"application/json",Prefer:"return=representation"},body:JSON.stringify({track_id:bd.dataset.t,plan})},true);myBoosts.unshift(r[0]);
-  done(bd,"Boost talebin alındı","Sipariş no: "+r[0].id.slice(0,8).toUpperCase()+" · "+PLAN[plan][0]+" paket, "+PLAN[plan][1].toLocaleString("tr-TR")+" TL.<br>Online ödeme adımı çok yakında açılıyor; ödemen onaylandığında şarkın hemen öne çıkar.");render()}
- catch(err){toast(/duplicate|unique/i.test(err.message)?"Bu şarkı için zaten bekleyen bir boost talebin var.":err.message)}finally{bt.disabled=false}};
-$("#pmf").onsubmit=async e=>{e.preventDefault();if(!S){closeD(pmd);return openAuth()}
- const bt=$(".bt",e.target);bt.disabled=true;
- try{const r=await api("/rest/v1/doredor_premium_orders",{method:"POST",headers:{"Content-Type":"application/json",Prefer:"return=representation"},body:"{}"},true);premiumPending=true;
-  done(pmd,"Siparişin alındı","Sipariş no: "+r[0].id.slice(0,8).toUpperCase()+" · Reklamsız paket, 400 TL.<br>Online ödeme adımı çok yakında açılıyor; ödemen onaylandığında reklamlar kalkar.");render()}
- catch(err){toast(/duplicate|unique/i.test(err.message)?"Zaten bekleyen bir siparişin var.":err.message)}finally{bt.disabled=false}};
-[bd,pmd].forEach(d=>d.addEventListener("close",()=>{const x=$("#"+d.id+"ok");if(x)x.remove();$("form",d).hidden=false}));
+const BILL='<fieldset class="bil"><legend>Fatura bilgileri</legend><div class="g2"><label>Ad<input name="bn" required maxlength="50" autocomplete="given-name"></label><label>Soyad<input name="bs" required maxlength="50" autocomplete="family-name"></label></div><label>Şehir<input name="bc" required maxlength="50" autocomplete="address-level1"></label><label>Adres<input name="ba" required minlength="5" maxlength="200" autocomplete="street-address"></label></fieldset><label class="ck"><input type="checkbox" name="ok" required><span><a href="on-bilgilendirme.html" target="_blank">Ön Bilgilendirme Formu</a>\'nu ve <a href="mesafeli-satis-sozlesmesi.html" target="_blank">Mesafeli Satış Sözleşmesi</a>\'ni okudum, kabul ediyorum. Hizmetin ödemeden hemen sonra başlamasını onaylıyor, bu nedenle <a href="iptal-iade.html" target="_blank">cayma hakkımın bulunmadığını</a> kabul ediyorum.</span></label><p class="sec">🔒 Ödeme iyzico güvenli ödeme sayfasında alınır; kart bilgilerin Doredor\'a iletilmez.</p>';
+["#bf","#pmf"].forEach(id=>$(".act",$(id)).insertAdjacentHTML("beforebegin",BILL));
+const BK={bn:"name",bs:"surname",bc:"city",ba:"address"};
+function fillBill(f){let b={};try{b=JSON.parse(localStorage.getItem("dr_bill")||"{}")}catch(e){}Object.entries(BK).forEach(([k,v])=>{if(!f.elements[k].value)f.elements[k].value=b[v]||""})}
+async function pay(kind,extra,f){
+ if(!S)return openAuth();if(!f.reportValidity())return;
+ const buyer={};Object.entries(BK).forEach(([k,v])=>buyer[v]=f.elements[k].value.trim());try{localStorage.setItem("dr_bill",JSON.stringify(buyer))}catch(e){}
+ const bt=$(".bt",f);bt.disabled=true;bt.textContent="Ödeme sayfası açılıyor…";
+ try{const r=await api("/functions/v1/iyzico",json("POST",{type:kind,...extra,buyer,consent:true,return_url:location.origin+location.pathname}),true);if(!r||!r.url)throw new Error("Ödeme başlatılamadı.");location.href=r.url}
+ catch(err){toast(err.message);bt.disabled=false;bt.textContent="Ödemeye geç"}
+}
+$("#bf").onsubmit=e=>{e.preventDefault();pay("boost",{track_id:bd.dataset.t,plan:new FormData(e.target).get("p")},e.target)};
+$("#pmf").onsubmit=e=>{e.preventDefault();pay("premium",{},e.target)};
+const result=(ok,kind)=>{const d=$("#rs");$("#rsi").innerHTML=ok?'<svg><use href="#i-check"/></svg>':'<span style="font-size:44px">⚠️</span>';$("#rst").textContent=ok?"Ödemen alındı, teşekkürler!":"Ödeme tamamlanamadı";$("#rsp").textContent=ok?(kind==="boost"?"Boost'un aktif: şarkın artık ana sayfada Öne çıkanlar bölümünde. 🚀":"Reklamsız Doredor aktif. Artık reklam görmeyeceksin. ✨"):"İşlem onaylanmadı ve sipariş iptal edildi. Kart bilgilerini kontrol edip tekrar deneyebilirsin.";openD(d)};
 const wlDone=()=>{try{localStorage.setItem("dr_wl","1")}catch(e){}};wl.addEventListener("close",wlDone);
 $("#wlx").onclick=()=>closeD(wl);$("#wlj").onclick=()=>{closeD(wl);wlDone();openAuth()};
 $("#pf").onsubmit=async e=>{
@@ -395,7 +403,8 @@ $("#pf").onsubmit=async e=>{
 $("#sb").addEventListener("click",e=>{const b=e.target.closest(".tab");if(b)go(b.dataset.v)});
 let sd;$("#qs").addEventListener("input",e=>{clearTimeout(sd);sd=setTimeout(()=>{q=e.target.value;if(q&&view!=="explore"){view="explore";thread=null;pid=null;auto=true}else if(!q&&auto){view="home";auto=false}render()},150)});
 document.addEventListener("keydown",e=>{if(e.key==="Escape")np.classList.remove("on");else if(e.code==="Space"&&!/INPUT|TEXTAREA|BUTTON/.test(e.target.tagName)&&queue.length){e.preventDefault();toggle()}});
-(async()=>{try{await Store.init();if(DEMO)tracks=[...DEMO_T,...tracks];await Promise.all([loadMe(),loadBiz()]);render()}catch(e){console.error(e);main.innerHTML='<p class="em">Bir sorun oluştu. Sayfayı yenile.</p>'}try{if(!localStorage.getItem("dr_wl"))openD($("#wl"))}catch(e){}if("serviceWorker"in navigator)navigator.serviceWorker.register("service-worker.js").catch(()=>{})})();
+const RQ=new URLSearchParams(location.search),OD=RQ.get("odeme"),OT=RQ.get("tur");if(OD)history.replaceState(null,"",location.pathname+(DEMO?"?demo":""));
+(async()=>{try{await Store.init();if(DEMO)tracks=[...DEMO_T,...tracks];await Promise.all([loadMe(),loadBiz()]);render()}catch(e){console.error(e);main.innerHTML='<p class="em">Bir sorun oluştu. Sayfayı yenile.</p>'}if(OD){try{localStorage.setItem("dr_wl","1")}catch(e){}result(OD==="basarili",OT);if(OD==="basarili")go(OT==="boost"?"home":"me")}else try{if(!localStorage.getItem("dr_wl"))openD($("#wl"))}catch(e){}if("serviceWorker"in navigator)navigator.serviceWorker.register("service-worker.js").catch(()=>{})})();
 })();
 </script>
 </body>
