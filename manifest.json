@@ -1,0 +1,10 @@
+{
+  "name": "Doredor — AI Music Community",
+  "short_name": "Doredor",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#100d19",
+  "theme_color": "#100d19",
+  "description": "Yapay zekâ müzik topluluğu."
+}
