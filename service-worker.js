@@ -1,5 +1,5 @@
 // Ağ öncelikli: bağlantı varsa güncel dosyayı getirir; ağ yoksa önbelleğe düşer.
-const CACHE_NAME = "doredor-v4";
+const CACHE_NAME = "doredor-v5";
 
 self.addEventListener("install", event => {
   event.waitUntil(self.skipWaiting());
