@@ -8,6 +8,7 @@ import android.net.Uri;
 import android.os.Bundle;
 import android.view.View;
 import android.webkit.CookieManager;
+import android.webkit.JavascriptInterface;
 import android.webkit.ValueCallback;
 import android.webkit.WebChromeClient;
 import android.webkit.WebResourceError;
@@ -21,6 +22,9 @@ import androidx.activity.ComponentActivity;
 import androidx.activity.OnBackPressedCallback;
 import androidx.activity.result.ActivityResultLauncher;
 import androidx.activity.result.contract.ActivityResultContracts;
+import androidx.core.content.ContextCompat;
+
+import org.json.JSONObject;
 
 /**
  * Doredor web uygulamasını tam ekran bir WebView içinde açar.
@@ -48,6 +52,8 @@ public class MainActivity extends ComponentActivity {
     private WebChromeClient.CustomViewCallback fullCallback;
     private ValueCallback<Uri[]> fileCallback;
     private ActivityResultLauncher<Intent> filePicker;
+    /** Yalnızca kendi sitemiz açıkken bildirim köprüsü çalışır (ödeme sayfaları kullanamaz). */
+    private volatile boolean onOwnSite;
 
     @SuppressLint("SetJavaScriptEnabled")
     @Override
@@ -90,6 +96,12 @@ public class MainActivity extends ComponentActivity {
                 if ("https".equals(scheme) || "http".equals(scheme)) return false;
                 openExternal(u);
                 return true;
+            }
+
+            @Override
+            public void onPageStarted(WebView view, String url, android.graphics.Bitmap favicon) {
+                Uri u = Uri.parse(url);
+                onOwnSite = "https".equals(u.getScheme()) && HOST.equals(u.getHost());
             }
 
             @Override
@@ -139,6 +151,13 @@ public class MainActivity extends ComponentActivity {
         };
         web.setWebChromeClient(chrome);
 
+        // Oynatma bildirimi: site çalan şarkıyı bildirir, bildirim düğmeleri siteye geri döner.
+        web.addJavascriptInterface(new MediaBridge(), "DoredorNative");
+        PlaybackService.sink = (cmd, value) -> runOnUiThread(() -> {
+            if (web != null) web.evaluateJavascript(
+                    "window.drMedia&&window.drMedia(" + JSONObject.quote(cmd) + "," + value + ")", null);
+        });
+
         getOnBackPressedDispatcher().addCallback(this, new OnBackPressedCallback(true) {
             @Override
             public void handleOnBackPressed() {
@@ -179,7 +198,19 @@ public class MainActivity extends ComponentActivity {
     }
 
     @Override
+    protected void onStop() {
+        super.onStop();
+        // "Arka planda çal" kapalıysa site müziği duraklatır.
+        if (web != null && !isChangingConfigurations())
+            web.evaluateJavascript("window.drHidden&&window.drHidden()", null);
+    }
+
+    @Override
     protected void onDestroy() {
+        if (!isChangingConfigurations()) {
+            PlaybackService.sink = null;
+            PlaybackService.stopAll(this);
+        }
         if (web != null) {
             web.destroy();
             web = null;
@@ -206,4 +237,33 @@ public class MainActivity extends ComponentActivity {
         }
     }
 
+
+    private class MediaBridge {
+        @JavascriptInterface
+        public void media(String json) {
+            if (!onOwnSite) return;
+            try {
+                JSONObject o = new JSONObject(json);
+                boolean playing = o.optBoolean("playing");
+                Intent i = new Intent(MainActivity.this, PlaybackService.class)
+                        .setAction(PlaybackService.ACTION_UPDATE)
+                        .putExtra("title", o.optString("title"))
+                        .putExtra("artist", o.optString("artist"))
+                        .putExtra("art", o.optString("art"))
+                        .putExtra("playing", playing)
+                        .putExtra("pos", o.optLong("pos"))
+                        .putExtra("dur", o.optLong("dur"));
+                if (playing) ContextCompat.startForegroundService(MainActivity.this, i);
+                else if (PlaybackService.running) startService(i);
+            } catch (Exception ignored) {
+                // Bildirim gösterilemese de müzik çalmaya devam eder.
+            }
+        }
+
+        @JavascriptInterface
+        public void mediaStop() {
+            if (!onOwnSite) return;
+            runOnUiThread(() -> PlaybackService.stopAll(MainActivity.this));
+        }
+    }
 }
