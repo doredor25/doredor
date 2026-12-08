@@ -1,11 +1,5 @@
--- Doredor: takip sistemi ve profil kapak fotoğrafı.
+-- Doredor: takip sistemi.
 -- Supabase SQL Editor'de bir kez çalıştırın; tekrar çalıştırmak güvenlidir. Mevcut veriye dokunmaz.
-
--- Profil kapak fotoğrafı
-alter table public.doredor_profiles add column if not exists cover_url text
-  check (cover_url is null or char_length(cover_url) <= 500);
-grant select (cover_url) on public.doredor_profiles to anon, authenticated;
-grant update (cover_url) on public.doredor_profiles to authenticated;
 
 -- Takip
 create table if not exists public.doredor_follows (
