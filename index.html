@@ -77,7 +77,7 @@ dialog label{display:grid;gap:4px;color:var(--mu);font-size:12px}dialog input,di
 .cf{display:flex;gap:8px;padding-top:8px}.snd{background:#fff;color:#000}.snd:hover{background:#ddd}
 .nm{text-align:center;padding:14px 0 2px;min-width:0}.nm b{display:block;font-size:18px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#nu{display:inline;color:var(--mu)}#nu[data-u]:not([data-u=""]):hover{color:#fff;text-decoration:underline}
 .fe{display:flex;gap:16px;overflow-x:auto;scrollbar-width:none;padding:4px 2px 14px;scroll-snap-type:x proximity}
-.fc{flex:none;width:230px;scroll-snap-align:start;padding:3px;border-radius:14px;background:linear-gradient(135deg,#ff3b5c,#ffb340,#8b5cff,#ff3b5c);background-size:300% 300%;animation:fx 6s ease infinite;box-shadow:0 10px 34px -10px rgba(255,59,92,.7)}
+.fc{flex:none;width:168px;scroll-snap-align:start;padding:3px;border-radius:14px;background:linear-gradient(135deg,#ff3b5c,#ffb340,#8b5cff,#ff3b5c);background-size:300% 300%;animation:fx 6s ease infinite;box-shadow:0 10px 34px -10px rgba(255,59,92,.7)}
 .fc>span{display:block;border-radius:11px;background:#0c0c10;padding:10px}.fc .th{border-radius:8px}.fc .t{font-size:16px}
 @keyframes fx{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
 .bdg{position:absolute;top:8px;left:8px;z-index:1;padding:3px 9px;border-radius:99px;font-size:11px;font-weight:800;letter-spacing:.04em;color:#fff;background:linear-gradient(135deg,#ff3b5c,#ff8a3d);box-shadow:0 2px 10px rgba(0,0,0,.4)}
@@ -700,6 +700,12 @@ $("#pf").onsubmit=async e=>{
 $("#sb").addEventListener("click",e=>{const b=e.target.closest(".tab");if(b)go(b.dataset.v)});$("#mb").onclick=()=>go("msgs");
 let sd;$("#qs").addEventListener("input",e=>{clearTimeout(sd);sd=setTimeout(()=>{q=e.target.value;if(q&&view!=="explore"){view="explore";thread=null;pid=null;auto=true}else if(!q&&auto){view="home";auto=false}render()},150)});
 /* Android uygulamasındaki geri tuşu: önce açık pencereyi kapatır, sonra ana sayfaya döner. */
+/* Tarayıcının geri tuşu: açık oynatıcı, klip, yorum veya pencere varsa önce yalnızca onu kapatır. */
+const anyOv=()=>np.classList.contains("on")||!rl.hidden||cs.classList.contains("on")||!!$("dialog[open]");
+function closeTop(){const d=$("dialog[open]");if(d){closeD(d);return}if(cs.classList.contains("on")){closeCs();return}if(!rl.hidden){closeReels();return}np.classList.remove("on")}
+let ovPushed=false;
+new MutationObserver(()=>{const o=anyOv();if(o&&!ovPushed){try{history.pushState({drov:1},"")}catch(e){}ovPushed=true}else if(!o&&ovPushed){ovPushed=false;try{history.back()}catch(e){}}}).observe(document.body,{subtree:true,attributes:true,attributeFilter:["class","hidden","open"]});
+addEventListener("popstate",()=>{if(!ovPushed)return;ovPushed=false;closeTop();if(anyOv()){try{history.pushState({drov:1},"")}catch(e){}ovPushed=true}});
 window.drBack=()=>{const d=$("dialog[open]");if(d){closeD(d);return true}if(cs.classList.contains("on")){closeCs();return true}if(!rl.hidden){closeReels();return true}if(np.classList.contains("on")){np.classList.remove("on");return true}if(view==="msgs"&&thread&&thread!=="g"){go("msgs");return true}if(view==="settings"){go("me");return true}if(view!=="home"||q){go("home");return true}return false};
 document.addEventListener("keydown",e=>{if(e.key==="Escape"){if(cs.classList.contains("on"))closeCs();else if(!rl.hidden)closeReels();else np.classList.remove("on")}else if(!rl.hidden&&/^Arrow(Up|Down)$/.test(e.key)&&!/INPUT|TEXTAREA/.test(e.target.tagName)){e.preventDefault();rls.scrollBy({top:(e.key==="ArrowDown"?1:-1)*rls.clientHeight,behavior:"smooth"})}else if(!rl.hidden&&e.code==="Space"&&!/INPUT|TEXTAREA|BUTTON/.test(e.target.tagName)){e.preventDefault();rvid.paused?rvid.play():rvid.pause()}else if(e.code==="Space"&&!/INPUT|TEXTAREA|BUTTON/.test(e.target.tagName)&&queue.length){e.preventDefault();toggle()}});
 const RQ=new URLSearchParams(location.search),OD=RQ.get("odeme"),OT=RQ.get("tur"),SID=RQ.get("s");if(OD||SID)history.replaceState(null,"",location.pathname);
