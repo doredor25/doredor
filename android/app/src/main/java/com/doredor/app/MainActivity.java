@@ -1,6 +1,13 @@
 package com.doredor.app;
 
 import android.annotation.SuppressLint;
+import android.app.DownloadManager;
+import android.content.ClipData;
+import android.content.ClipboardManager;
+import android.content.Context;
+import android.os.Environment;
+import android.webkit.URLUtil;
+import android.widget.Toast;
 import android.content.ActivityNotFoundException;
 import android.content.Intent;
 import android.graphics.Color;
@@ -151,6 +158,10 @@ public class MainActivity extends ComponentActivity {
         };
         web.setWebChromeClient(chrome);
 
+        // İndirme: şarkı ve klipler Android'in indirme yöneticisiyle "İndirilenler/Doredor" klasörüne kaydedilir.
+        web.setDownloadListener((url, userAgent, contentDisposition, mimeType, length) ->
+                download(url, userAgent, contentDisposition, mimeType));
+
         // Oynatma bildirimi: site çalan şarkıyı bildirir, bildirim düğmeleri siteye geri döner.
         web.addJavascriptInterface(new MediaBridge(), "DoredorNative");
         PlaybackService.sink = (cmd, value) -> runOnUiThread(() -> {
@@ -238,7 +249,66 @@ public class MainActivity extends ComponentActivity {
     }
 
 
+    private void download(String url, String userAgent, String contentDisposition, String mimeType) {
+        Uri u = Uri.parse(url);
+        if (!"https".equals(u.getScheme())) {
+            Toast.makeText(this, "Bu dosya indirilemiyor.", Toast.LENGTH_SHORT).show();
+            return;
+        }
+        String name = u.getQueryParameter("download");
+        if (name == null || name.trim().isEmpty()) name = URLUtil.guessFileName(url, contentDisposition, mimeType);
+        name = name.replaceAll("[\\\\/:*?\"<>|]", "").trim();
+        if (name.isEmpty()) name = "doredor";
+        try {
+            DownloadManager.Request r = new DownloadManager.Request(u)
+                    .setTitle(name)
+                    .setDescription("Doredor")
+                    .setMimeType(mimeType)
+                    .addRequestHeader("User-Agent", userAgent)
+                    .setNotificationVisibility(DownloadManager.Request.VISIBILITY_VISIBLE_NOTIFY_COMPLETED)
+                    .setDestinationInExternalPublicDir(Environment.DIRECTORY_DOWNLOADS, "Doredor/" + name);
+            ((DownloadManager) getSystemService(Context.DOWNLOAD_SERVICE)).enqueue(r);
+            Toast.makeText(this, "İndiriliyor: " + name, Toast.LENGTH_SHORT).show();
+        } catch (Exception e) {
+            // Eski Android sürümlerinde depolama izni yoksa tarayıcıyla indir.
+            openExternal(u);
+        }
+    }
+
     private class MediaBridge {
+        @JavascriptInterface
+        public void share(String title, String text, String url) {
+            if (!onOwnSite) return;
+            runOnUiThread(() -> {
+                Intent send = new Intent(Intent.ACTION_SEND)
+                        .setType("text/plain")
+                        .putExtra(Intent.EXTRA_SUBJECT, title)
+                        .putExtra(Intent.EXTRA_TEXT, text + "\n" + url);
+                try {
+                    startActivity(Intent.createChooser(send, "Paylaş"));
+                } catch (ActivityNotFoundException ignored) {
+                }
+            });
+        }
+
+        @JavascriptInterface
+        public void open(String url) {
+            if (!onOwnSite) return;
+            Uri u = Uri.parse(url);
+            String sc = u.getScheme();
+            if (!"https".equals(sc) && !"mailto".equals(sc)) return;
+            runOnUiThread(() -> openExternal(u));
+        }
+
+        @JavascriptInterface
+        public void copy(String text) {
+            if (!onOwnSite) return;
+            runOnUiThread(() -> {
+                ClipboardManager cb = (ClipboardManager) getSystemService(Context.CLIPBOARD_SERVICE);
+                cb.setPrimaryClip(ClipData.newPlainText("Doredor", text));
+            });
+        }
+
         @JavascriptInterface
         public void media(String json) {
             if (!onOwnSite) return;
