@@ -1,15 +1,22 @@
 // Ağ öncelikli: bağlantı varsa güncel dosyayı getirir; ağ yoksa önbelleğe düşer.
-const CACHE_NAME = "doredor-v10";
+const CACHE_NAME = "doredor-v11";
+// Çevrimdışı dinleme kayıtları ayrı bir önbellekte durur; sürüm değişince silinmez.
+const KEEP = ["dr-offline-v1"];
+const SHELL = ["./", "./index.html", "./logo.png", "./icon-192.png", "./manifest.webmanifest"];
 
 self.addEventListener("install", event => {
-  event.waitUntil(self.skipWaiting());
+  event.waitUntil(
+    caches.open(CACHE_NAME)
+      .then(cache => Promise.all(SHELL.map(u => cache.add(new Request(u, { cache: "reload" })).catch(() => {}))))
+      .then(() => self.skipWaiting())
+  );
 });
 
 self.addEventListener("activate", event => {
   event.waitUntil(
     caches.keys()
       .then(keys => Promise.all(
-        keys.filter(key => key !== CACHE_NAME).map(key => caches.delete(key))
+        keys.filter(key => key !== CACHE_NAME && !KEEP.includes(key)).map(key => caches.delete(key))
       ))
       .then(() => self.clients.claim())
   );
@@ -38,12 +45,13 @@ self.addEventListener("fetch", event => {
       }
       return response;
     } catch (error) {
-      const cached = await caches.match(request);
+      const cached = await caches.match(request, { ignoreSearch: request.mode === "navigate" });
       if (cached) return cached;
 
       // Yalnızca sayfa gezinmelerinde ana sayfaya geri dön.
       if (request.mode === "navigate") {
-        const home = await caches.match("./index.html");
+        const cache = await caches.open(CACHE_NAME);
+        const home = (await cache.match("./", { ignoreSearch: true })) || (await cache.match("./index.html", { ignoreSearch: true }));
         if (home) return home;
       }
       return new Response("Çevrimdışısınız ve bu içerik önbellekte bulunmuyor.", {
