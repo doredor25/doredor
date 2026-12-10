@@ -1,13 +1,13 @@
 // Sesli odalar için bağlantı sunucuları (STUN/TURN).
 // Mobil hatlarda kişiler doğrudan bağlanamadığında ses, TURN (aktarma) sunucusu üzerinden geçer.
 // Gizli değişkenler (Supabase > Edge Functions > Secrets), ikisi de metered.ca panelinden:
-//   METERED_APP      örn. "doredor"  (doredor.metered.live)
+//   METERED_APP      isteğe bağlı, varsayılan "doredor" (doredor.metered.live)
 //   METERED_API_KEY  TURN kimlik bilgisi API anahtarı
 // Tanımlı değilse yalnızca ücretsiz STUN döner; aynı ağdaki/çoğu ev internetindeki kişiler yine bağlanır.
 import { createClient } from "npm:@supabase/supabase-js@2";
 
 const db = createClient(Deno.env.get("SUPABASE_URL")!, Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!, { auth: { persistSession: false } });
-const APP = Deno.env.get("METERED_APP") ?? "";
+const APP = Deno.env.get("METERED_APP") || "doredor";   // doredor.metered.live
 const KEY = Deno.env.get("METERED_API_KEY") ?? "";
 const STUN = [{ urls: ["stun:stun.l.google.com:19302", "stun:stun1.l.google.com:19302"] }];
 const CORS = {
