@@ -1,6 +1,11 @@
 package com.doredor.app;
 
+import android.Manifest;
 import android.annotation.SuppressLint;
+import android.content.pm.PackageManager;
+import android.os.Build;
+import android.provider.Settings;
+import androidx.core.app.NotificationManagerCompat;
 import android.app.DownloadManager;
 import android.content.ClipData;
 import android.content.ClipboardManager;
@@ -59,6 +64,7 @@ public class MainActivity extends ComponentActivity {
     private WebChromeClient.CustomViewCallback fullCallback;
     private ValueCallback<Uri[]> fileCallback;
     private ActivityResultLauncher<Intent> filePicker;
+    private ActivityResultLauncher<String> notifPerm, mediaPerm;
     /** Yalnızca kendi sitemiz açıkken bildirim köprüsü çalışır (ödeme sayfaları kullanamaz). */
     private volatile boolean onOwnSite;
 
@@ -73,6 +79,16 @@ public class MainActivity extends ComponentActivity {
                     WebChromeClient.FileChooserParams.parseResult(result.getResultCode(), result.getData()));
             fileCallback = null;
         });
+
+        // Bildirim izni sonucu siteye bildirilir.
+        notifPerm = registerForActivityResult(new ActivityResultContracts.RequestPermission(), granted -> {
+            NotifWorker.prefs(this).edit().putBoolean("notif_asked", true).apply();
+            js("window.drNotifPerm&&window.drNotifPerm('" + notifState() + "')");
+        });
+        // Dosya seçmek için gerekli değil; eski telefonlarda bazı dosya yöneticileri için istenir.
+        mediaPerm = registerForActivityResult(new ActivityResultContracts.RequestPermission(), granted -> { });
+        NotifWorker.channel(this);
+        NotifWorker.schedule(this);
 
         root = new FrameLayout(this);
         root.setBackgroundColor(BG);
@@ -203,9 +219,40 @@ public class MainActivity extends ComponentActivity {
     }
 
     @Override
+    protected void onResume() {
+        super.onResume();
+        NotifWorker.foreground = true;
+    }
+
+    @Override
     protected void onPause() {
         super.onPause();
+        NotifWorker.foreground = false;
         CookieManager.getInstance().flush();
+    }
+
+    private void js(String code) {
+        runOnUiThread(() -> { if (web != null) web.evaluateJavascript(code, null); });
+    }
+
+    /** "granted", "default" (henüz sorulmadı / tekrar sorulabilir) ya da "denied" (ayarlardan açılmalı). */
+    private String notifState() {
+        if (NotificationManagerCompat.from(this).areNotificationsEnabled()
+                && (Build.VERSION.SDK_INT < 33 || ContextCompat.checkSelfPermission(this, Manifest.permission.POST_NOTIFICATIONS) == PackageManager.PERMISSION_GRANTED))
+            return "granted";
+        if (Build.VERSION.SDK_INT < 33) return "denied";
+        boolean asked = NotifWorker.prefs(this).getBoolean("notif_asked", false);
+        if (!asked || shouldShowRequestPermissionRationale(Manifest.permission.POST_NOTIFICATIONS)) return "default";
+        return "denied";
+    }
+
+    private void openNotifSettings() {
+        try {
+            startActivity(new Intent(Settings.ACTION_APP_NOTIFICATION_SETTINGS)
+                    .putExtra(Settings.EXTRA_APP_PACKAGE, getPackageName()));
+        } catch (Exception e) {
+            startActivity(new Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, Uri.parse("package:" + getPackageName())));
+        }
     }
 
     @Override
@@ -276,6 +323,50 @@ public class MainActivity extends ComponentActivity {
     }
 
     private class MediaBridge {
+        @JavascriptInterface
+        public String notifState() { return MainActivity.this.notifState(); }
+
+        @JavascriptInterface
+        public void requestNotifications() {
+            if (!onOwnSite) return;
+            runOnUiThread(() -> {
+                String st = MainActivity.this.notifState();
+                if ("granted".equals(st)) { js("window.drNotifPerm&&window.drNotifPerm('granted')"); return; }
+                if (Build.VERSION.SDK_INT >= 33 && "default".equals(st)) notifPerm.launch(Manifest.permission.POST_NOTIFICATIONS);
+                else openNotifSettings(); // kalıcı olarak reddedildiyse veya eski Android'de kapatıldıysa
+            });
+        }
+
+        @JavascriptInterface
+        public void requestMedia() {
+            if (!onOwnSite) return;
+            String perm = Build.VERSION.SDK_INT >= 33 ? Manifest.permission.READ_MEDIA_AUDIO : Manifest.permission.READ_EXTERNAL_STORAGE;
+            if (ContextCompat.checkSelfPermission(MainActivity.this, perm) == PackageManager.PERMISSION_GRANTED) return;
+            if (NotifWorker.prefs(MainActivity.this).getBoolean("media_asked", false)) return; // yalnızca bir kez sor
+            NotifWorker.prefs(MainActivity.this).edit().putBoolean("media_asked", true).apply();
+            runOnUiThread(() -> mediaPerm.launch(perm));
+        }
+
+        @JavascriptInterface
+        public void setDevice(String secret) {
+            if (!onOwnSite || secret == null || !secret.matches("[0-9a-f]{64}")) return;
+            NotifWorker.prefs(MainActivity.this).edit().putString("device", secret).apply();
+            NotifWorker.schedule(MainActivity.this);
+        }
+
+        @JavascriptInterface
+        public String getDevice() {
+            if (!onOwnSite) return "";
+            return NotifWorker.prefs(MainActivity.this).getString("device", "");
+        }
+
+        @JavascriptInterface
+        public void clearDevice() {
+            if (!onOwnSite) return;
+            NotifWorker.prefs(MainActivity.this).edit().remove("device").apply();
+            NotifWorker.cancel(MainActivity.this);
+        }
+
         @JavascriptInterface
         public void share(String title, String text, String url) {
             if (!onOwnSite) return;

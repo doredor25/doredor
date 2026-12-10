@@ -1,5 +1,5 @@
 // Ağ öncelikli: bağlantı varsa güncel dosyayı getirir; ağ yoksa önbelleğe düşer.
-const CACHE_NAME = "doredor-v14";
+const CACHE_NAME = "doredor-v16";
 // Çevrimdışı dinleme kayıtları ayrı bir önbellekte durur; sürüm değişince silinmez.
 const KEEP = ["dr-offline-v1"];
 const SHELL = ["./", "./index.html", "./logo.png", "./icon-192.png", "./manifest.webmanifest"];
@@ -60,5 +60,21 @@ self.addEventListener("fetch", event => {
         headers: { "Content-Type": "text/plain; charset=utf-8" }
       });
     }
+  })());
+});
+// Bildirime dokununca açık sekmeyi öne getir ya da siteyi aç.
+self.addEventListener("notificationclick", event => {
+  event.notification.close();
+  const target = new URL((event.notification.data && event.notification.data.url) || "./?n=1", self.registration.scope).href;
+  event.waitUntil((async () => {
+    const all = await clients.matchAll({ type: "window", includeUncontrolled: true });
+    for (const c of all) {
+      if (c.url.startsWith(self.registration.scope)) {
+        await c.focus();
+        if ("navigate" in c) return c.navigate(target);
+        return;
+      }
+    }
+    return clients.openWindow(target);
   })());
 });
