@@ -3,10 +3,28 @@ plugins {
 }
 
 def vc = (System.getenv("VERSION_CODE") ?: "1") as int
+
+// Firebase yalnızca anlık bildirim (FCM) için. google-services.json varsa değerleri okunur;
+// yoksa alanlar boş kalır, uygulama yine derlenir ve 15 dakikalık yedek kontrolle çalışır.
+def fb = [appId: "", apiKey: "", projectId: "", sender: ""]
+def gsFile = file("google-services.json")
+if (gsFile.exists()) {
+    def gs = new groovy.json.JsonSlurper().parse(gsFile)
+    def client = gs.client.find { it.client_info?.android_client_info?.package_name == "com.doredor.app" }
+    if (client) {
+        fb.appId = client.client_info.mobilesdk_app_id ?: ""
+        fb.apiKey = client.api_key ? (client.api_key[0].current_key ?: "") : ""
+        fb.projectId = gs.project_info.project_id ?: ""
+        fb.sender = gs.project_info.project_number ?: ""
+    } else {
+        logger.warn("google-services.json içinde com.doredor.app bulunamadı; FCM kapalı.")
+    }
+}
 def ks = System.getenv("KEYSTORE_FILE")
 
 android {
     namespace 'com.doredor.app'
+    buildFeatures { buildConfig true }
     compileSdk 34
 
     defaultConfig {
@@ -15,6 +33,10 @@ android {
         targetSdk 34
         versionCode vc
         versionName "1.0." + vc
+        buildConfigField "String", "FB_APP_ID", "\"${fb.appId}\""
+        buildConfigField "String", "FB_API_KEY", "\"${fb.apiKey}\""
+        buildConfigField "String", "FB_PROJECT_ID", "\"${fb.projectId}\""
+        buildConfigField "String", "FB_SENDER_ID", "\"${fb.sender}\""
     }
 
     signingConfigs {
@@ -48,4 +70,5 @@ dependencies {
     implementation 'androidx.core:core:1.13.1'
     implementation 'androidx.media:media:1.7.0'
     implementation 'androidx.work:work-runtime:2.9.1'
+    implementation 'com.google.firebase:firebase-messaging:24.0.3'
 }

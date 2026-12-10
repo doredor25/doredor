@@ -97,6 +97,7 @@ public class MainActivity extends ComponentActivity {
         mediaPerm = registerForActivityResult(new ActivityResultContracts.RequestPermission(), granted -> { });
         NotifWorker.channel(this);
         NotifWorker.schedule(this);
+        Push.init(this);
 
         root = new FrameLayout(this);
         root.setBackgroundColor(BG);
@@ -404,6 +405,8 @@ public class MainActivity extends ComponentActivity {
             if (!onOwnSite || secret == null || !secret.matches("[0-9a-f]{64}")) return;
             NotifWorker.prefs(MainActivity.this).edit().putString("device", secret).apply();
             NotifWorker.schedule(MainActivity.this);
+            Push.init(MainActivity.this);
+            Push.register(MainActivity.this);
         }
 
         @JavascriptInterface
@@ -415,7 +418,7 @@ public class MainActivity extends ComponentActivity {
         @JavascriptInterface
         public void clearDevice() {
             if (!onOwnSite) return;
-            NotifWorker.prefs(MainActivity.this).edit().remove("device").apply();
+            NotifWorker.prefs(MainActivity.this).edit().remove("device").remove("fcm_sent").apply();
             NotifWorker.cancel(MainActivity.this);
         }
 
