@@ -21,7 +21,7 @@ public class PushService extends FirebaseMessagingService {
     @Override
     public void onMessageReceived(@NonNull RemoteMessage msg) {
         // Uygulama ekrandayken site bildirimi kendisi gösterir; çift bildirim olmasın.
-        if (NotifWorker.foreground) return;
+        if (NotifWorker.foreground) { MainActivity.notifyNow(); return; }
         // Çıkış yapıldıysa gösterme.
         if (NotifWorker.prefs(this).getString("device", "").isEmpty()) return;
         Map<String, String> d = msg.getData();
