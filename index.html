@@ -1065,9 +1065,9 @@ csf.onsubmit=async e=>{
  catch(err){toast(/row-level security/i.test(err.message)?"Çok hızlı yorum yapıyorsun, biraz bekle.":err.message)}finally{b.disabled=false}
 };
 /* Klipler: tam ekran, dikey kaydırmalı */
-const rl=$("#rl"),rls=$("#rls"),rlm=$("#rlm");let rvid=$("#rv"),rpre=document.createElement("video"),rIO=null,rCur=null;
-rpre.playsInline=true;rpre.setAttribute("playsinline","");rpre.muted=true;rpre.loop=true;
-/* İki video öğesi dönüşümlü kullanılır: biri oynarken diğeri sıradaki klibi önceden indirir. */
+const rl=$("#rl"),rls=$("#rls"),rlm=$("#rlm");let rvid=$("#rv"),rIO=null,rCur=null;const VP=new Map(),RV0=rvid;
+/* Klip havuzu: oynayanın yanında sıradaki klipler önceden indirilir (hızlı bağlantıda 5 tanesi tamamen, 10 taneye kadar başlangıcı). */
+const mkV=()=>{const v=document.createElement("video");v.playsInline=true;v.setAttribute("playsinline","");v.muted=true;hookV(v);return v};const dropV=v=>{v.pause();v.removeAttribute("src");v.dataset.id="";v.load();v.remove()};
 const isCur=v=>v===rvid&&!rl.hidden;
 function hookV(v){
  v.onvolumechange=()=>{if(isCur(v))paintMute()};
@@ -1077,22 +1077,28 @@ function hookV(v){
  v.onplaying=v.oncanplay=()=>{if(isCur(v)&&rCur)rCur.classList.remove("ld")};v.onerror=()=>{if(!isCur(v))return;const t=byId(v.dataset.id);if(t&&t.sd&&v.getAttribute("src")){abrSwitch(v,t,isSd(v),"oynatma hatası");return}if(rCur)rCur.classList.remove("ld")};
  v.ontimeupdate=()=>{if(isCur(v)&&rCur&&!v.paused){rCur.classList.remove("ld");watchCount(v,byId(rCur.dataset.id))}};
 }
+function reelWin(){const c=navigator.connection||{},slow=c.saveData||/(^|-)(2g|3g)$/.test(c.effectiveType||"");return slow?[1,3]:[5,10]}
 function preloadNext(sl){
- rpre.removeAttribute("src");rpre.dataset.id="";
- const nx=sl&&sl.nextElementSibling,nt=nx&&byId(nx.dataset.id);
- if(!nt||PREF.saver){rpre.load();return}
- rpre.preload="auto";rpre.muted=true;rpre.dataset.id=nt.id;const ps=vsrc(nt);rpre.src=ps;abrMark(rpre,nt,ps);rpre.load();
+ const keep=new Set([rvid]);
+ if(sl&&!PREF.saver){const[NA,NM]=reelWin();let n=sl.nextElementSibling,i=1;
+  while(n&&i<=NM){const t=byId(n.dataset.id);if(t){let v=VP.get(t.id);
+    if(!v||!v.getAttribute("src")){v=v||mkV();v.dataset.id=t.id;v.preload=i<=NA?"auto":"metadata";const ps=vsrc(t);v.src=ps;abrMark(v,t,ps);VP.set(t.id,v);v.load()}
+    else if(i<=NA&&v.preload!=="auto")v.preload="auto";
+    keep.add(v)}n=n.nextElementSibling;i++}
+  const pv=sl.previousElementSibling,pvv=pv&&VP.get(pv.dataset.id);if(pvv)keep.add(pvv)}
+ for(const[id,v]of VP)if(!keep.has(v)){dropV(v);VP.delete(id)}
 }
 function playReel(sl){
  if(!sl||rCur===sl)return;rCur=sl;const t=byId(sl.dataset.id);if(!t)return;
  $$(".sl",rls).forEach(x=>x.classList.remove("pa","ld"));
  const mu=rvid.muted,src=vsrc(t),im=t.poster||(t.cover&&url(t,"cover"));
- if(rpre.dataset.id===t.id&&rpre.getAttribute("src")){const o=rvid;o.pause();rvid=rpre;rpre=o}
- else if(rvid.dataset.id!==t.id||!rvid.getAttribute("src")){rvid.pause();rvid.src=src;abrMark(rvid,t,src)}
+ rvid.pause();const pv=VP.get(t.id);
+ if(pv&&pv.getAttribute("src"))rvid=pv;
+ else{if(rvid.dataset.id&&rvid.dataset.id!==t.id){rvid=mkV()}rvid.src=src;abrMark(rvid,t,src)}
+ VP.set(t.id,rvid);
  rvid.dataset.id=t.id;rvid.muted=mu;rvid.loop=!PREF.clipNext;rvid.preload=PREF.saver?"metadata":"auto";
  if(im)rvid.poster=im;else rvid.removeAttribute("poster");
  $(".vw",sl).appendChild(rvid);paintMute();
- if(rpre.parentNode)rpre.remove();
  if(PREF.saver){sl.classList.add("pa");preloadNext(null);return}
  if(rvid.readyState<3)sl.classList.add("ld");
  rvid.currentTime=0;
@@ -1106,9 +1112,9 @@ function openReels(ids,start){
  if(rIO)rIO.disconnect();rIO=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting)playReel(x.target)}),{root:rls,threshold:.6});$$(".sl",rls).forEach(x=>rIO.observe(x));
  playReel(s0);
 }
-function closeReels(){if(rl.hidden)return;if(rIO)rIO.disconnect();[rvid,rpre].forEach(v=>{v.pause();v.removeAttribute("src");v.dataset.id="";v.load()});rl.appendChild(rvid);rl.hidden=true;rls.innerHTML="";rCur=null}
+function closeReels(){if(rl.hidden)return;if(rIO)rIO.disconnect();VP.forEach(dropV);VP.clear();dropV(RV0);rvid=RV0;rl.appendChild(rvid);rl.hidden=true;rls.innerHTML="";rCur=null}
 const paintMute=()=>{const o=rvid.muted;rlm.innerHTML=ic(o?"voff":"von");rlm.classList.toggle("off",o);rlm.setAttribute("aria-label",o?"Sesi aç":"Sesi kapat")};
-$("#rlx").onclick=closeReels;rlm.onclick=()=>{rvid.muted=!rvid.muted;paintMute()};hookV(rvid);hookV(rpre);
+$("#rlx").onclick=closeReels;rlm.onclick=()=>{rvid.muted=!rvid.muted;paintMute()};hookV(rvid);
 rls.addEventListener("click",e=>{
  const u=e.target.closest("[data-u]");if(u){const id=u.dataset.u;closeReels();return go("user",{pid:id})}
  if(e.target.closest(".rx"))return;const sl=e.target.closest(".sl");if(!sl)return;if(sl!==rCur)return playReel(sl);
