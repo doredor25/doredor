@@ -54,11 +54,11 @@ public class MainActivity extends ComponentActivity {
 
     private static final String HOME = "https://doredor25.github.io/doredor/";
     private static final String HOST = "doredor25.github.io";
-    private static final int BG = Color.parseColor("#121318");
+    private static final int BG = Color.parseColor("#0c1518");
 
     private static final String OFFLINE =
             "<!DOCTYPE html><html><head><meta name='viewport' content='width=device-width,initial-scale=1'>"
-            + "<style>body{margin:0;height:100vh;display:grid;place-items:center;background:#121318;color:#e8e8ee;"
+            + "<style>body{margin:0;height:100vh;display:grid;place-items:center;background:#0c1518;color:#e6f2f2;"
             + "font-family:sans-serif;text-align:center;padding:24px;box-sizing:border-box}"
             + "p{color:#aaa}button{margin-top:16px;padding:12px 24px;border:0;border-radius:99px;background:#fff;"
             + "color:#000;font-weight:700;font-size:16px}</style></head><body><div>"
