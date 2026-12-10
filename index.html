@@ -573,7 +573,7 @@ async function renderProfile(k){
  const songs=tracks.filter(t=>t.uid===id),A=songs.filter(t=>t.kind!=="video"),V=songs.filter(t=>t.kind==="video");
  const f=await follows(id);if(k!==rv)return;
  let h='<div class="pw">'+(self?gear:"")+'<div class="ph">'+av(p,88)+'<div class="pn" style="margin:0;min-width:0"><h1>@'+esc(p.username)+'</h1>'+(p.bio?'<p class="pb">'+esc(p.bio)+'</p>':'')+'</div></div></div>';
- h+='<div class="pn"><div class="pst"><span><b>'+A.length+'</b>şarkı</span><span><b>'+V.length+'</b>klip</span>'+'<button class="pcn" data-fls="followers" data-id="'+esc(id)+'"><b id="fcn">'+nf(f?f.n:0)+'</b>takipçi</button><button class="pcn" data-fls="following" data-id="'+esc(id)+'"><b id="fgn">'+nf(f?f.m:0)+'</b>takip</button></div></div><div class="pa">';
+ h+='<div class="pn"><div class="pst">'+'<button class="pcn" data-fls="followers" data-id="'+esc(id)+'"><b id="fcn">'+nf(f?f.n:0)+'</b>takipçi</button><button class="pcn" data-fls="following" data-id="'+esc(id)+'"><b id="fgn">'+nf(f?f.m:0)+'</b>takip</button></div></div><div class="pa">';
  if(!self)h=h.replace(/<div class="pa">$/,'<div class="pa po">');
  if(self)h+='<button class="ed" data-edit>'+ic("edit")+'Düzenle</button><button class="ed" data-go="off">'+ic("off")+'İndirilenler'+(OFF.size?' <small>'+OFF.size+'</small>':'')+'</button>';
  else if(BLK.has(id))h+='<button class="b3 fx" data-unblk="'+esc(id)+'">Engeli kaldır</button><button class="b3 pmore" data-pm="'+esc(id)+'" aria-label="Diğer seçenekler">'+ic("more")+'</button>';
