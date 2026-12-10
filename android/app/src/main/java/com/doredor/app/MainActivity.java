@@ -257,12 +257,16 @@ public class MainActivity extends ComponentActivity {
     protected void onResume() {
         super.onResume();
         NotifWorker.foreground = true;
+        live = this;
+        // Arka plandan dönünce bildirimleri hemen yenile.
+        js("window.drNotifNow&&drNotifNow()");
     }
 
     @Override
     protected void onPause() {
         super.onPause();
         NotifWorker.foreground = false;
+        if (live == this) live = null;
         CookieManager.getInstance().flush();
     }
 
@@ -298,6 +302,14 @@ public class MainActivity extends ComponentActivity {
             splash = null;
             s.animate().alpha(0f).setDuration(250).withEndAction(() -> root.removeView(s)).start();
         });
+    }
+
+    /** Ekrandaki etkinlik; uygulama açıkken gelen anlık bildirim sayacı hemen yenilesin diye. */
+    static volatile MainActivity live;
+
+    static void notifyNow() {
+        MainActivity a = live;
+        if (a != null) a.runOnUiThread(() -> a.js("window.drNotifNow&&drNotifNow()"));
     }
 
     private void js(String code) {
