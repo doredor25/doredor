@@ -27,6 +27,8 @@ import android.webkit.WebResourceError;
 import android.webkit.WebResourceRequest;
 import android.webkit.WebSettings;
 import android.webkit.WebView;
+import android.webkit.RenderProcessGoneDetail;
+import android.os.SystemClock;
 import android.webkit.WebViewClient;
 import android.widget.FrameLayout;
 import android.widget.ImageView;
@@ -75,6 +77,8 @@ public class MainActivity extends ComponentActivity {
     private volatile boolean onOwnSite;
     /** Site kendi açılış ekranını gösterene kadar görünen yerel açılış ekranı. */
     private View splash;
+    private View cover;
+    private long stoppedAt = 0;
 
     @SuppressLint("SetJavaScriptEnabled")
     @Override
@@ -103,6 +107,10 @@ public class MainActivity extends ComponentActivity {
         root.setBackgroundColor(BG);
         web = new WebView(this);
         web.setBackgroundColor(BG);
+        // Uygulama arka plandayken Android sayfayı çizen süreci önemsiz sayıp kapatabiliyor;
+        // geri dönünce birkaç saniye siyah ekran oluyordu. Süreci önemli tutuyoruz.
+        if (Build.VERSION.SDK_INT >= 26)
+            web.setRendererPriorityPolicy(WebView.RENDERER_PRIORITY_IMPORTANT, false);
         root.addView(web, new FrameLayout.LayoutParams(
                 FrameLayout.LayoutParams.MATCH_PARENT, FrameLayout.LayoutParams.MATCH_PARENT));
         setContentView(root);
@@ -121,6 +129,17 @@ public class MainActivity extends ComponentActivity {
         CookieManager.getInstance().setAcceptThirdPartyCookies(web, true);
 
         web.setWebViewClient(new WebViewClient() {
+            @Override
+            public boolean onRenderProcessGone(WebView view, RenderProcessGoneDetail detail) {
+                // Sayfa süreci yine de kapatıldıysa uygulama çökmeden yeniden kurulur.
+                if (view != web) return true;
+                root.removeView(web);
+                web.destroy();
+                web = null;
+                recreate();
+                return true;
+            }
+
             @Override
             public boolean shouldOverrideUrlLoading(WebView view, WebResourceRequest request) {
                 Uri u = request.getUrl();
@@ -207,6 +226,7 @@ public class MainActivity extends ComponentActivity {
                     chrome.onHideCustomView();
                     return;
                 }
+                if (web == null) return;
                 // Önce sitedeki açık pencere, oynatıcı veya sekme kapatılır.
                 web.evaluateJavascript("(window.drBack&&window.drBack())?1:0", r -> {
                     if ("1".equals(r)) return;
@@ -224,13 +244,13 @@ public class MainActivity extends ComponentActivity {
     protected void onNewIntent(Intent intent) {
         super.onNewIntent(intent);
         Uri u = intent.getData();
-        if (u != null && HOST.equals(u.getHost())) web.loadUrl(u.toString());
+        if (u != null && HOST.equals(u.getHost()) && web != null) web.loadUrl(u.toString());
     }
 
     @Override
     protected void onSaveInstanceState(Bundle outState) {
         super.onSaveInstanceState(outState);
-        web.saveState(outState);
+        if (web != null) web.saveState(outState);
     }
 
     @Override
@@ -305,8 +325,31 @@ public class MainActivity extends ComponentActivity {
     }
 
     @Override
+    protected void onStart() {
+        super.onStart();
+        // Uzun süre arka planda kaldıysa sayfa yeniden çizilene kadar siyah yerine uygulamanın
+        // kendi rengi gösterilir; ilk kare hazır olunca kalkar.
+        if (web == null || splash != null || cover != null) return;
+        if (stoppedAt == 0 || SystemClock.elapsedRealtime() - stoppedAt < 20000) return;
+        View c = new View(this);
+        c.setBackgroundColor(BG);
+        cover = c;
+        root.addView(c, new FrameLayout.LayoutParams(FrameLayout.LayoutParams.MATCH_PARENT, FrameLayout.LayoutParams.MATCH_PARENT));
+        Runnable off = () -> {
+            if (cover != c) return;
+            cover = null;
+            c.animate().alpha(0f).setDuration(120).withEndAction(() -> root.removeView(c)).start();
+        };
+        if (Build.VERSION.SDK_INT >= 23) web.postVisualStateCallback(1, new WebView.VisualStateCallback() {
+            @Override public void onComplete(long id) { root.post(off); }
+        });
+        root.postDelayed(off, 2500);
+    }
+
+    @Override
     protected void onStop() {
         super.onStop();
+        stoppedAt = SystemClock.elapsedRealtime();
         // "Arka planda çal" kapalıysa site müziği duraklatır.
         if (web != null && !isChangingConfigurations())
             web.evaluateJavascript("window.drHidden&&window.drHidden()", null);
