@@ -29,6 +29,12 @@ import android.webkit.WebSettings;
 import android.webkit.WebView;
 import android.webkit.WebViewClient;
 import android.widget.FrameLayout;
+import android.widget.ImageView;
+import android.widget.LinearLayout;
+import android.widget.TextView;
+import android.view.Gravity;
+import android.util.TypedValue;
+import java.util.Locale;
 
 import androidx.activity.ComponentActivity;
 import androidx.activity.OnBackPressedCallback;
@@ -67,6 +73,8 @@ public class MainActivity extends ComponentActivity {
     private ActivityResultLauncher<String> notifPerm, mediaPerm;
     /** Yalnızca kendi sitemiz açıkken bildirim köprüsü çalışır (ödeme sayfaları kullanamaz). */
     private volatile boolean onOwnSite;
+    /** Site kendi açılış ekranını gösterene kadar görünen yerel açılış ekranı. */
+    private View splash;
 
     @SuppressLint("SetJavaScriptEnabled")
     @Override
@@ -89,6 +97,7 @@ public class MainActivity extends ComponentActivity {
         mediaPerm = registerForActivityResult(new ActivityResultContracts.RequestPermission(), granted -> { });
         NotifWorker.channel(this);
         NotifWorker.schedule(this);
+        Push.init(this);
 
         root = new FrameLayout(this);
         root.setBackgroundColor(BG);
@@ -97,6 +106,7 @@ public class MainActivity extends ComponentActivity {
         root.addView(web, new FrameLayout.LayoutParams(
                 FrameLayout.LayoutParams.MATCH_PARENT, FrameLayout.LayoutParams.MATCH_PARENT));
         setContentView(root);
+        showSplash();
 
         WebSettings s = web.getSettings();
         s.setJavaScriptEnabled(true);
@@ -125,6 +135,11 @@ public class MainActivity extends ComponentActivity {
             public void onPageStarted(WebView view, String url, android.graphics.Bitmap favicon) {
                 Uri u = Uri.parse(url);
                 onOwnSite = "https".equals(u.getScheme()) && HOST.equals(u.getHost());
+            }
+
+            @Override
+            public void onPageFinished(WebView view, String url) {
+                hideSplash();
             }
 
             @Override
@@ -231,6 +246,40 @@ public class MainActivity extends ComponentActivity {
         CookieManager.getInstance().flush();
     }
 
+    private void showSplash() {
+        LinearLayout box = new LinearLayout(this);
+        box.setOrientation(LinearLayout.VERTICAL);
+        box.setGravity(Gravity.CENTER);
+        box.setBackgroundColor(BG);
+        ImageView logo = new ImageView(this);
+        logo.setImageResource(R.drawable.splash_logo);
+        logo.setAdjustViewBounds(true);
+        int w = (int) TypedValue.applyDimension(TypedValue.COMPLEX_UNIT_DIP, 240, getResources().getDisplayMetrics());
+        box.addView(logo, new LinearLayout.LayoutParams(Math.min(w, (int) (getResources().getDisplayMetrics().widthPixels * 0.62)), LinearLayout.LayoutParams.WRAP_CONTENT));
+        TextView slogan = new TextView(this);
+        boolean tr = Locale.getDefault().getLanguage().equals("tr");
+        slogan.setText(tr ? "Yapay zekâ ile ürettiğin müziğin yeni evi." : "The new home of your AI-made music.");
+        slogan.setTextColor(Color.parseColor("#B9BAC6"));
+        slogan.setTextSize(TypedValue.COMPLEX_UNIT_SP, 15);
+        slogan.setGravity(Gravity.CENTER);
+        LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(LinearLayout.LayoutParams.WRAP_CONTENT, LinearLayout.LayoutParams.WRAP_CONTENT);
+        lp.topMargin = (int) TypedValue.applyDimension(TypedValue.COMPLEX_UNIT_DIP, 14, getResources().getDisplayMetrics());
+        box.addView(slogan, lp);
+        splash = box;
+        root.addView(box, new FrameLayout.LayoutParams(FrameLayout.LayoutParams.MATCH_PARENT, FrameLayout.LayoutParams.MATCH_PARENT));
+        // Sayfa hiç yüklenemese bile en geç 8 saniyede kalkar.
+        root.postDelayed(this::hideSplash, 8000);
+    }
+
+    private void hideSplash() {
+        runOnUiThread(() -> {
+            View s = splash;
+            if (s == null) return;
+            splash = null;
+            s.animate().alpha(0f).setDuration(250).withEndAction(() -> root.removeView(s)).start();
+        });
+    }
+
     private void js(String code) {
         runOnUiThread(() -> { if (web != null) web.evaluateJavascript(code, null); });
     }
@@ -323,6 +372,10 @@ public class MainActivity extends ComponentActivity {
     }
 
     private class MediaBridge {
+        /** Site açılış ekranını gösterdi: yerel açılış ekranı yerini ona bırakır (ikisi aynı görünümde). */
+        @JavascriptInterface
+        public void splashShown() { hideSplash(); }
+
         @JavascriptInterface
         public String notifState() { return MainActivity.this.notifState(); }
 
@@ -352,6 +405,8 @@ public class MainActivity extends ComponentActivity {
             if (!onOwnSite || secret == null || !secret.matches("[0-9a-f]{64}")) return;
             NotifWorker.prefs(MainActivity.this).edit().putString("device", secret).apply();
             NotifWorker.schedule(MainActivity.this);
+            Push.init(MainActivity.this);
+            Push.register(MainActivity.this);
         }
 
         @JavascriptInterface
@@ -363,7 +418,7 @@ public class MainActivity extends ComponentActivity {
         @JavascriptInterface
         public void clearDevice() {
             if (!onOwnSite) return;
-            NotifWorker.prefs(MainActivity.this).edit().remove("device").apply();
+            NotifWorker.prefs(MainActivity.this).edit().remove("device").remove("fcm_sent").apply();
             NotifWorker.cancel(MainActivity.this);
         }
 
