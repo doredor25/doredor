@@ -23,6 +23,7 @@ import android.webkit.CookieManager;
 import android.webkit.JavascriptInterface;
 import android.webkit.ValueCallback;
 import android.webkit.WebChromeClient;
+import android.webkit.PermissionRequest;
 import android.webkit.WebResourceError;
 import android.webkit.WebResourceRequest;
 import android.webkit.WebSettings;
@@ -72,7 +73,8 @@ public class MainActivity extends ComponentActivity {
     private WebChromeClient.CustomViewCallback fullCallback;
     private ValueCallback<Uri[]> fileCallback;
     private ActivityResultLauncher<Intent> filePicker;
-    private ActivityResultLauncher<String> notifPerm, mediaPerm;
+    private ActivityResultLauncher<String> notifPerm, mediaPerm, micPerm;
+    private PermissionRequest micRequest;
     /** Yalnızca kendi sitemiz açıkken bildirim köprüsü çalışır (ödeme sayfaları kullanamaz). */
     private volatile boolean onOwnSite;
     /** Site kendi açılış ekranını gösterene kadar görünen yerel açılış ekranı. */
@@ -99,6 +101,12 @@ public class MainActivity extends ComponentActivity {
         });
         // Dosya seçmek için gerekli değil; eski telefonlarda bazı dosya yöneticileri için istenir.
         mediaPerm = registerForActivityResult(new ActivityResultContracts.RequestPermission(), granted -> { });
+        // Sesli odalar: site mikrofon isteyince önce telefonun izni sorulur, sonra siteye verilir.
+        micPerm = registerForActivityResult(new ActivityResultContracts.RequestPermission(), granted -> {
+            PermissionRequest r = micRequest; micRequest = null;
+            if (r == null) return;
+            if (granted) r.grant(new String[]{PermissionRequest.RESOURCE_AUDIO_CAPTURE}); else r.deny();
+        });
         NotifWorker.channel(this);
         NotifWorker.schedule(this);
         Push.init(this);
@@ -170,6 +178,23 @@ public class MainActivity extends ComponentActivity {
         });
 
         chrome = new WebChromeClient() {
+            @Override
+            public void onPermissionRequest(PermissionRequest request) {
+                boolean ours = request.getOrigin() != null && HOST.equals(request.getOrigin().getHost());
+                boolean audio = false;
+                for (String r : request.getResources()) if (PermissionRequest.RESOURCE_AUDIO_CAPTURE.equals(r)) audio = true;
+                if (!ours || !audio) { request.deny(); return; }
+                runOnUiThread(() -> {
+                    if (ContextCompat.checkSelfPermission(MainActivity.this, Manifest.permission.RECORD_AUDIO) == PackageManager.PERMISSION_GRANTED) {
+                        request.grant(new String[]{PermissionRequest.RESOURCE_AUDIO_CAPTURE});
+                    } else {
+                        if (micRequest != null) micRequest.deny();
+                        micRequest = request;
+                        micPerm.launch(Manifest.permission.RECORD_AUDIO);
+                    }
+                });
+            }
+
             @Override
             public boolean onShowFileChooser(WebView view, ValueCallback<Uri[]> callback, FileChooserParams params) {
                 if (fileCallback != null) fileCallback.onReceiveValue(null);
