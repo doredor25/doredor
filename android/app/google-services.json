@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "1032102863099",
+    "project_id": "doredor-25580",
+    "storage_bucket": "doredor-25580.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:1032102863099:android:70c361f2b4682faff7d05e",
+        "android_client_info": {
+          "package_name": "com.doredor.app"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyB69KbN-N7IIakwUjNJ7w7H6HRsMw_cKi8"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
