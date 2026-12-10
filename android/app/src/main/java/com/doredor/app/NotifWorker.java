@@ -137,6 +137,8 @@ public class NotifWorker extends Worker {
                 case "comment_like": title = who + " yorumunu beğendi"; link = HOME + "?s=" + n.optString("track_id") + "&cm=1"; break;
                 case "dm": title = who + " sana mesaj gönderdi"; link = HOME + "?dm=" + n.optString("actor"); break;
                 case "follow": title = who + " seni takip etmeye başladı"; link = HOME + "?u=" + Uri.encode(n.optString("actor_name")); break;
+                case "anon": title = "Sana gizli bir mesaj geldi 🎭"; body = ""; link = HOME + "?an=1"; break;
+                case "donate": title = who + " sana jeton gönderdi 🎁"; link = HOME + "?n=1"; break;
                 default: title = "Doredor"; link = HOME + "?n=1";
             }
             Intent open = new Intent(Intent.ACTION_VIEW, Uri.parse(link), c, MainActivity.class)

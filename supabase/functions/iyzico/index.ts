@@ -1,7 +1,7 @@
 // Doredor x iyzico ödeme fonksiyonu.
 //
 // POST (JSON, kullanıcı oturumuyla)  -> sipariş oluşturur, iyzico ödeme sayfası adresini döner.
-// POST ?cb=boost|premium (iyzico)    -> ödemeyi iyzico'dan doğrular, siparişi aktif eder, siteye geri yönlendirir.
+// POST ?cb=boost|premium|order (iyzico)    -> ödemeyi iyzico'dan doğrular, siparişi aktif eder, siteye geri yönlendirir.
 //
 // Gerekli gizli değişkenler (Supabase > Edge Functions > Secrets):
 //   IYZICO_API_KEY, IYZICO_SECRET_KEY
@@ -22,7 +22,8 @@ const PLANS: Record<string, { label: string; price: number }> = {
   month: { label: "Aylık Boost (30 gün)", price: 1500 },
 };
 const PREMIUM = { label: "Reklamsız Doredor (tek seferlik)", price: 400 };
-const TABLE = { boost: "doredor_boosts", premium: "doredor_premium_orders" } as const;
+// "order": jeton paketleri ve 30 günlük paketler (premium, 6/10 kişilik oda). Ürün ve fiyat doredor_catalog tablosundan gelir.
+const TABLE = { boost: "doredor_boosts", premium: "doredor_premium_orders", order: "doredor_orders" } as const;
 type Kind = keyof typeof TABLE;
 
 const CORS = {
@@ -92,6 +93,12 @@ async function start(req: Request) {
     item = { ...item, label: `${item.label} - ${String(track.title).slice(0, 60)}` };
     await db.from("doredor_boosts").update({ status: "cancelled" }).eq("track_id", track.id).eq("status", "pending");
     row = { track_id: track.id, user_id: user.id, plan: b.plan };
+  } else if (kind === "order") {
+    const { data: c } = await db.from("doredor_catalog").select("id,label,price_try").eq("id", String(b.item ?? "")).maybeSingle();
+    if (!c) return json({ error: "Geçersiz paket." }, 400);
+    item = { label: c.label, price: c.price_try };
+    await db.from("doredor_orders").update({ status: "cancelled" }).eq("user_id", user.id).eq("item", c.id).eq("status", "pending");
+    row = { user_id: user.id, item: c.id, price_try: c.price_try };
   } else {
     item = PREMIUM;
     const { data: paid } = await db.from("doredor_premium_orders").select("id").eq("user_id", user.id).eq("status", "paid").limit(1);
@@ -162,7 +169,7 @@ async function callback(req: Request, kind: Kind) {
     await db.from(TABLE[kind]).update({ status: "cancelled" }).eq("id", order.id).eq("status", "pending");
     return back(false);
   }
-  const fn = kind === "boost" ? "doredor_activate_boost" : "doredor_mark_premium_paid";
+  const fn = kind === "boost" ? "doredor_activate_boost" : kind === "order" ? "doredor_fulfill_order" : "doredor_mark_premium_paid";
   const { error } = await db.rpc(fn, { p_id: order.id, p_ref: String(res.paymentId ?? "") });
   if (error) console.error("activate", order.id, error.message);
   return back(!error);
