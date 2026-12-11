@@ -44,6 +44,9 @@ import androidx.activity.OnBackPressedCallback;
 import androidx.activity.result.ActivityResultLauncher;
 import androidx.activity.result.contract.ActivityResultContracts;
 import androidx.core.content.ContextCompat;
+import androidx.core.graphics.Insets;
+import androidx.core.view.ViewCompat;
+import androidx.core.view.WindowInsetsCompat;
 
 import org.json.JSONObject;
 
@@ -83,6 +86,8 @@ public class MainActivity extends ComponentActivity {
     private long stoppedAt = 0;
     /** Tam ekran reklamlar (AdMob); sıklık kuralları Ads sınıfında. */
     private Ads ads;
+    /** Google Play satın alma (jeton, premium, oda paketleri). */
+    private Billing billing;
 
     @SuppressLint("SetJavaScriptEnabled")
     @Override
@@ -113,6 +118,7 @@ public class MainActivity extends ComponentActivity {
         NotifWorker.schedule(this);
         Push.init(this);
         ads = new Ads(this);
+        billing = new Billing(this);
 
         root = new FrameLayout(this);
         root.setBackgroundColor(BG);
@@ -125,6 +131,13 @@ public class MainActivity extends ComponentActivity {
         root.addView(web, new FrameLayout.LayoutParams(
                 FrameLayout.LayoutParams.MATCH_PARENT, FrameLayout.LayoutParams.MATCH_PARENT));
         setContentView(root);
+        // Android 15+ uygulamayı kenardan kenara çizer: durum çubuğu, gezinme çubuğu ve klavye kadar boşluk bırakılır.
+        ViewCompat.setOnApplyWindowInsetsListener(root, (v, insets) -> {
+            Insets b = insets.getInsets(WindowInsetsCompat.Type.systemBars() | WindowInsetsCompat.Type.displayCutout());
+            Insets ime = insets.getInsets(WindowInsetsCompat.Type.ime());
+            v.setPadding(b.left, b.top, b.right, Math.max(b.bottom, ime.bottom));
+            return WindowInsetsCompat.CONSUMED;
+        });
         showSplash();
 
         WebSettings s = web.getSettings();
@@ -432,6 +445,7 @@ public class MainActivity extends ComponentActivity {
             web.destroy();
             web = null;
         }
+        if (billing != null) billing.close();
         super.onDestroy();
     }
 
@@ -591,6 +605,36 @@ public class MainActivity extends ComponentActivity {
         public void adEvent(String kind) {
             if (!onOwnSite || kind == null) return;
             runOnUiThread(() -> { if (ads != null) ads.event(kind); });
+        }
+
+        /** Google Play satın alma hazır mı (Play Store'dan kurulmuş ve Play hizmetleri çalışıyor). */
+        @JavascriptInterface
+        public boolean playReady() { return onOwnSite && billing != null && billing.ready(); }
+
+        @JavascriptInterface
+        public String playPrices() { return billing == null ? "{}" : billing.prices(); }
+
+        @JavascriptInterface
+        public String playBuy(String productId, String accountId) {
+            if (!onOwnSite || billing == null || productId == null || !Billing.PRODUCTS.contains(productId)) return "unavailable";
+            final String[] out = {"error"};
+            final java.util.concurrent.CountDownLatch l = new java.util.concurrent.CountDownLatch(1);
+            runOnUiThread(() -> { try { out[0] = billing.buy(productId, accountId); } finally { l.countDown(); } });
+            try { l.await(3, java.util.concurrent.TimeUnit.SECONDS); } catch (InterruptedException ignored) { }
+            return out[0];
+        }
+
+        /** Sunucu satın almayı doğrulayıp yükledikten sonra: ürünü tüket. */
+        @JavascriptInterface
+        public void playFinish(String token) {
+            if (!onOwnSite || billing == null) return;
+            runOnUiThread(() -> billing.finish(token));
+        }
+
+        @JavascriptInterface
+        public void playRestore() {
+            if (!onOwnSite || billing == null) return;
+            runOnUiThread(() -> billing.restore());
         }
 
         @JavascriptInterface

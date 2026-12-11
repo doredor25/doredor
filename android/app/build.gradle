@@ -31,12 +31,12 @@ def adInter = System.getenv("ADMOB_INTERSTITIAL_ID") ?: "ca-app-pub-222309920838
 android {
     namespace 'com.doredor.app'
     buildFeatures { buildConfig true }
-    compileSdk 34
+    compileSdk 36
 
     defaultConfig {
         applicationId "com.doredor.app"
         minSdk 24
-        targetSdk 34
+        targetSdk 36
         versionCode vc
         versionName "1.0." + vc
         manifestPlaceholders = [admobAppId: adApp]
@@ -80,6 +80,7 @@ dependencies {
     implementation 'androidx.work:work-runtime:2.9.1'
     implementation 'com.google.firebase:firebase-messaging:24.0.3'
     implementation 'com.google.android.gms:play-services-ads:23.3.0'
+    implementation 'com.android.billingclient:billing:8.3.0'
     // work-runtime'ın ListenableFuture sınıfı için; reklam kütüphanesi eklenince derleme sınıf yolundan düştü.
     implementation 'com.google.guava:guava:33.3.1-android'
 }

@@ -27,7 +27,7 @@ jobs:
 
       - uses: gradle/actions/setup-gradle@v4
         with:
-          gradle-version: "8.9"
+          gradle-version: "8.11.1"
 
       - name: İmza anahtarı (varsa)
         env:
@@ -49,18 +49,22 @@ jobs:
           KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
         run: |
           set -o pipefail
-          if ! gradle assembleRelease --no-daemon 2>&1 | tee "$RUNNER_TEMP/build.log"; then
+          if ! gradle assembleRelease bundleRelease --no-daemon 2>&1 | tee "$RUNNER_TEMP/build.log"; then
             grep -E "error:|What went wrong|> |FAILURE|Exception|not found|Could not" "$RUNNER_TEMP/build.log" | grep -v "^> Task" | head -25 | while IFS= read -r l; do echo "::error::$l"; done
             exit 1
           fi
 
       - name: Dosyayı hazırla
-        run: cp android/app/build/outputs/apk/release/app-release.apk doredor.apk
+        run: |
+          cp android/app/build/outputs/apk/release/app-release.apk doredor.apk
+          cp android/app/build/outputs/bundle/release/app-release.aab doredor.aab
 
       - uses: actions/upload-artifact@v4
         with:
           name: doredor-apk
-          path: doredor.apk
+          path: |
+            doredor.apk
+            doredor.aab
 
       - name: İndirme sayfasında yayınla
         env:
@@ -68,7 +72,7 @@ jobs:
         run: |
           set -e
           gh release delete android-latest --yes --cleanup-tag || true
-          gh release create android-latest doredor.apk \
+          gh release create android-latest doredor.apk doredor.aab \
             --prerelease \
             --target "${{ github.sha }}" \
             --title "Doredor Android (sürüm 1.0.${{ github.run_number }})" \
