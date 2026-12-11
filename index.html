@@ -967,10 +967,18 @@ $("#lyf").onsubmit=async e=>{e.preventDefault();const t=byId(queue[cur]);if(!t)r
  try{await api("/rest/v1/doredor_tracks?id=eq."+t.id,json("PATCH",{lyrics:v||null},{Prefer:"return=minimal"}),true);t.lyrics=v;closeD($("#lyd"));paintLy();toast("Sözler kaydedildi.")}
  catch(err){toast(/lyrics|column|schema cache|permission/i.test(err.message)?"Söz ekleme henüz etkin değil.":err.message)}finally{b.disabled=false}};
 function load(){const t=byId(queue[cur]);if(t){showPlayer(true);tintPlayer(t);openLy(false);paintLy()}if(!t)return;{const src=t.kind==="video"?vsrc(t):url(t,"media");m.src=src;abrMark(m,t,src)}m.hidden=t.kind!=="video";const bw=$("#bw");bw.hidden=t.kind==="video";bw.innerHTML=thumb(t);$("#pt").innerHTML=thumb(t);$("#ti").textContent=t.title;$("#ar").textContent=t.artist;$("#nt").textContent=t.title;const nu=$("#nu");nu.textContent=t.artist;nu.dataset.u=t.uid||"";if(t.uid)getProfiles([t.uid]).then(()=>{const p=P.get(t.uid);if(p&&queue[cur]===t.id)nu.textContent=t.artist+" · @"+p.username});$("#nr").innerHTML=rx(t,1);$("#c1").textContent="0:00";$("#c2").textContent="0:00";pr2.value=0;pr2.style.setProperty("--p","0%");$("#nb").style.backgroundImage=t.cover?'url("'+url(t,"cover")+'")':"";const p=noAuto?null:m.play();noAuto=false;if(p)p.catch(()=>toast("Oynatma başlatılamadı."));mediaSync(true)}
+/* Reklamlar (yalnızca Android uygulaması): site şarkı/klip değişimini bildirir, tam ekran reklamı AdMob gösterir.
+   Sıklık kuralları uygulamadadır; premium (reklamsız) üyeler için hiç bildirilmez. Reklam sırasında oynatma duraklar, sonra devam eder. */
+let adW=null;
+function adHit(k){if(!NB||!NB.adEvent||(typeof premium!=="undefined"&&premium))return;try{NB.adEvent(k)}catch(e){}}
+window.drAd=c=>{
+ if(c==="start"){adW={a:!m.paused,c:!rl.hidden&&!rvid.paused};m.pause();if(adW.c)rvid.pause()}
+ else if(c==="end"&&adW){const w=adW;adW=null;if(w.a&&m.paused&&m.getAttribute("src"))m.play().catch(()=>{});if(w.c&&!rl.hidden&&rvid.paused)rvid.play().catch(()=>{})}
+};
 let hist=[];
 function step(d){if(!queue.length)return;
  if(PREF.shuffle&&queue.length>1){if(d<0&&hist.length)cur=hist.pop();else if(d>0){hist.push(cur);if(hist.length>200)hist.shift();let n;do n=Math.floor(Math.random()*queue.length);while(n===cur);cur=n}else cur=(cur-1+queue.length)%queue.length}
- else cur=(cur+d+queue.length)%queue.length;load()}
+ else cur=(cur+d+queue.length)%queue.length;load();if(d>0)adHit("song")}
 const RL={off:["rep","Tekrar: kapalı"],all:["rep","Tekrar: tümü"],one:["rep1","Tekrar: tek şarkı"]};
 function paintModes(){m.loop=PREF.repeat==="one";$$("[data-sh]").forEach(b=>b.setAttribute("aria-pressed",PREF.shuffle));$$("[data-rp]").forEach(b=>{b.setAttribute("aria-pressed",PREF.repeat!=="off");b.setAttribute("aria-label",RL[PREF.repeat][1]);b.innerHTML=ic(RL[PREF.repeat][0])})}
 $$("[data-sh]").forEach(b=>b.onclick=()=>{PREF.shuffle=!PREF.shuffle;hist=[];savePref();paintModes();if(view==="settings")render();toast(PREF.shuffle?"Karıştırma açık":"Karıştırma kapalı")});
@@ -1093,6 +1101,7 @@ function preloadNext(sl){
 }
 function playReel(sl){
  if(!sl||rCur===sl)return;rCur=sl;const t=byId(sl.dataset.id);if(!t)return;
+ adHit("clip");
  $$(".sl",rls).forEach(x=>x.classList.remove("pa","ld"));
  const mu=rvid.muted,src=vsrc(t),im=t.poster||(t.cover&&url(t,"cover"));
  rvid.pause();const pv=VP.get(t.id);

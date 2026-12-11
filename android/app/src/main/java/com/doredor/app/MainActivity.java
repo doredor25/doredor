@@ -81,6 +81,8 @@ public class MainActivity extends ComponentActivity {
     private View splash;
     private View cover;
     private long stoppedAt = 0;
+    /** Tam ekran reklamlar (AdMob); sıklık kuralları Ads sınıfında. */
+    private Ads ads;
 
     @SuppressLint("SetJavaScriptEnabled")
     @Override
@@ -110,6 +112,7 @@ public class MainActivity extends ComponentActivity {
         NotifWorker.channel(this);
         NotifWorker.schedule(this);
         Push.init(this);
+        ads = new Ads(this);
 
         root = new FrameLayout(this);
         root.setBackgroundColor(BG);
@@ -364,7 +367,7 @@ public class MainActivity extends ComponentActivity {
         if (a != null) a.runOnUiThread(() -> a.js("window.drNotifNow&&drNotifNow()"));
     }
 
-    private void js(String code) {
+    void js(String code) {
         runOnUiThread(() -> { if (web != null) web.evaluateJavascript(code, null); });
     }
 
@@ -581,6 +584,13 @@ public class MainActivity extends ComponentActivity {
             } catch (Exception ignored) {
                 // Bildirim gösterilemese de müzik çalmaya devam eder.
             }
+        }
+
+        /** Site "şarkı değişti" ("song") ya da "klip değişti" ("clip") der; reklam gösterilip gösterilmeyeceğine uygulama karar verir. */
+        @JavascriptInterface
+        public void adEvent(String kind) {
+            if (!onOwnSite || kind == null) return;
+            runOnUiThread(() -> { if (ads != null) ads.event(kind); });
         }
 
         @JavascriptInterface
