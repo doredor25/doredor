@@ -285,6 +285,33 @@ public class MainActivity extends ComponentActivity {
         live = this;
         // Arka plandan dönünce bildirimleri hemen yenile.
         js("window.drNotifNow&&drNotifNow()");
+        repaint();
+    }
+
+    @Override
+    public void onWindowFocusChanged(boolean hasFocus) {
+        super.onWindowFocusChanged(hasFocus);
+        if (hasFocus) repaint();
+    }
+
+    // Son uygulamalar ekranından dönünce bazı cihazlarda WebView, ekrana dokunulana kadar
+    // yeni kare çizmiyor ve ekran siyah kalıyordu. Görünümü ve sayfayı birkaç kez yeniden
+    // çizdirerek ilk kareyi dokunmaya gerek kalmadan üretiyoruz.
+    private void repaint() {
+        if (web == null) return;
+        web.setVisibility(View.VISIBLE);
+        web.onResume();
+        web.resumeTimers();
+        web.invalidate();
+        web.requestLayout();
+        root.invalidate();
+        for (int d : new int[]{16, 120, 400, 1000}) {
+            root.postDelayed(() -> {
+                if (web == null) return;
+                web.invalidate();
+                web.evaluateJavascript("window.drRepaint&&drRepaint()", null);
+            }, d);
+        }
     }
 
     @Override
