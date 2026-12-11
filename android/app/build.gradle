@@ -22,10 +22,11 @@ if (gsFile.exists()) {
 }
 def ks = System.getenv("KEYSTORE_FILE")
 
-// AdMob: kimlikler GitHub'daki depo değişkenlerinden (ADMOB_APP_ID, ADMOB_INTERSTITIAL_ID) gelir.
-// Tanımlı değilse Google'ın herkese açık TEST kimlikleri kullanılır (test reklamı çıkar, gelir olmaz).
-def adApp = System.getenv("ADMOB_APP_ID") ?: "ca-app-pub-3940256099942544~3347511713"
-def adInter = System.getenv("ADMOB_INTERSTITIAL_ID") ?: "ca-app-pub-3940256099942544/1033173712"
+// AdMob: Doredor'un gerçek kimlikleri (gizli değildir, her uygulamanın içinde açıkça bulunur).
+// GitHub depo değişkenleri (ADMOB_APP_ID, ADMOB_INTERSTITIAL_ID) tanımlanırsa onlar önceliklidir.
+// Test için Google'ın test kimlikleri: ca-app-pub-3940256099942544~3347511713 / ca-app-pub-3940256099942544/1033173712
+def adApp = System.getenv("ADMOB_APP_ID") ?: "ca-app-pub-2223099208381619~7514273211"
+def adInter = System.getenv("ADMOB_INTERSTITIAL_ID") ?: "ca-app-pub-2223099208381619/4860189719"
 
 android {
     namespace 'com.doredor.app'
