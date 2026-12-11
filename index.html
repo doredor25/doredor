@@ -323,7 +323,7 @@ dialog.vx{position:fixed;inset:0;width:100vw;height:100dvh;max-width:none;max-he
 .rlis{display:grid;gap:6px}.rlis:empty{display:none}.rla{display:flex;gap:4px;flex-wrap:wrap;align-items:center}.rla button,.rla span{background:none;border:0;padding:0}
 .rctl{display:flex;justify-content:space-around;gap:4px}.rcb{display:grid;justify-items:center;gap:4px;background:none;border:0;color:var(--mu);min-width:56px}.rcb span{width:48px;height:48px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.07)}.rcb svg{width:22px;height:22px}.rcb small{font-size:11px}
 .rcb[aria-pressed=true]{color:var(--ac)}.rcb[aria-pressed=true] span{background:var(--acs)}.rcb.pri{color:var(--ac)}.rcb.pri span{background:var(--ac);color:var(--ink)}
-.rchat{flex:1;min-height:140px;overflow-y:auto;display:flex;flex-direction:column;gap:10px;padding:4px 2px}
+.rbody{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;touch-action:pan-y;display:flex;flex-direction:column;gap:12px;padding-bottom:6px}.rbody>*{flex:none}.rchat{display:flex;flex-direction:column;gap:10px;padding:4px 2px;min-height:60px}
 .rmm{display:flex;gap:8px;align-items:flex-start}.rmm>div{display:grid;gap:3px;min-width:0}.rwho{font-size:12px}.rav{background:none;border:0;padding:0}
 .rmd2{display:flex;align-items:center;gap:8px;align-self:center;padding:7px 12px;border-radius:999px;background:rgba(242,193,78,.12);border:1px solid rgba(242,193,78,.35);font-size:13px}.rmd2>svg{width:18px;height:18px;color:var(--gold);--duo:rgba(242,193,78,.35)}
 .rcf{position:static}.rcf .rdn svg{color:var(--gold)}
@@ -1449,8 +1449,8 @@ async function renderRoom(k){
  await getProfiles([room.owner]);if(S)loadEco();if(k!==rv)return;
  const own=S&&room.owner===S.uid,rst=STY.get(room.owner)||{};if(rst.rfont)loadFonts();
  main.innerHTML='<div class="rmw"><div class="rmtop"><button class="ib" data-go-rooms aria-label="'+tr("Odalara dön")+'">'+ic("back")+'</button><div class="rmti"><b class="rft'+(rst.rfont?" "+rst.rfont:"")+'">'+esc(room.name)+'</b><span>'+(room.topic?esc(room.topic)+' · ':'')+uN(room.owner)+'</span></div>'+(S?coinChip():'')+'<button class="ib" data-rshare aria-label="'+tr("Paylaş")+'">'+ic("share")+'</button>'+(own?'<button class="ib" data-rmenu aria-label="'+tr("Oda seçenekleri")+'">'+ic("more")+'</button>':'')+'</div>'
-  +'<div class="rstg'+(rst.room?" "+rst.room:"")+'" style="'+rhue(room.id)+'"><div class="seats" id="rseats" style="--n:'+(room.capacity>6?5:room.capacity>4?3:2)+';--sz:'+(room.capacity>6?46:room.capacity>4?54:64)+'px"></div><div class="rctl" id="rctl" role="toolbar" aria-label="'+tr("Oda kontrolleri")+'"></div></div><div class="rlis" id="rlis"></div>'
-  +'<div class="rchat" id="rchat" aria-live="polite"></div><form id="rcf" class="cf rcf" autocomplete="off"><input class="in" name="b" maxlength="500" placeholder="'+tr(S?"Odaya yaz…":"Yazmak için giriş yap")+'" aria-label="'+tr("Mesaj")+'"><button type="button" class="ib rdn" data-rdon aria-label="'+tr("Bağış")+'">'+ic("gift")+'</button><button class="ib snd" aria-label="'+tr("Gönder")+'">'+ic("send")+'</button></form></div>';
+  +'<div class="rbody" id="rbody"><div class="rstg'+(rst.room?" "+rst.room:"")+'" style="'+rhue(room.id)+'"><div class="seats" id="rseats" style="--n:'+(room.capacity>6?5:room.capacity>4?3:2)+';--sz:'+(room.capacity>6?46:room.capacity>4?54:64)+'px"></div><div class="rctl" id="rctl" role="toolbar" aria-label="'+tr("Oda kontrolleri")+'"></div></div><div class="rlis" id="rlis"></div>'
+  +'<div class="rchat" id="rchat" aria-live="polite"></div></div><form id="rcf" class="cf rcf" autocomplete="off"><input class="in" name="b" maxlength="500" placeholder="'+tr(S?"Odaya yaz…":"Yazmak için giriş yap")+'" aria-label="'+tr("Mesaj")+'"><button type="button" class="ib rdn" data-rdon aria-label="'+tr("Bağış")+'">'+ic("gift")+'</button><button class="ib snd" aria-label="'+tr("Gönder")+'">'+ic("send")+'</button></form></div>';
  const key=S?S.uid:"g_"+Math.random().toString(36).slice(2,10);
  R={id:room.id,room,key,own,members:new Map(),peers:new Map(),seat:false,mute:false,deaf:false,local:null,msgs:[],last:0,lv:0,poll:0,ac:null,lvl:new Map(),srcs:new Map()};
  const r=R;
@@ -1512,10 +1512,10 @@ function levels(){if(!R)return;let ch=false;R.srcs.forEach((s,k)=>{s.an.getByteT
 /* Oda sohbeti */
 async function roomFetch(){if(!R)return;const r=R;try{const L=await api("/rest/v1/doredor_room_messages?select=*&room_id=eq."+r.id+(r.last?"&id=gt."+r.last:"")+"&order=id.desc&limit=60");if(R!==r)return;addMsgs((L||[]).reverse())}catch(e){}}
 async function addMsgs(L){if(!R)return;L=L.filter(m=>m.id>R.last&&!BLK.has(m.user_id));if(!L.length)return;R.last=Math.max(R.last,...L.map(m=>m.id));await getProfiles(L.flatMap(m=>[m.user_id,m.to_user]).filter(Boolean));if(!R)return;
- const box=$("#rchat");if(!box)return;const near=box.scrollHeight-box.scrollTop-box.clientHeight<80;
+ const box=$("#rchat"),sc=$("#rbody");if(!box||!sc)return;const near=sc.scrollHeight-sc.scrollTop-sc.clientHeight<80;
  box.insertAdjacentHTML("beforeend",L.map(m=>{if(m.kind==="donate")return'<div class="rmd2">'+ic("gift")+'<span>'+uN(m.user_id)+' → '+uN(m.to_user)+' <b>'+nf(m.amount)+' '+tr("jeton")+'</b>'+(m.body?' · '+esc(m.body):'')+'</span></div>';
   const st=STY.get(m.user_id)||{},mine=S&&m.user_id===S.uid;return'<div class="rmm'+(mine?" me":"")+'"><button class="rav" data-u="'+esc(m.user_id)+'">'+av(P.get(m.user_id),30,m.user_id)+'</button><div><span class="rwho">'+uN(m.user_id)+'</span><span class="rmb'+(st.msg?" "+st.msg:"")+'">'+esc(m.body)+'</span></div></div>'}).join(""));
- while(box.children.length>200)box.firstChild.remove();if(near||L.some(m=>S&&m.user_id===S.uid))box.scrollTop=box.scrollHeight}
+ while(box.children.length>200)box.firstChild.remove();if(near||L.some(m=>S&&m.user_id===S.uid))sc.scrollTop=sc.scrollHeight}
 async function roomSend(f){if(!R)return;if(!S)return openAuth();if(!me){toast("Önce Profil sekmesinden kullanıcı adı seç.");return go("me")}
  const i=f.elements.b,body=i.value.trim();if(!body)return;i.value="";i.focus();
  try{const r=await api("/rest/v1/doredor_room_messages",json("POST",{room_id:R.id,body},{Prefer:"return=representation"}),true);if(r&&r[0]&&R){addMsgs([r[0]]);R.ch.send("msg",r[0])}}
