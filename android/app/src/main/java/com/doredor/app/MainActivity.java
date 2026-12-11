@@ -350,7 +350,7 @@ public class MainActivity extends ComponentActivity {
         box.addView(logo, new LinearLayout.LayoutParams(Math.min(w, (int) (getResources().getDisplayMetrics().widthPixels * 0.62)), LinearLayout.LayoutParams.WRAP_CONTENT));
         TextView slogan = new TextView(this);
         boolean tr = Locale.getDefault().getLanguage().equals("tr");
-        slogan.setText(tr ? "Yapay zekâ ile ürettiğin müziğin yeni evi." : "The new home of your AI-made music.");
+        slogan.setText(tr ? "Yapay zekâ müziklerinin yeni evreni." : "The new universe of AI music.");
         slogan.setTextColor(Color.parseColor("#B9BAC6"));
         slogan.setTextSize(TypedValue.COMPLEX_UNIT_SP, 15);
         slogan.setGravity(Gravity.CENTER);
