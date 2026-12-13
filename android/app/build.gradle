@@ -48,6 +48,14 @@ android {
     }
 
     signingConfigs {
+        // Test APK'ları için SABİT anahtar: böylece yeni APK eskisinin üzerine güncelleme olarak kurulur.
+        // Bu anahtar herkese açıktır ve sadece test sürümleri içindir; Play Store sürümü gizli anahtarla (secrets) imzalanır.
+        testkey {
+            storeFile file("test-imza.jks")
+            storePassword "android"
+            keyAlias "doredortest"
+            keyPassword "android"
+        }
         release {
             if (ks) {
                 storeFile file(ks)
@@ -62,7 +70,7 @@ android {
         release {
             minifyEnabled false
             // Gizli imza anahtarı tanımlıysa onunla, yoksa test (debug) anahtarıyla imzalanır.
-            signingConfig ks ? signingConfigs.release : signingConfigs.debug
+            signingConfig ks ? signingConfigs.release : signingConfigs.testkey
         }
     }
 
