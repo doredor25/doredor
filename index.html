@@ -2362,7 +2362,7 @@ $("#pf").onsubmit=async e=>{
  if([a].some(x=>x&&(!x.type.startsWith("image/")||x.size>5242880)))return toast("Fotoğraf 5 MB'dan küçük bir resim olmalı.");
  const del=x=>api("/storage/v1/object/"+CFG.bucket,json("DELETE",{prefixes:[x]}),true).catch(()=>{});
  bt.disabled=true;let path=null;
- const upImg=async(x,kind)=>{const pth=S.uid+"/"+kind+"-"+Date.now()+((x.name.match(/\.[a-z0-9]{1,5}$/i)||[".jpg"])[0].toLowerCase());await api("/storage/v1/object/"+CFG.bucket+"/"+pth,{method:"POST",headers:{"Content-Type":x.type,"x-upsert":"false"},body:x},true);return pth};
+ const upImg=async(x,kind)=>{const pth=S.uid+"/"+kind+"-"+Date.now()+((x.name.match(/\.[a-z0-9]{1,5}$/i)||[".jpg"])[0].toLowerCase());await api("/storage/v1/object/"+CFG.bucket+"/"+pth,{method:"POST",headers:{"Content-Type":x.type,"x-upsert":"false","cache-control":"max-age=31536000"},body:x},true);return pth};
  try{const patch={bio:bio||null};
   if(a){path=await upImg(await shrinkImage(a,640),"avatar");patch.avatar_url=path}
   const r=await api("/rest/v1/doredor_profiles?user_id=eq."+S.uid,json("PATCH",patch,{Prefer:"return=representation"}),true);
