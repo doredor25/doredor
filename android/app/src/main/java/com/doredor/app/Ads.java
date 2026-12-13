@@ -29,8 +29,9 @@ import com.google.android.gms.ads.interstitial.InterstitialAdLoadCallback;
  */
 final class Ads {
 
-    static final int SONG_EVERY = 5;
+    static final int SONG_EVERY = 3;
     static final int CLIP_EVERY = 6;
+    static final int NAV_EVERY = 6;
     static final long WARMUP_MS = 3 * 60_000L;
     static final long MIN_GAP_MS = 3 * 60_000L;
 
@@ -39,7 +40,8 @@ final class Ads {
     private final long startedAt = SystemClock.elapsedRealtime();
     private InterstitialAd ad;
     private boolean loading, showing;
-    private int songs, clips, fails;
+    private int songs, clips, navs, fails;
+    private volatile String status = "başlatılıyor";
     private long lastShown;
 
     Ads(MainActivity activity) {
@@ -69,12 +71,14 @@ final class Ads {
                         ad = i;
                         loading = false;
                         fails = 0;
+                        status = "hazır";
                     }
 
                     @Override
                     public void onAdFailedToLoad(@NonNull LoadAdError e) {
                         ad = null;
                         loading = false;
+                        status = "yüklenemedi (kod " + e.getCode() + "): " + e.getMessage();
                         // Art arda başarısız olursa bekleme süresi uzar (en fazla 5 dakika).
                         long wait = Math.min(300_000L, 30_000L * (1L << Math.min(fails++, 4)));
                         h.postDelayed(Ads.this::load, wait);
@@ -84,12 +88,13 @@ final class Ads {
 
     /** Siteden gelen olay: kind = "song" ya da "clip". Ana iş parçacığında çağrılır. */
     void event(String kind) {
-        boolean song = "song".equals(kind);
-        if (!song && !"clip".equals(kind)) return;
+        boolean song = "song".equals(kind), nav = "nav".equals(kind);
+        if (!song && !nav && !"clip".equals(kind)) return;
         if (showing || !resumed()) return;
         if (song) songs++;
+        else if (nav) navs++;
         else clips++;
-        if (songs < SONG_EVERY && clips < CLIP_EVERY) return;
+        if (songs < SONG_EVERY && clips < CLIP_EVERY && navs < NAV_EVERY) return;
 
         long now = SystemClock.elapsedRealtime();
         if (now - startedAt < WARMUP_MS) return;
@@ -104,6 +109,7 @@ final class Ads {
         showing = true;
         songs = 0;
         clips = 0;
+        navs = 0;
         i.setFullScreenContentCallback(new FullScreenContentCallback() {
             @Override
             public void onAdDismissedFullScreenContent() {
@@ -117,6 +123,11 @@ final class Ads {
         });
         a.js("window.drAd&&drAd('start')");
         i.show(a);
+    }
+
+    /** Ayarlar ekranındaki teşhis satırı için son reklam yükleme durumu. */
+    String status() {
+        return status + (lastShown != 0 ? " · son gösterim " + ((SystemClock.elapsedRealtime() - lastShown) / 60000) + " dk önce" : "");
     }
 
     private void done() {

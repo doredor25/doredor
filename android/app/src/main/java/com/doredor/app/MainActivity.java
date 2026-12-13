@@ -24,6 +24,7 @@ import android.webkit.JavascriptInterface;
 import android.webkit.ValueCallback;
 import android.webkit.WebChromeClient;
 import android.webkit.PermissionRequest;
+import android.webkit.GeolocationPermissions;
 import android.webkit.WebResourceError;
 import android.webkit.WebResourceRequest;
 import android.webkit.WebSettings;
@@ -76,7 +77,11 @@ public class MainActivity extends ComponentActivity {
     private WebChromeClient.CustomViewCallback fullCallback;
     private ValueCallback<Uri[]> fileCallback;
     private ActivityResultLauncher<Intent> filePicker;
-    private ActivityResultLauncher<String> notifPerm, mediaPerm, micPerm;
+    private ActivityResultLauncher<String> notifPerm, mediaPerm, micPerm, permLauncher;
+    /** Tanıtım ekranından istenen izin (notif / mic / media / location) ve bekleyen konum isteği. */
+    private String permPending;
+    private GeolocationPermissions.Callback geoCb;
+    private String geoOrigin;
     private PermissionRequest micRequest;
     /** Yalnızca kendi sitemiz açıkken bildirim köprüsü çalışır (ödeme sayfaları kullanamaz). */
     private volatile boolean onOwnSite;
@@ -114,6 +119,15 @@ public class MainActivity extends ComponentActivity {
             if (r == null) return;
             if (granted) r.grant(new String[]{PermissionRequest.RESOURCE_AUDIO_CAPTURE}); else r.deny();
         });
+        // Siteden tek tek istenen izinler: sonuç siteye drPerm(ad, durum) ile bildirilir.
+        permLauncher = registerForActivityResult(new ActivityResultContracts.RequestPermission(), granted -> {
+            String n = permPending; permPending = null;
+            if (n == null) return;
+            NotifWorker.prefs(this).edit().putBoolean("perm_asked_" + n, true).apply();
+            if ("notif".equals(n)) NotifWorker.prefs(this).edit().putBoolean("notif_asked", true).apply();
+            if ("location".equals(n) && geoCb != null) { geoCb.invoke(geoOrigin, granted, false); geoCb = null; }
+            js("window.drPerm&&drPerm('" + n + "','" + permState(n) + "')");
+        });
         NotifWorker.channel(this);
         NotifWorker.schedule(this);
         Push.init(this);
@@ -142,6 +156,7 @@ public class MainActivity extends ComponentActivity {
 
         WebSettings s = web.getSettings();
         s.setJavaScriptEnabled(true);
+        s.setGeolocationEnabled(true);
         s.setDomStorageEnabled(true);
         s.setDatabaseEnabled(true);
         s.setMediaPlaybackRequiresUserGesture(false);
@@ -208,6 +223,20 @@ public class MainActivity extends ComponentActivity {
                         micRequest = request;
                         micPerm.launch(Manifest.permission.RECORD_AUDIO);
                     }
+                });
+            }
+
+            @Override
+            public void onGeolocationPermissionsShowPrompt(String origin, GeolocationPermissions.Callback callback) {
+                boolean ours = origin != null && origin.contains(HOST);
+                if (!ours) { callback.invoke(origin, false, false); return; }
+                runOnUiThread(() -> {
+                    if (ContextCompat.checkSelfPermission(MainActivity.this, Manifest.permission.ACCESS_COARSE_LOCATION) == PackageManager.PERMISSION_GRANTED) {
+                        callback.invoke(origin, true, false);
+                    } else if (permPending == null) {
+                        geoCb = callback; geoOrigin = origin; permPending = "location";
+                        permLauncher.launch(Manifest.permission.ACCESS_COARSE_LOCATION);
+                    } else callback.invoke(origin, false, false);
                 });
             }
 
@@ -384,6 +413,33 @@ public class MainActivity extends ComponentActivity {
         runOnUiThread(() -> { if (web != null) web.evaluateJavascript(code, null); });
     }
 
+    private String permName(String n) {
+        switch (n) {
+            case "mic": return Manifest.permission.RECORD_AUDIO;
+            case "location": return Manifest.permission.ACCESS_COARSE_LOCATION;
+            case "media": return Build.VERSION.SDK_INT >= 33 ? Manifest.permission.READ_MEDIA_AUDIO : Manifest.permission.READ_EXTERNAL_STORAGE;
+            case "notif": return Build.VERSION.SDK_INT >= 33 ? Manifest.permission.POST_NOTIFICATIONS : null;
+            default: return null;
+        }
+    }
+
+    /** İzin durumu: "granted", "default" (sorulabilir) ya da "denied" (ayarlardan açılmalı). */
+    String permState(String n) {
+        if ("notif".equals(n)) return notifState();
+        String p = permName(n);
+        if (p == null) return "denied";
+        if (ContextCompat.checkSelfPermission(this, p) == PackageManager.PERMISSION_GRANTED) return "granted";
+        boolean asked = NotifWorker.prefs(this).getBoolean("perm_asked_" + n, false);
+        if (!asked || shouldShowRequestPermissionRationale(p)) return "default";
+        return "denied";
+    }
+
+    private void openAppSettings() {
+        try {
+            startActivity(new Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, Uri.parse("package:" + getPackageName())));
+        } catch (Exception ignored) { }
+    }
+
     /** "granted", "default" (henüz sorulmadı / tekrar sorulabilir) ya da "denied" (ayarlardan açılmalı). */
     private String notifState() {
         if (NotificationManagerCompat.from(this).areNotificationsEnabled()
@@ -515,6 +571,23 @@ public class MainActivity extends ComponentActivity {
         }
 
         @JavascriptInterface
+        public String permState(String n) { return n == null ? "denied" : MainActivity.this.permState(n); }
+
+        /** Telefonun gerçek izin penceresini açar; kalıcı reddedildiyse uygulama ayarlarını açar. Sonuç drPerm ile gelir. */
+        @JavascriptInterface
+        public void requestPerm(String n) {
+            if (!onOwnSite || n == null) return;
+            runOnUiThread(() -> {
+                String st = MainActivity.this.permState(n);
+                if ("granted".equals(st)) { js("window.drPerm&&drPerm('" + n + "','granted')"); return; }
+                String p = permName(n);
+                if ("default".equals(st) && p != null && permPending == null) { permPending = n; permLauncher.launch(p); return; }
+                if ("notif".equals(n)) openNotifSettings(); else openAppSettings();
+                js("window.drPerm&&drPerm('" + n + "','settings')");
+            });
+        }
+
+        @JavascriptInterface
         public void requestMedia() {
             if (!onOwnSite) return;
             String perm = Build.VERSION.SDK_INT >= 33 ? Manifest.permission.READ_MEDIA_AUDIO : Manifest.permission.READ_EXTERNAL_STORAGE;
@@ -606,6 +679,10 @@ public class MainActivity extends ComponentActivity {
             if (!onOwnSite || kind == null) return;
             runOnUiThread(() -> { if (ads != null) ads.event(kind); });
         }
+
+        /** Reklam teşhisi: son yükleme durumu (ayarlar ekranında gösterilir). */
+        @JavascriptInterface
+        public String adStatus() { return ads == null ? "kapalı" : ads.status(); }
 
         /** Google Play satın alma hazır mı (Play Store'dan kurulmuş ve Play hizmetleri çalışıyor). */
         @JavascriptInterface
