@@ -607,6 +607,10 @@ public class MainActivity extends ComponentActivity {
             runOnUiThread(() -> { if (ads != null) ads.event(kind); });
         }
 
+        /** Reklam teşhisi: son yükleme durumu (ayarlar ekranında gösterilir). */
+        @JavascriptInterface
+        public String adStatus() { return ads == null ? "kapalı" : ads.status(); }
+
         /** Google Play satın alma hazır mı (Play Store'dan kurulmuş ve Play hizmetleri çalışıyor). */
         @JavascriptInterface
         public boolean playReady() { return onOwnSite && billing != null && billing.ready(); }
