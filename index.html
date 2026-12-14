@@ -725,7 +725,7 @@ async function fresh(){
  try{const old=S;const j=await api("/auth/v1/token?grant_type=refresh_token",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({refresh_token:old.refresh_token})});setSess(j)}catch(e){saveS(null)}
 }
 const Auth={
- async go(email,password,signup,phone){const j=await api(signup?"/auth/v1/signup":"/auth/v1/token?grant_type=password",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(signup?{email,password,data:{phone}}:{email,password})});if(j&&j.access_token){setSess(j);return true}return false},
+ async go(email,password,signup,phone){const j=await api(signup?"/auth/v1/signup":"/auth/v1/token?grant_type=password",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(signup?{email,password,data:{phone,terms_at:new Date().toISOString(),terms_v:"2026-12-14",age18:true,ua:navigator.userAgent.slice(0,160)}}:{email,password})});if(j&&j.access_token){setSess(j);return true}return false},
  async out(){const old=S;if(!old)return;try{await fetch(CFG.url+"/auth/v1/logout",{method:"POST",headers:{apikey:CFG.key,Authorization:"Bearer "+old.access_token}})}catch(e){}saveS(null)}
 };
 const pub=p=>CFG.url+"/storage/v1/object/public/"+CFG.bucket+"/"+p.split("/").map(encodeURIComponent).join("/");
