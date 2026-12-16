@@ -626,6 +626,17 @@ dialog.gl[open]::backdrop{transition:background .2s ease}
 .ph{gap:13px}.ph h1{font-size:19px!important;line-height:1.2}.ph h1 .nm{font-size:1em}
 .ph .pb{font-size:14px;margin:2px 0}.ph .pfq{transform:scale(.82);transform-origin:bottom right}
 .pw:has(>.coin) .ph,.pw:has(.coin) .ph{padding-top:30px}
+
+/* profil sekmeleri: kayan vurgu çubuklu özgün tasarım */
+.ptb{position:relative;display:grid;grid-template-columns:repeat(var(--n),1fr);margin:18px 0 12px;padding:5px;border-radius:18px;background:linear-gradient(180deg,rgba(255,255,255,.06),rgba(255,255,255,.025));box-shadow:inset 0 0 0 1px rgba(255,255,255,.07),0 8px 24px rgba(0,0,0,.18);isolation:isolate}
+.ptbi{position:absolute;z-index:-1;top:5px;bottom:5px;left:5px;width:calc((100% - 10px)/var(--n));transform:translateX(calc(100% * var(--i)));border-radius:13px;background:linear-gradient(135deg,rgba(61,219,200,.28),rgba(124,92,255,.28));box-shadow:inset 0 0 0 1px rgba(255,255,255,.16),0 4px 16px rgba(61,219,200,.18);transition:transform .32s cubic-bezier(.3,1.25,.5,1)}
+.ptbi::after{content:"";position:absolute;left:28%;right:28%;bottom:-1px;height:2px;border-radius:2px;background:linear-gradient(90deg,var(--ac),#9b8cff)}
+.ptb [data-pt]{display:flex;align-items:center;justify-content:center;gap:6px;min-width:0;padding:10px 4px;border:0;background:none;color:var(--mu);font:inherit;font-size:14px;font-weight:600;border-radius:13px;transition:color .2s ease}
+.ptb [data-pt] span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ptb [data-pt] svg{width:18px;height:18px;flex:none;transition:transform .25s ease}
+.ptb [data-pt][aria-selected=true]{color:#fff}.ptb [data-pt][aria-selected=true] svg{transform:scale(1.12);color:var(--ac)}
+.ptb [data-pt]:active svg{transform:scale(.9)}
+.rm .ptbi{transition:none}
 </style>
 </head>
 <body>
@@ -1205,7 +1216,8 @@ async function renderProfile(k){
  if(!self&&BLK.has(id)){main.innerHTML=h+'<div class="blkn">Bu hesabı engelledin. Şarkıları, yorumları ve mesajları sana gösterilmiyor.</div>'+foot;return}
  PV={self,A,V,po};
  if(ptab!=="posts"&&ptab!=="media"&&ptab!=="pls")ptab="posts";
- h+='<div class="stb" role="tablist" aria-label="Profil içerikleri"><button role="tab" data-pt="posts" aria-selected="'+(ptab==="posts")+'">'+ic("img")+tr("Paylaşılanlar")+' <small>'+po.length+'</small></button><button role="tab" data-pt="media" aria-selected="'+(ptab==="media")+'">'+ic("note")+tr("Şarkılar")+' <small>'+(A.length+V.length)+'</small></button>'+(remote?'<button role="tab" data-pt="pls" aria-selected="'+(ptab==="pls")+'">'+ic("lib")+tr("Listeler")+'</button>':'')+'</div><div id="plst">'+profList()+'</div>';
+ {const T=[["posts","img","Paylaşılanlar"],["media","note","Şarkılar"]].concat(remote?[["pls","lib","Listeler"]]:[]),ix=Math.max(0,T.findIndex(x=>x[0]===ptab));
+ h+='<div class="ptb" role="tablist" aria-label="Profil içerikleri" style="--n:'+T.length+';--i:'+ix+'"><span class="ptbi" aria-hidden="true"></span>'+T.map(([k,icn,l])=>'<button role="tab" data-pt="'+k+'" aria-selected="'+(ptab===k)+'">'+ic(icn)+'<span>'+tr(l)+'</span></button>').join("")+'</div><div id="plst">'+profList()+'</div>'}
  main.innerHTML=h+foot;if(ptab==="pls")plProf();if(ECO_OK)paintFan(id,self);
 }
 function profList(){
@@ -3370,7 +3382,7 @@ main.addEventListener("click",async e=>{
  const u=e.target.closest("[data-u]");if(u){if(u.dataset.u)go("user",{pid:u.dataset.u});return}
  const th=e.target.closest("[data-t]");if(th)return go("msgs",{thread:th.dataset.t});
  const mt=e.target.closest("[data-mt]");if(mt){if(ANTHR){ANTHR=null;ANTD=null}if(mt.dataset.mt===mtab)return render();mtab=mt.dataset.mt;return go("msgs")}
- const pt=e.target.closest("[data-pt]");if(pt){ptab=pt.dataset.pt;$$("[data-pt]").forEach(b=>b.setAttribute("aria-selected",b===pt));const l=$("#plst");if(l)l.innerHTML=profList();return}
+ const pt=e.target.closest("[data-pt]");if(pt){if(ptab===pt.dataset.pt)return;ptab=pt.dataset.pt;const bar=pt.parentElement,bs=[...bar.querySelectorAll("[data-pt]")];bar.style.setProperty("--i",bs.indexOf(pt));bs.forEach(b=>b.setAttribute("aria-selected",b===pt));const l=$("#plst");if(l)l.innerHTML=profList();return}
  const fl=e.target.closest("[data-fl]");if(fl)return toggleFollow(fl);
  const pmb=e.target.closest("[data-pm]");if(pmb)return openPm(pmb.dataset.pm);
  const ub=e.target.closest("[data-unblk]");if(ub)return setBlock(ub.dataset.unblk,false);
