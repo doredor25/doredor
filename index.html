@@ -1578,13 +1578,8 @@ function renderSettings(k){ if(S&&remote&&!UPH_OK)loadPhone();
   {id:"play",g:"Uygulama",icn:"play",t:"Oynatma ve ses",d:"Otomatik oynatma, tekrar, uyku zamanlayıcısı",rows:()=>[
    sw("autoplay","Otomatik sonraki şarkı","Şarkı bitince sıradakini çal"),sw("shuffle","Karıştırarak çal","Sıradaki şarkıyı rastgele seç"),
    sel("repeat","Tekrar","Liste veya şarkı bitince",[["off","Kapalı"],["all","Tüm liste"],["one","Tek şarkı"]]),
-   sw("bg","Arka planda çal","Uygulamadan çıkınca veya ekran kapanınca müzik devam etsin"),
+   sw("bg","Arka planda çal","Uygulamadan çıkınca veya ekran kapanınca müzik devam etsin"),sw("saver","Veri tasarrufu","Şarkılar önceden yüklenmez, mobil veri daha az harcanır"),
    '<div class="sr st2"><span><b>'+tr("Uyku zamanlayıcısı")+'</b><small>'+(SLEEP.at?tr("Müzik şu saatte duracak:")+" "+new Date(SLEEP.at).toLocaleTimeString(LANG==="en"?"en-US":"tr-TR",{hour:"2-digit",minute:"2-digit"}):tr("Seçtiğin süre dolunca müzik kendiliğinden durur"))+'</small></span><select class="se" data-sleep>'+[["0","Kapalı"],["15","15 dakika"],["30","30 dakika"],["45","45 dakika"],["60","1 saat"],["end","Şarkı bitince"]].map(([v,l])=>'<option value="'+v+'"'+(String(SLEEP.v||"0")===v?" selected":"")+'>'+tr(l)+'</option>').join("")+'</select></div>']},
-  {id:"clips",g:"Uygulama",icn:"clip",t:"Klipler ve veri kullanımı",d:"Kalite, ses, veri tasarrufu",rows:()=>[
-   sel("vq","Klip oynatma kalitesi","Otomatik: bağlantı hızına göre seçilir, takılırsa kalite düşer",[["auto","Otomatik · önerilen"],["hd","Her zaman en yüksek"],["sd","Veri tasarrufu · 480p"]]),
-   sw("clipSound","Klipleri sesli başlat","Kapalıyken klipler sessiz açılır"),sw("clipNext","Klip bitince sonrakine geç","Kapalıyken klip başa sarar"),
-   sw("saver","Veri tasarrufu","Klipler kaydırınca kendiliğinden başlamaz, dosyalar önceden yüklenmez"),
-   '<div class="sgh">'+tr("Yükleme")+'</div>',sel("upq2","Klip yükleme kalitesi","Kliplerin yanında yavaş bağlantılar için 480p bir kopya da hazırlanır",[["hd","1080p · önerilen"],["std","720p · daha hızlı yükleme"]])]},
   {id:"look",g:"Uygulama",icn:"smile",t:"Görünüm ve dil",d:"Vurgu rengi, hareket, dil",rows:()=>[
    '<div class="sr st2" style="flex-wrap:wrap"><span><b>'+tr("Vurgu rengi")+'</b><small>'+tr("Düğmeler, sekmeler ve seçili öğelerin rengi")+'</small></span><span class="acp" role="radiogroup" aria-label="'+tr("Vurgu rengi")+'">'+Object.keys(ACC).map(c=>'<button type="button" role="radio" data-acc="'+c+'" aria-checked="'+((PREF.acc||"teal")===c)+'" aria-label="'+tr(ACC[c][1])+'" style="--c:'+ACC[c][0]+'"></button>').join("")+'</span></div>',
    sel("lang","Uygulama dili","Yasal metinler Türkçedir.",[["auto","Otomatik (cihaz dili)"],["tr","Türkçe"],["en","English"]]),
@@ -1619,7 +1614,7 @@ function renderSettings(k){ if(S&&remote&&!UPH_OK)loadPhone();
  h+='<p class="mu" style="text-align:center;font-size:12px;margin:18px 0">Doredor · '+APPV+' · '+new Date().getFullYear()+'</p>';
  main.innerHTML=h;
 }
-let STQ="",SLEEP={v:"0",at:0,t:0};const T_OPEN=Date.now(),APPV="v80";
+let STQ="",SLEEP={v:"0",at:0,t:0};const T_OPEN=Date.now(),APPV="v81";
 const ACC={teal:["#3ddbc8","Turkuaz"],violet:["#8b6bff","Mor"],pink:["#ff5fae","Pembe"],gold:["#f2c14e","Altın"],blue:["#4f9dff","Mavi"],lime:["#9ee35a","Yeşil"],coral:["#ff7a59","Mercan"]};
 function applyAcc(){const c=(ACC[PREF.acc]||ACC.teal)[0],r=document.documentElement.style;if(!PREF.acc||PREF.acc==="teal"){["--ac","--ach","--acs","--acb","--duo"].forEach(v=>r.removeProperty(v));return}const h=c.replace("#",""),n=parseInt(h,16),R=n>>16,G=n>>8&255,B=n&255;r.setProperty("--ac",c);r.setProperty("--ach",c);r.setProperty("--acs","rgba("+R+","+G+","+B+",.14)");r.setProperty("--acb","rgba("+R+","+G+","+B+",.32)");r.setProperty("--duo","rgba("+R+","+G+","+B+",.3)")}
 applyAcc();
