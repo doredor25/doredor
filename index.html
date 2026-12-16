@@ -1102,6 +1102,58 @@ button:not(:disabled):active,[role=tab]:active{scale:.96}.rm button:active{scale
 .rgsl{display:grid;gap:4px}.rgsl .mi span{display:grid;text-align:left}.rgsl .mi small{color:var(--mu);font-size:12px}.rgsl .mi:disabled{opacity:.45}
 .rkar{position:fixed;inset:0;z-index:205;display:flex;flex-direction:column;background:radial-gradient(120% 80% at 50% 0,#3b1a6b,#0b0f14 70%);color:#fff;animation:rcIn .3s ease}.rkh{display:flex;align-items:center;gap:10px;padding:calc(16px + env(safe-area-inset-top)) 14px 10px}.rkh span{font-weight:800;color:#ff9ad5}.rkh b{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .rkl{flex:1;overflow:auto;padding:30vh 22px;text-align:center;-webkit-mask:linear-gradient(transparent,#000 25%,#000 75%,transparent);mask:linear-gradient(transparent,#000 25%,#000 75%,transparent)}.rkl p{margin:0 0 18px;font-size:22px;font-weight:700;line-height:1.35;color:rgba(255,255,255,.35);transition:color .3s,transform .3s}.rkl p.done{color:rgba(255,255,255,.55)}.rkl p.on{color:#fff;transform:scale(1.08);text-shadow:0 0 18px rgba(255,95,174,.7)}.rkf{text-align:center;padding:0 16px calc(16px + env(safe-area-inset-bottom))}
+
+/* Onay işareti, VIP etiketi ve paketleri, 2FA ve onay pencereleri */
+.vfy{display:inline-grid;place-items:center;width:1.05em;height:1.05em;margin-left:.22em;vertical-align:-.14em;color:#3b9bff;flex:none;font-style:normal}
+.vfy svg{width:100%;height:100%;display:block;filter:drop-shadow(0 0 3px rgba(59,155,255,.35))}
+.vipc{display:inline-flex;align-items:center;gap:4px;margin:6px 0 2px;padding:3px 9px 3px 7px;border-radius:999px;font-size:11.5px;font-weight:800;letter-spacing:.02em;color:#1b1328}
+.vipc svg{width:13px;height:13px}
+.vipc.v1{background:linear-gradient(135deg,#eef2f7,#a9b4c4)}
+.vipc.v2{background:linear-gradient(135deg,#ffe58a,#e0a42a)}
+.vipc.v3{background:linear-gradient(135deg,#b9f3ff,#8c8cff 55%,#e48bff);color:#160f2c}
+.vipg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:10px 0 8px}
+@media(max-width:620px){.vipg{grid-template-columns:1fr}}
+.vipk{position:relative;display:flex;flex-direction:column;gap:8px;padding:16px 14px 14px;border-radius:18px;background:var(--card,rgba(255,255,255,.05));border:1px solid rgba(255,255,255,.08);overflow:hidden}
+.vipk::before{content:"";position:absolute;inset:0 0 auto;height:4px}
+.vipk.v1::before{background:linear-gradient(90deg,#eef2f7,#a9b4c4)}
+.vipk.v2::before{background:linear-gradient(90deg,#ffe58a,#e0a42a)}
+.vipk.v3::before{background:linear-gradient(90deg,#b9f3ff,#8c8cff,#e48bff)}
+.vipk.v2{border-color:rgba(255,206,92,.35)}
+.vipk.on{box-shadow:0 0 0 2px var(--acc,#b98cff) inset}
+.vipk .pkt{position:absolute;top:10px;right:10px}
+.vipn{display:flex;align-items:center;gap:6px;font-weight:800;font-size:15px}
+.vipn svg{width:18px;height:18px}
+.vipk.v1 .vipn svg{color:#cfd7e3}.vipk.v2 .vipn svg{color:#ffcf4d}.vipk.v3 .vipn svg{color:#9fd8ff}
+.vipp{display:flex;align-items:center;gap:4px;font-size:18px}
+.vipp svg{width:18px;height:18px}.vipp small{font-size:12px;font-weight:500;opacity:.7}
+.vipk ul{list-style:none;margin:0;padding:0;display:grid;gap:6px;font-size:13px;flex:1}
+.vipk li{display:flex;gap:6px;align-items:flex-start;line-height:1.35}
+.vipk li svg{width:14px;height:14px;flex:none;margin-top:2px;color:#7ee2a8}
+.vipk .bt{width:100%;justify-content:center}
+#mfa form,#vfd form{max-width:420px}
+.mfo{margin:4px 0 12px;padding-left:20px;display:grid;gap:6px;font-size:13.5px;line-height:1.45;opacity:.92}
+.mfl{display:flex;justify-content:center;align-items:center;gap:6px;width:100%;margin:2px 0 10px;text-decoration:none}
+.mfl svg{width:16px;height:16px}
+.mfk{display:flex;gap:8px;align-items:center;margin:0 0 10px}
+.mfk code{flex:1;min-width:0;padding:10px 12px;border-radius:12px;background:rgba(255,255,255,.06);font-size:13px;letter-spacing:.06em;word-break:break-all;user-select:all}
+.mfqd{margin:0 0 10px;font-size:13px}.mfqd summary{cursor:pointer;opacity:.8}
+.mfq{display:grid;place-items:center;padding:10px;margin-top:8px;background:#fff;border-radius:14px}
+.mfq img{width:180px;height:180px}
+.mfi{display:block;width:100%;box-sizing:border-box;text-align:center;font-size:26px;font-weight:800;letter-spacing:.5em;padding:12px 0 12px .5em;margin:6px 0 8px}
+.mfe{margin:0 0 8px;color:#ff8f8f;font-size:13px}
+#mfa .mfgo{width:100%;justify-content:center}
+.vfl{display:grid;gap:6px;margin:0 0 10px;font-size:13px;font-weight:700}
+.vfl textarea,.vfl select{font-weight:400}
+.vfr{font-size:12.5px;opacity:.75}
+#vfd .bt{width:100%;justify-content:center}
+.vqc{padding:14px;margin:0 0 10px;border-radius:16px;background:var(--card,rgba(255,255,255,.05));border:1px solid rgba(255,255,255,.07)}
+.vqu{display:flex;gap:10px;align-items:center;background:none;border:0;color:inherit;padding:0;text-align:left;cursor:pointer;width:100%}
+.vqu span{display:grid;gap:2px;min-width:0}.vqu small{opacity:.7;font-size:12.5px}
+.vql{margin:10px 0 4px;font-size:13px;white-space:pre-wrap;word-break:break-word;opacity:.9}
+.vqb{display:flex;gap:8px;margin-top:10px}.vqb button{flex:1;display:flex;align-items:center;justify-content:center;gap:6px}.vqb svg{width:16px;height:16px}
+#mfa,#vfd{background:#14171d;border:1px solid rgba(255,255,255,.08)}
+#mfa::backdrop,#vfd::backdrop{background:rgba(0,0,0,.62)}
+.vqh{display:flex;align-items:center;gap:8px;margin:4px 0 12px}.vqh h2{margin:0}
 </style><dialog id="vx" class="vx" aria-label="Klip düzenleyici">
 <div class="vxh"><button type="button" class="vxi" id="vxc" aria-label="Vazgeç"><svg><use href="#i-x"/></svg></button><b>Düzenle</b><button type="button" class="vxok" id="vxd">Bitti</button></div>
 <div class="vxw" id="vxw"><div class="vxs" id="vxs"><canvas id="vxbg" width="27" height="48" hidden></canvas><video id="vxv" playsinline muted loop preload="auto"></video><div class="vxgr" aria-hidden="true"></div><div class="vxo" id="vxo"></div><span class="vxpl" id="vxpl" hidden><svg><use href="#i-play"/></svg></span><div class="vxtr" id="vxtr" hidden><svg><use href="#i-trash"/></svg></div></div></div>
@@ -1160,7 +1212,7 @@ async function api(path,opt={},auth=false){
  if(auth){await fresh();if(!S)throw new Error("Önce giriş yapmalısın.")}
  const h={apikey:CFG.key};if(auth)h.Authorization="Bearer "+S.access_token;else if(CFG.key.startsWith("eyJ"))h.Authorization="Bearer "+CFG.key;
  const r=await fetch(CFG.url+path,{...opt,headers:{...h,...opt.headers}});
- if(!r.ok){let msg="";try{const j=await r.json();msg=j.msg||j.message||j.error_description||j.error||""}catch(e){}throw new Error(msg||"İstek başarısız ("+r.status+")")}
+ if(!r.ok){let msg="";try{const j=await r.json();msg=j.msg||j.message||j.error_description||j.error||""}catch(e){}if(/İki adımlı doğrulama kodu gerekli/.test(msg)&&typeof mfaGate==="function")setTimeout(mfaGate,0);throw new Error(msg||"İstek başarısız ("+r.status+")")}
  return r.status===204?null:r.json().catch(()=>null)
 }
 /* Dosya yükleme: fetch ilerleme bildirmediği için XMLHttpRequest kullanılır. onp(gönderilen bayt) */
@@ -1426,9 +1478,9 @@ async function refreshAll(){
    Uygulama açıkken burada; Android uygulaması kapalıyken telefon bildirimiyle gelir. */
 let NUNREAD=0,NLAST=0,NOK=true,npTimer=null;try{NLAST=+localStorage.getItem("dr_nlast")||0}catch(e){}
 const NTYPES=["reply","comment","comment_like","dm","follow","donate","anon","mention"],ntypes=()=>PREF.npause?[]:NTYPES.filter(t=>PREF["n_"+t]!==false);
-const nText=n=>{if(n.type==="anon")return'<b>'+tr("Sana gizli bir mesaj geldi")+'</b>';const a='<b>@'+esc(uname(n.actor).replace(/^@/,""))+'</b> ';
+const nText=n=>{if(n.type==="verify")return'<b>'+esc(n.body||tr("Hesabın onaylandı ✓"))+'</b>';if(n.type==="anon")return'<b>'+tr("Sana gizli bir mesaj geldi")+'</b>';const a='<b>@'+esc(uname(n.actor).replace(/^@/,""))+'</b> ';
  return a+tr({remix:"şarkını remixledi",mention:"senden bahsetti",reply:"yorumuna yanıt verdi",comment:"şarkına yorum yaptı",comment_like:"yorumunu beğendi",dm:"sana mesaj gönderdi",follow:"seni takip etmeye başladı",donate:"sana jeton gönderdi",anon:"Sana gizli bir mesaj geldi"}[n.type]||"")};
-const nPlain=n=>n.type==="anon"?tr("Sana gizli bir mesaj geldi"):"@"+(n.actor_name||uname(n.actor).replace(/^@/,""))+" "+tr({remix:"şarkını remixledi",mention:"senden bahsetti",reply:"yorumuna yanıt verdi",comment:"şarkına yorum yaptı",comment_like:"yorumunu beğendi",dm:"sana mesaj gönderdi",follow:"seni takip etmeye başladı",donate:"sana jeton gönderdi",anon:"Sana gizli bir mesaj geldi"}[n.type]||"");
+const nPlain=n=>n.type==="verify"?(n.body||tr("Hesabın onaylandı ✓")):n.type==="anon"?tr("Sana gizli bir mesaj geldi"):"@"+(n.actor_name||uname(n.actor).replace(/^@/,""))+" "+tr({remix:"şarkını remixledi",mention:"senden bahsetti",reply:"yorumuna yanıt verdi",comment:"şarkına yorum yaptı",comment_like:"yorumunu beğendi",dm:"sana mesaj gönderdi",follow:"seni takip etmeye başladı",donate:"sana jeton gönderdi",anon:"Sana gizli bir mesaj geldi"}[n.type]||"");
 function paintBadge(){const b=$("#nbd");b.hidden=!NUNREAD;b.textContent=NUNREAD>9?"9+":NUNREAD;$("#nbt").setAttribute("aria-label",tr("Bildirimler")+(NUNREAD?" ("+NUNREAD+")":""))}
 const permState=()=>{if(NB&&NB.notifState){try{return NB.notifState()}catch(e){}}return"Notification"in window?Notification.permission:"unsupported"};
 async function askNotif(){
@@ -1463,13 +1515,13 @@ async function renderNotif(k){
  ldg(h);
  let L=[];try{L=await api("/rest/v1/doredor_notifications?select=*&order=id.desc&limit=60",{},true)||[];NOK=true}catch(e){if(k!==rv)return;NOK=!/does not exist|schema cache|PGRST20|404/i.test(e.message);main.innerHTML=h+'<div class="em">'+ic("bell")+'<h2>'+(NOK?"Bildirimler yüklenemedi":"Bildirimler henüz etkin değil")+'</h2><p>'+(NOK?esc(e.message):"Çok yakında burada olacak.")+'</p></div>';return}
  L=L.filter(n=>!BLK.has(n.actor));await getProfiles(L.map(n=>n.actor));if(k!==rv)return;
- const icn={remix:["rep",""],mention:["at",""],reply:["cm",""],comment:["cm",""],comment_like:["hrtf","lk"],dm:["chat",""],follow:["user",""],donate:["gift","gf"],anon:["mask","gf"]};
+ const icn={verify:["check","gf"],remix:["rep",""],mention:["at",""],reply:["cm",""],comment:["cm",""],comment_like:["hrtf","lk"],dm:["chat",""],follow:["user",""],donate:["gift","gf"],anon:["mask","gf"]};
  h+=L.length?L.map(n=>'<button class="nl'+(n.read_at?"":" new")+'" data-nt="'+esc(n.type)+'" data-na="'+esc(n.actor||"")+'" data-ntr="'+esc(n.track_id||"")+'" data-nc="'+esc(n.comment_id||"")+'" data-nrm="'+esc(n.room_id||"")+'"><span class="nic">'+(n.type==="anon"?'<span class="av anav" style="--s:44px">'+ic("mask")+'</span>':av(P.get(n.actor),44,n.actor))+'<i class="'+icn[n.type][1]+'">'+ic(icn[n.type][0])+'</i></span><span class="rt">'+nText(n)+(n.body?'<q>'+esc(STKRX.test(n.body)?"🎨 "+tr("Çıkartma"):VMRX.test(n.body)?"🎤 "+tr("Sesli mesaj"):n.body)+'</q>':'')+'<time>'+ago(n.created_at)+'</time></span></button>').join(""):'<div class="em">'+ic("bell")+'<h2>Henüz bildirim yok</h2><p>Yorumuna yanıt gelince, yorumun beğenilince ya da mesaj alınca burada görürsün.</p></div>';
  main.innerHTML=h+foot;
  if(L.some(n=>!n.read_at)){api("/rest/v1/doredor_notifications?read_at=is.null",json("PATCH",{read_at:new Date().toISOString()},{Prefer:"return=minimal"}),true).catch(()=>{});NUNREAD=0;paintBadge()}}
 async function openNotifTarget(b){
  const t=b.dataset.nt,a=b.dataset.na,tr_=b.dataset.ntr,c=b.dataset.nc;
- if(t==="anon"){mtab="anon";atab="in";return go("msgs")}if(t==="dm")return go("msgs",{thread:a});if(t==="remix"&&tr_)return go("rmx",{thread:tr_});if(t==="mention"&&!tr_){const rm=b.dataset.nrm;return rm?go("room",{pid:rm}):(mz="chat",go("meydan"))}if(t==="follow")return go("user",{pid:a});
+ if(t==="verify")return go("settings",{thread:"account"});if(t==="anon"){mtab="anon";atab="in";return go("msgs")}if(t==="dm")return go("msgs",{thread:a});if(t==="remix"&&tr_)return go("rmx",{thread:tr_});if(t==="mention"&&!tr_){const rm=b.dataset.nrm;return rm?go("room",{pid:rm}):(mz="chat",go("meydan"))}if(t==="follow")return go("user",{pid:a});
  if(tr_){let x=byId(tr_);if(!x)try{const r=await api("/rest/v1/doredor_tracks?select=*&id=eq."+tr_+"&limit=1");if(r&&r.length){x=fromRow(r[0]);tracks.push(x)}}catch(e){}
   if(!x)return toast("Bu şarkı silinmiş.");openCs(x.id);if(c)setTimeout(()=>{const p=csLast.find(z=>z.id===c);if(p&&p.parent_id){EXP.add(p.parent_id);paintCs(csLast,x)}const el=$('[data-cid="'+CSS.escape(c)+'"]',csl);if(el){el.scrollIntoView({block:"center"});el.classList.add("hl");setTimeout(()=>el.classList.remove("hl"),1600)}},700)}}
 main.addEventListener("click",e=>{const b=e.target.closest(".nl");if(b)openNotifTarget(b)});
@@ -1501,6 +1553,7 @@ function render0(k){main.classList.remove("cm");document.body.classList.toggle("
  if(view==="tasks")return renderTasks(k);
  if(view==="rmx")return renderRmx(k);
  if(view==="ins")return renderIns(k);
+ if(view==="vq")return renderVQ(k);
  if(view==="clips"){view="meydan"}
  if(view==="meydan")return renderMeydan(k);
  if(view==="clips0"){const C=list().filter(t=>t.kind==="video").sort((a,b)=>boosted(b)-boosted(a)||b.ts-a.ts);main.innerHTML=(DEMO?demoBar:"")+'<h2 class="sh" style="margin-top:4px">🎬 Klipler</h2><p class="mu" style="font-size:13px;margin:-4px 0 10px">Dokun, tam ekran izle; yukarı kaydırarak sonrakine geç.</p>'+(C.length?'<div class="cg">'+C.map(ccard).join("")+'</div>':'<div class="em">'+ic("clip")+'<h2>Henüz klip yok</h2><p>Şarkını video olarak yüklersen burada görünür.</p><br><button class="bt" data-up>Klip yükle</button></div>')+foot;return}
@@ -1547,7 +1600,7 @@ async function renderProfile(k){
  else if(BLK.has(id))pa+='<button class="b3 fx" data-unblk="'+esc(id)+'">Engeli kaldır</button><button class="b3 pmore" data-pm="'+esc(id)+'" aria-label="Diğer seçenekler">'+ic("more")+'</button>';
  else pa+=folBtn(id,!!(f&&f.on))+'<button class="b3 pmsg" data-dm="'+esc(id)+'" aria-label="'+tr("Mesaj")+'">'+ic("chat")+'</button><button class="b3 pmore" data-pm="'+esc(id)+'" aria-label="Diğer seçenekler">'+ic("more")+'</button>';
  const cov=(STY.get(id)||{}).cover;let h='<div class="pw pd"><span class="pcov'+(cov?" "+cov:"")+'" aria-hidden="true"></span>'+(self?gear.replace('<button class="ib"',wal+'<button class="ib"'):"")+'<div class="ph pdh"><span class="pfw" style="position:relative;display:inline-grid">'+av(p,92)+pfq+'</span><div class="pa pdb'+(self?'':' po')+'">'+pa+'</div></div>'
-  +'<div class="pn pdn"><h1>'+uN(id,p.username)+'</h1>'+(p.bio?'<p class="pb">'+esc(p.bio)+'</p>':'')+cityLine(p)+'</div></div>';
+  +'<div class="pn pdn"><h1>'+uN(id,p.username)+'</h1>'+vipChip(id)+''+(p.bio?'<p class="pb">'+esc(p.bio)+'</p>':'')+cityLine(p)+'</div></div>';
  h+='<div class="pn"><div class="pst">'+'<button class="pcn" data-fls="followers" data-id="'+esc(id)+'"><b id="fcn">'+nf(f?f.n:0)+'</b>takipçi</button><button class="pcn" data-fls="following" data-id="'+esc(id)+'"><b id="fgn">'+nf(f?f.m:0)+'</b>takip</button></div></div>';
  h+=ECO_OK?'<div class="pdc"><div class="psup" id="psup"></div><div id="plv"></div></div>':'';
  if(!self&&BLK.has(id)){main.innerHTML=h+'<div class="blkn">Bu hesabı engelledin. Şarkıları, yorumları ve mesajları sana gösterilmiyor.</div>'+foot;return}
@@ -1614,7 +1667,7 @@ async function toggleFollow(btn){
  catch(e){btn.disabled=false;toast(/does not exist|schema cache|PGRST20/i.test(e.message)?"Takip özelliği henüz etkin değil.":e.message)}
 }
 /* Ayarlar */
-function renderSettings(k){ if(S&&remote&&!UPH_OK)loadPhone();
+function renderSettings(k){ if(S&&remote&&!UPH_OK)loadPhone();if(S&&remote&&SECL!==S.uid)secLoad();
  const sec=thread||"",SQ=(STQ||"").trim().toLocaleLowerCase("tr");
  const R_=(t,d,right,attrs,icn)=>'<div class="sr st2"'+(attrs||"")+'>'+(icn?'<i class="sti2">'+ic(icn)+'</i>':'')+'<span><b>'+t+'</b>'+(d?'<small>'+d+'</small>':'')+'</span>'+(right||"")+'</div>';
  const sw=(key,t,d)=>'<label class="sr st2"><span><b>'+tr(t)+'</b><small>'+tr(d)+'</small></span><input type="checkbox" class="sw" data-pref="'+key+'"'+(PREF[key]?" checked":"")+'></label>';
@@ -1624,17 +1677,18 @@ function renderSettings(k){ if(S&&remote&&!UPH_OK)loadPhone();
  const mine=S?tracks.filter(t=>t.uid===S.uid&&boosted(t)):[];
  const ps=permState();
  const SEC=[
-  {id:"account",g:"Hesabın",icn:"user",t:"Hesap merkezi",d:"E-posta, telefon, şifre",need:1,rows:()=>[
+  {id:"account",g:"Hesabın",icn:"user",t:"Hesap merkezi",d:"E-posta, şifre, iki adımlı doğrulama, onay",need:1,rows:()=>[
    R_(tr("E-posta"),esc(S.email||"")),
    me?R_(tr("Kullanıcı adı"),"@"+esc(me.username),'<button class="b3" data-edit>'+tr("Düzenle")+'</button>'):"",
    '<form class="sr st2" id="phf" style="flex-wrap:wrap"><span><b>'+tr("Telefon numarası")+'</b><small>'+(UPH?esc(UPH):tr("Eklenmedi"))+' · '+tr("Gizli, kimse göremez")+'</small></span><span class="stf"><input class="in" type="tel" name="ph" inputmode="tel" autocomplete="tel" maxlength="20" placeholder="+90 5xx xxx xx xx" aria-label="'+tr("Telefon numarası")+'" value="'+esc(UPH||"")+'"><button class="b3">'+tr("Kaydet")+'</button></span></form>',
    '<form class="sr st2" id="pwf" style="flex-wrap:wrap"><span><b>'+tr("Şifreyi değiştir")+'</b><small>'+tr(PWS?'E-postana gelen 6 haneli kodu yaz':'En az 6 karakter · e-postana onay kodu gönderilir')+'</small></span><span class="stf">'+(PWS?'<input class="in" name="c" inputmode="numeric" autocomplete="one-time-code" maxlength="10" required placeholder="'+tr("Onay kodu")+'" aria-label="'+tr("Onay kodu")+'"><button class="b3">'+tr("Değiştir")+'</button><button type="button" class="b3" data-act="pwcancel">'+tr("Vazgeç")+'</button>':'<input class="in" type="password" name="p" minlength="6" required autocomplete="new-password" placeholder="'+tr("Yeni şifre")+'" aria-label="'+tr("Yeni şifre")+'"><button class="b3">'+tr("Kod gönder")+'</button>')+'</span></form>',
+   '<div class="sgh">'+tr("Güvenlik ve onay")+'</div>',mfaRow(R_),vfyRow(R_),ADM?R_(tr("Onay başvuruları"),VQN+" "+tr("bekleyen başvuru"),'<button class="b3" data-go="vq">'+tr("İncele")+'</button>'):"",
    '<div class="sgh">'+tr("Hesap işlemleri")+'</div>',
    '<div class="sr st2"><span><b>'+tr("Hesabı sil")+'</b><small>'+tr("Hesabın, profilin, şarkıların, mesajların ve jetonların kalıcı olarak silinir.")+'</small></span><button class="b2" style="padding:8px 14px;color:#ff8080" data-delacc>'+tr("Sil")+'</button></div>']},
   {id:"wallet",g:"Hesabın",icn:"coin",t:"Cüzdan ve satın alımlar",d:"Jeton, Premium, boostlar",need:1,rows:()=>[
    R_(nf(coins())+' '+tr("jeton"),tr("Bağışlarla kazandığın")+': '+nf(WAL?WAL.received:0),'<button class="bt" style="padding:8px 14px" data-go="shop">'+tr("Jeton al")+'</button>'),
    R_(tr("Mağaza"),tr("Çerçeve, kapak, isim efekti, giriş efekti, oda temaları"),'<button class="b3" data-go="store">'+tr("Aç")+'</button>'),
-   R_(tr("Reklamsız Doredor"),premium?tr("Aktif — teşekkürler!"):tr("Tek seferlik 400 TL"),premium?'<span class="bs ok">✓ '+tr("Aktif")+'</span>':'<button class="bt" style="padding:8px 14px" data-premium>'+tr("Satın al")+'</button>'),
+   R_(tr("VIP üyelik"),vipT(S.uid)?"VIP "+tr(VIPN[vipT(S.uid)])+" · "+vipEnd()+" "+tr("tarihine kadar"):premium?tr("Reklamsız Doredor")+" · "+tr("Aktif"):tr("Reklamsız dinleme, boost hakları, büyük odalar, indirim"),'<button class="bt" style="padding:8px 14px" data-go="shop">'+tr(vipT(S.uid)?"Yönet":"İncele")+'</button>'),
    R_(tr("Aktif boostlar"),mine.length?mine.map(t=>esc(t.title)+" · "+left(BOOST.get(t.id))+" "+tr("kaldı")).join("<br>"):tr("Şu an aktif boostun yok."),'<button class="b3" data-go="me">'+tr("Boost'la")+'</button>'),
    (NB&&NB.adStatus)?(()=>{let st="";try{st=NB.adStatus()}catch(e){}return R_(tr("Reklam durumu"),esc(premium?tr("Premium: reklam gösterilmiyor"):st||"—"))})():""]},
   {id:"notif",g:"Uygulama",icn:"bell",t:"Bildirimler",d:"Anlık bildirimler, duraklat",rows:()=>[
@@ -1682,7 +1736,7 @@ function renderSettings(k){ if(S&&remote&&!UPH_OK)loadPhone();
  h+='<p class="mu" style="text-align:center;font-size:12px;margin:18px 0">Doredor · '+APPV+' · '+new Date().getFullYear()+'</p>';
  main.innerHTML=h;
 }
-let STQ="",SLEEP={v:"0",at:0,t:0};const T_OPEN=Date.now(),APPV="v88";
+let STQ="",SLEEP={v:"0",at:0,t:0};const T_OPEN=Date.now(),APPV="v89";
 const ACC={teal:["#3ddbc8","Turkuaz"],violet:["#8b6bff","Mor"],pink:["#ff5fae","Pembe"],gold:["#f2c14e","Altın"],blue:["#4f9dff","Mavi"],lime:["#9ee35a","Yeşil"],coral:["#ff7a59","Mercan"]};
 function applyAcc(){const c=(ACC[PREF.acc]||ACC.teal)[0],r=document.documentElement.style;if(!PREF.acc||PREF.acc==="teal"){["--ac","--ach","--acs","--acb","--duo"].forEach(v=>r.removeProperty(v));return}const h=c.replace("#",""),n=parseInt(h,16),R=n>>16,G=n>>8&255,B=n&255;r.setProperty("--ac",c);r.setProperty("--ach",c);r.setProperty("--acs","rgba("+R+","+G+","+B+",.14)");r.setProperty("--acb","rgba("+R+","+G+","+B+",.32)");r.setProperty("--duo","rgba("+R+","+G+","+B+",.3)")}
 applyAcc();
@@ -2241,7 +2295,7 @@ const POP_PERKS=[[10,"🌟","Profilde popülerlik vitrini"],[25,"🔥","Ana sayf
 async function lvLoad(ids,force){ids=[...new Set(ids)].filter(i=>i&&UUID.test(i)&&(force||!LV.has(i)));if(!ids.length||!remote)return;
  try{const r=await api("/rest/v1/doredor_user_stats?select=user_id,xp,pop&user_id=in.("+ids.slice(0,150).join(",")+")")||[];ids.forEach(i=>LV.set(i,{xp:0,pop:0}));r.forEach(x=>LV.set(x.user_id,{xp:+x.xp,pop:+x.pop}))}catch(e){}}
 let CHAMP_T=0;async function champLoad(){if(!remote||Date.now()-CHAMP_T<600000)return;CHAMP_T=Date.now();try{const r=await api("/rest/v1/rpc/doredor_week_champs",json("POST",{}))||[];CHAMP.clear();r.forEach(x=>{if(x.user_id)CHAMP.set(x.user_id,tr(x.kind==="pop"?"Geçen haftanın en popüleri":"Geçen haftanın en cömerdi"))})}catch(e){}}
-const myLv=()=>S?lvOf((LV.get(S.uid)||{}).xp):1,lvDisc=()=>{const l=myLv();return l>=40?10:l>=25?5:0};
+const myLv=()=>S?lvOf((LV.get(S.uid)||{}).xp):1,lvDisc=()=>{const l=myLv();return Math.max(l>=40?10:l>=25?5:0,S?VIPD[vipT(S.uid)]:0)};
 /* Profil: seviye kartı */
 function lvRing(v,L,cls,lab,col){const p=L>=50?100:Math.max(0,Math.min(100,Math.round((v-lvReq(L))/(lvReq(L+1)-lvReq(L))*100))),c=163.4;
  return'<span class="lvr"><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="26" class="lvr0"/><circle cx="32" cy="32" r="26" class="lvr1" style="stroke:'+col+';stroke-dasharray:'+c+';stroke-dashoffset:'+(c*(1-p/100)).toFixed(1)+'"/></svg><b>'+cls+'</b></span><span class="lvrt"><b>'+tr(lab)+'</b><small>%'+p+'</small></span>'}
@@ -2313,7 +2367,7 @@ function uN(id,name){const st=(id&&STY.get(id))||{},p=id&&P.get(id);let b="";con
  else if(0){const t=p&&p.created_at?Date.parse(p.created_at):0;if(t){const mo=Math.max(1,Math.floor((Date.now()-t)/2629800000)),y=mo>=12;b='<i class="ubd" title="'+esc(y?Math.floor(mo/12)+" "+tr("yıllık üye"):mo+" "+tr("aylık üye"))+'">'+(y?Math.floor(mo/12)+tr("y"):mo+tr("a"))+'</i>'}}
  else if(0)b='<i class="ubd ej '+st.badge+'">'+BADGE[st.badge]+'</i>';
  const n=String(name||(p&&p.username)||"?").replace(/^@/,"");
- return'<span class="nm'+(st.name?" "+st.name:"")+(st.font?" "+st.font:"")+'" data-nt="@'+esc(n)+'">@'+esc(n)+'</span>'+b+lvChip(id)+champChip(id)}
+ return'<span class="nm'+(st.name?" "+st.name:"")+(st.font?" "+st.font:"")+'" data-nt="@'+esc(n)+'">@'+esc(n)+'</span>'+b+vfyTick(id)+lvChip(id)+champChip(id)}
 async function loadEco(){if(!remote||!S||!ECO_OK)return;
  try{const now=new Date().toISOString(),[w,su,inv]=await Promise.all([api("/rest/v1/doredor_wallets?select=coins,received&user_id=eq."+S.uid,{},true),api("/rest/v1/doredor_subs?select=plan,ends_at,boost_credits&user_id=eq."+S.uid+"&ends_at=gt."+now+"&order=ends_at.desc",{},true),api("/rest/v1/doredor_inventory?select=item_id,equipped&user_id=eq."+S.uid,{},true)]);
   WAL=(w&&w[0])||{coins:0,received:0};SUBS=su||[];INV=new Map((inv||[]).map(x=>[x.item_id,x.equipped]));if(SUBS.some(x=>x.plan==="premium"))premium=true;setTimeout(dailyClaim,1500);
@@ -2334,6 +2388,7 @@ async function renderShop(k){
  const C=id=>CAT.find(c=>c.id===id)||{},tl=(n,id)=>(PLAY()&&PLAYP[id])||nf(n)+" TL",buy=(id,l)=>'<button class="bt" data-buy="'+id+'">'+tr(l||"Satın al")+'</button>';
  let h='<div class="hx"><h2 class="sh" style="margin-top:4px">'+tr("Mağaza")+'</h2>'+(S?coinChip():'')+'</div>'+storeSeg("pack");
  h+='<h3 class="sh2">'+ic("coin")+tr("Jeton")+'</h3><p class="mu sm">'+tr("Jetonla odalarda ve şarkıların altında bağış yapabilir, mağazadan süs alabilirsin.")+'</p><div class="pk4">'+CAT.filter(c=>c.kind==="coins").map((c,i)=>'<div class="pkc'+(i===2?" hot":"")+'">'+(i===2?'<span class="pkt">'+tr("En çok tercih edilen")+'</span>':'')+'<span class="pkn">'+ic("coin")+(+c.coins).toLocaleString(LANG==="en"?"en-US":"tr-TR")+'</span><small>'+tr("jeton")+'</small><b>'+tl(c.price_try,c.id)+'</b>'+buy(c.id,"Al")+'</div>').join("")+'</div>';
+ h+=vipShop();
  const pr=C("premium"),on=SUBS.some(x=>x.plan==="premium");
  const cb=(id,l)=>'<button class="bt" data-cbuy="'+id+'">'+cpl(id)+' · '+tr(l)+'</button>';
  h+='<h3 class="sh2">'+ic("crown")+'Premium</h3><div class="pkw'+(on?" on":"")+'"><div><b>Doredor Premium · '+cpl("premium")+' '+tr("jeton")+' / 30 '+tr("gün")+'</b><ul><li>'+tr("Reklamsız Doredor")+'</li><li>'+tr("Her ay 3 boost hakkı: şarkını ya da odanı 24 saat öne çıkar")+'</li><li>'+tr("Süre bitince otomatik çekim yok, istersen uzatırsın")+'</li></ul>'+(on?'<p class="okl">'+ic("check")+tr("Aktif")+' · '+subEnd("premium")+' '+tr("tarihine kadar")+' · '+credits()+' '+tr("boost hakkı kaldı")+'</p>':'')+'</div>'+cb("premium",on?"Uzat":"Premium al")+'</div>';
@@ -2779,6 +2834,130 @@ function karClose(){const d=$("#rkar");if(d)d.remove();KAR=null}
 function karTick(){if(!KAR)return;const d=$("#rkar");if(!d)return;const t=KAR.t;let i=0;if(queue[cur]===t.id&&isFinite(m.duration)&&m.duration>0){const a=m.duration*.08,b=m.duration*.95;i=Math.floor(Math.max(0,Math.min(.9999,(m.currentTime-a)/(b-a)))*KAR.L.length)}
  if(i!==KAR.last){KAR.last=i;$$(".rkl p",d).forEach((p,j)=>{p.className=j<i?"done":j===i?"on":""});const on=$('.rkl p[data-kl="'+i+'"]',d);if(on)on.scrollIntoView({block:"center",behavior:PREF.reduce?"auto":"smooth"})}}
 m.addEventListener("timeupdate",karTick);
+/* ---------- VIP üyelik, onaylı hesap ve iki adımlı doğrulama ----------
+   VIP: 30 günlük jeton paketi (sunucu: doredor_buy_vip). Ayrıcalıklar sunucuda uygulanır:
+   reklamsız + boost hakkı (premium kaydı), büyük oda (room6/room10), günlük ödül bonusu, mağaza indirimi.
+   Onay: kullanıcı başvurur (doredor_verify_apply), yönetici onaylar (doredor_verify_decide).
+   2FA: Supabase TOTP. Doğrulama açık hesaplarda jeton harcamak için aal2 oturumu gerekir (doredor_spend). */
+const VIPN=["","Gümüş","Altın","Elmas"],VIPP=[0,1200,2200,3900],VIPD=[0,5,10,15],VIPB=[0,10,25,50],VIPC=[0,3,5,8];
+const vipT=id=>{const p=id&&P.get(id);return p&&p.vip_tier>0&&p.vip_until&&Date.parse(p.vip_until)>Date.now()?+p.vip_tier:0};
+const vipEnd=()=>me&&me.vip_until?new Date(me.vip_until).toLocaleDateString(LANG==="en"?"en-GB":"tr-TR",{day:"numeric",month:"long"}):"";
+const vipChip=id=>{const t=vipT(id);return t?'<span class="vipc v'+t+'">'+ic("crown")+'VIP '+tr(VIPN[t])+'</span>':""};
+const vfyTick=id=>{const p=id&&P.get(id);return p&&p.verified?'<i class="vfy" title="'+tr("Onaylı hesap")+'" role="img" aria-label="'+tr("Onaylı hesap")+'"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.6l2.5 1.8 3.1-.1 1 2.9 2.5 1.8-1 2.9 1 3-2.5 1.8-1 2.9-3.1-.1L12 22.4l-2.5-1.8-3.1.1-1-2.9-2.5-1.8 1-3-1-2.9 2.5-1.8 1-2.9 3.1.1z" fill="currentColor"/><path d="M7.6 12.2l3 3 5.9-6" fill="none" stroke="#fff" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/></svg></i>':""};
+const vipPerks=n=>[tr("Reklamsız Doredor"),tr("Her ay")+" "+VIPC[n]+" "+tr("boost hakkı"),n===3?tr("10 kişilik sesli odalar"):n===2?tr("6 kişilik sesli odalar"):"",tr("Günlük ödüle")+" +"+VIPB[n]+" "+tr("jeton"),tr("Mağazada")+" %"+VIPD[n]+" "+tr("indirim"),tr("Profilinde")+" VIP "+tr(VIPN[n])+" "+tr("etiketi")].filter(Boolean);
+function vipShop(){const t=S?vipT(S.uid):0,loc=LANG==="en"?"en-US":"tr-TR";
+ return'<h3 class="sh2">'+ic("crown")+tr("VIP üyelik")+'</h3><p class="mu sm">'+tr("30 günlük paketler. Otomatik yenileme yok; süren bitince istersen uzatırsın. Yükseltirsen kalan süren yeni pakete oranlanarak eklenir.")+'</p>'
+  +(t?'<p class="okl">'+ic("check")+'VIP '+tr(VIPN[t])+' · '+vipEnd()+' '+tr("tarihine kadar")+'</p>':'')
+  +'<div class="vipg">'+[1,2,3].map(n=>'<div class="vipk v'+n+(t===n?" on":"")+'">'+(n===2?'<span class="pkt">'+tr("En popüler")+'</span>':'')
+   +'<span class="vipn">'+ic("crown")+'VIP '+tr(VIPN[n])+'</span><b class="vipp">'+ic("coin")+VIPP[n].toLocaleString(loc)+' <small>/ 30 '+tr("gün")+'</small></b><ul>'+vipPerks(n).map(x=>'<li>'+ic("check")+'<span>'+x+'</span></li>').join("")+'</ul>'
+   +(t>n?'<small class="mu">'+tr("Daha üst paketin aktif")+'</small>':'<button class="bt" data-vbuy="'+n+'">'+tr(t===n?"Uzat":t?"Yükselt":"Katıl")+'</button>')+'</div>').join("")+'</div>'
+  +'<p class="mu sm">'+tr("Seviye indirimin varsa ikisinden yüksek olan geçerli olur.")+'</p>'}
+async function buyVip(n){if(!S)return openAuth();if(!me)return go("me");const pr=VIPP[n],t=vipT(S.uid);if(!pr)return;
+ if(t>n)return toast(tr("Daha düşük bir pakete geçemezsin; mevcut paketini uzatabilirsin."));
+ if(coins()<pr){toast(tr("Yetersiz jeton."));const c=$(".pk4");if(c)c.scrollIntoView({behavior:"smooth",block:"center"});return}
+ if(!await ask("VIP "+tr(VIPN[n])+" (30 "+tr("gün")+") — "+pr.toLocaleString(LANG==="en"?"en-US":"tr-TR")+" "+tr("jeton harcansın mı?")))return;
+ try{const r=await api("/rest/v1/rpc/doredor_buy_vip",json("POST",{p_tier:n}),true);if(WAL)WAL.coins=+r.coins;SUBS=[];await Promise.all([loadMe(),loadEco()]);if(r.tier>=2)await growRooms();
+  toast("VIP "+tr(VIPN[r.tier])+" "+tr("aktif! Ayrıcalıkların hemen açıldı.")+" 👑");render()}
+ catch(e){toast(e.message)}}
+
+/* --- Ayarlar: güvenlik verileri --- */
+let MFA=null,VREQ=null,ADM=false,VQN=0,SECL=null;
+const jwtC=t=>{try{return JSON.parse(decodeURIComponent(escape(atob(String(t).split(".")[1].replace(/-/g,"+").replace(/_/g,"/")))))}catch(e){return{}}};
+async function mfaLoad(){if(!S)return;try{const u=await api("/auth/v1/user",{},true),F=((u&&u.factors)||[]).filter(f=>f.factor_type==="totp"),v=F.find(f=>f.status==="verified");
+ MFA={on:!!v,id:v?v.id:null,un:F.filter(f=>f.status!=="verified").map(f=>f.id)}}catch(e){MFA={on:false,id:null,un:[],err:1}}}
+async function secLoad(){if(!S)return;const u=S.uid;SECL=u;
+ await Promise.all([mfaLoad(),
+  api("/rest/v1/doredor_verify_requests?select=status,admin_note,decided_at&user_id=eq."+u+"&order=created_at.desc&limit=1",{},true).then(r=>{VREQ=(r&&r[0])||null}).catch(()=>{VREQ=null}),
+  api("/rest/v1/rpc/doredor_is_admin",json("POST",{}),true).then(async a=>{ADM=a===true;if(ADM)try{VQN=((await api("/rest/v1/rpc/doredor_verify_queue",json("POST",{}),true))||[]).length}catch(e){}}).catch(()=>{ADM=false})]);
+ if(S&&S.uid===u&&view==="settings")render()}
+function mfaRow(R_){const on=MFA&&MFA.on;
+ return R_(tr("İki adımlı doğrulama"),!MFA?tr("Yükleniyor…"):on?tr("Açık · giriş yaparken ve jeton harcarken doğrulama uygulamandaki kod istenir"):tr("Kapalı · hesabını şifrenin yanında telefonundaki kodla da koru"),MFA&&!MFA.err?'<button class="'+(on?"b3":"bt")+'" style="padding:8px 14px" data-mfa="'+(on?"off":"on")+'">'+tr(on?"Devre dışı bırak":"Etkinleştir")+'</button>':'')}
+function vfyRow(R_){const v=me&&me.verified,st=VREQ&&VREQ.status;
+ if(!me)return"";
+ if(v)return R_(tr("Onaylı hesap")+" "+vfyTick(S.uid),tr("Hesabın onaylı. Adının yanında onay işareti görünür."),"");
+ if(st==="pending")return R_(tr("Onaylı hesap"),tr("Başvurun inceleniyor. Sonuç bildirim olarak gelecek."),'<span class="bs">'+tr("Bekliyor")+'</span>');
+ const rej=st==="rejected";
+ return R_(tr("Onaylı hesap"),rej?tr("Son başvurun reddedildi")+(VREQ.admin_note?": "+esc(VREQ.admin_note):"")+". "+tr("30 gün sonra yeniden başvurabilirsin."):tr("Sanatçılar ve içerik üreticileri için adının yanında onay işareti"),'<button class="b3" data-vfy>'+tr(rej?"Yeniden başvur":"Başvur")+'</button>')}
+
+/* --- 2FA penceresi: kod girilip doğrulanana kadar açık kalır --- */
+function mfaDlg(){let d=$("#mfa");if(d)return d;
+ document.body.insertAdjacentHTML("beforeend",'<dialog id="mfa" class="gl"><form id="mfaf" class="rpf" novalidate><div class="uh"><div><h2 id="mfat"></h2><small class="mu" id="mfas"></small></div><button type="button" class="ib" data-mfax aria-label="'+tr("Kapat")+'">'+ic("x")+'</button></div><div id="mfab"></div><input class="in mfi" name="c" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="••••••" aria-label="'+tr("6 haneli kod")+'"><p class="mfe" id="mfae" role="alert" hidden></p><button class="bt mfgo">'+tr("Doğrula")+'</button></form></dialog>');
+ d=$("#mfa");d.addEventListener("click",e=>{if(e.target.closest("[data-mfax]"))closeD(d);const cp=e.target.closest("[data-mfcp]");if(cp){try{navigator.clipboard.writeText(cp.dataset.mfcp);toast(tr("Anahtar kopyalandı."))}catch(err){}}});
+ d.addEventListener("close",()=>{if(d._r){const r=d._r;d._r=null;r(false)}});
+ $(".mfi",d).addEventListener("input",e=>{e.target.value=e.target.value.replace(/\D/g,"").slice(0,6);$("#mfae").hidden=true;if(e.target.value.length===6)$("#mfaf").requestSubmit()});
+ $("#mfaf").addEventListener("submit",async e=>{e.preventDefault();const c=$(".mfi",d).value;if(!/^\d{6}$/.test(c)){$("#mfae").textContent=tr("6 haneli kodu yaz.");$("#mfae").hidden=false;return}
+  const b=$(".mfgo",d);if(b.disabled)return;b.disabled=true;
+  try{await d._fn(c);const r=d._r;d._r=null;closeD(d);r&&r(true)}
+  catch(err){$("#mfae").textContent=/invalid|geçersiz|expired/i.test(err.message)?tr("Kod yanlış ya da süresi doldu. Uygulamadaki güncel kodu yaz."):err.message;$("#mfae").hidden=false;$(".mfi",d).value="";$(".mfi",d).focus()}
+  finally{b.disabled=false}});
+ return d}
+function mfaAsk(t,sub,body,fn){const d=mfaDlg();if(d._r){const r=d._r;d._r=null;r(false)}
+ $("#mfat").textContent=t;$("#mfas").textContent=sub||"";$("#mfab").innerHTML=body||"";$(".mfi",d).value="";$("#mfae").hidden=true;d._fn=fn;
+ return new Promise(res=>{d._r=res;openD(d);setTimeout(()=>{try{$(".mfi",d).focus()}catch(e){}},80)})}
+async function mfaVerify(fid,code){const c=await api("/auth/v1/factors/"+fid+"/challenge",json("POST",{}),true);
+ const j=await api("/auth/v1/factors/"+fid+"/verify",json("POST",{challenge_id:c.id,code}),true);
+ if(j&&j.access_token)setSess({...j,user:j.user||{id:S.uid,email:S.email}});return true}
+async function mfaOn(){if(!S)return openAuth();
+ try{await mfaLoad();if(MFA.on)return render();for(const id of MFA.un||[])try{await api("/auth/v1/factors/"+id,{method:"DELETE"},true)}catch(e){}
+  const f=await api("/auth/v1/factors",json("POST",{factor_type:"totp",friendly_name:"Doredor "+Date.now().toString(36),issuer:"Doredor"}),true),T=f.totp||{};
+  const body='<ol class="mfo"><li>'+tr("Telefonuna bir doğrulama uygulaması kur: Google Authenticator, Microsoft Authenticator ya da 2FAS.")+'</li><li>'+tr("Aşağıdaki düğmeyle uygulamaya ekle; olmazsa anahtarı kopyalayıp uygulamaya elle gir. Başka bir cihazdan QR kodu da tarayabilirsin.")+'</li><li>'+tr("Uygulamanın gösterdiği 6 haneli kodu yaz.")+'</li></ol>'
+   +(T.uri?'<a class="bt mfl" href="'+esc(T.uri)+'">'+ic("shield")+tr("Doğrulama uygulamasına ekle")+'</a>':'')
+   +'<div class="mfk"><code>'+esc(String(T.secret||"").replace(/(.{4})/g,"$1 ").trim())+'</code><button type="button" class="b3" data-mfcp="'+esc(T.secret||"")+'">'+tr("Kopyala")+'</button></div>'
+   +(T.qr_code?'<details class="mfqd"><summary>'+tr("QR kodu göster")+'</summary><div class="mfq"><img alt="QR" src="'+esc(T.qr_code)+'"></div></details>':'');
+  const ok=await mfaAsk(tr("İki adımlı doğrulamayı aç"),tr("Hesabın şifre çalınsa bile güvende kalır"),body,c=>mfaVerify(f.id,c));
+  if(!ok){try{await api("/auth/v1/factors/"+f.id,{method:"DELETE"},true)}catch(e){}return}
+  MFA={on:true,id:f.id,un:[]};toast(tr("İki adımlı doğrulama açıldı. Bundan sonra girişte kod istenecek."));render()}
+ catch(e){toast(e.message)}}
+async function mfaOff(){if(!S||!MFA||!MFA.id)return;
+ if(!await ask(tr("İki adımlı doğrulama kapatılsın mı?")+" "+tr("Hesabın yalnızca şifrenle korunur."),{kind:"danger",yes:"Devre dışı bırak"}))return;
+ const ok=await mfaAsk(tr("Kapatmak için onayla"),tr("Doğrulama uygulamandaki 6 haneli kodu yaz"),"",async c=>{await mfaVerify(MFA.id,c);await api("/auth/v1/factors/"+MFA.id,{method:"DELETE"},true)});
+ if(ok){MFA={on:false,id:null,un:[]};toast(tr("İki adımlı doğrulama kapatıldı."));render()}}
+let MFAG=null;
+function mfaGate(){if(MFAG)return MFAG;MFAG=(async()=>{try{if(!S||!remote)return true;if(jwtC(S.access_token).aal==="aal2")return true;
+ await mfaLoad();if(!MFA||!MFA.on||!S)return true;
+ const ok=await mfaAsk(tr("İki adımlı doğrulama"),tr("Doğrulama uygulamandaki 6 haneli kodu yaz"),'<p class="mu sm">'+tr("Uygulamaya erişemiyorsan iletisim sayfasından bize yaz.")+'</p>',c=>mfaVerify(MFA.id,c));
+ if(!ok){await Auth.out();me=null;render();toast(tr("Kod girilmediği için oturum kapatıldı."))}return ok}finally{MFAG=null}})();return MFAG}
+function mfaBoot(){if(!S||!remote)return;if(jwtC(S.access_token).aal==="aal2")return;const k="dr_mfa_chk_"+S.uid;
+ try{if(Date.now()-(+localStorage.getItem(k)||0)<6*36e5)return;localStorage.setItem(k,Date.now())}catch(e){}mfaGate()}
+
+/* --- Onay başvurusu --- */
+async function vfyApply(){if(!S)return openAuth();if(!me)return go("me");let d=$("#vfd");
+ if(!d){document.body.insertAdjacentHTML("beforeend",'<dialog id="vfd" class="gl"><form id="vfdf" class="rpf"><div class="uh"><div><h2>'+tr("Onaylı hesap başvurusu")+'</h2><small class="mu">'+tr("Gerçek sanatçı ve üreticileri taklitçilerden ayırır")+'</small></div><button type="button" class="ib" data-vfdx aria-label="'+tr("Kapat")+'">'+ic("x")+'</button></div>'
+  +'<label class="vfl">'+tr("Hesap türü")+'<select class="se" name="k"><option value="artist">'+tr("Sanatçı / müzisyen")+'</option><option value="creator">'+tr("İçerik üreticisi")+'</option><option value="public">'+tr("Tanınmış kişi / kurum")+'</option></select></label>'
+  +'<label class="vfl">'+tr("Bağlantılar")+'<textarea name="l" rows="3" maxlength="400" placeholder="'+tr("Spotify, YouTube, Instagram, TikTok… başka yerlerdeki hesapların")+'"></textarea></label>'
+  +'<label class="vfl">'+tr("Kısaca kendini tanıt (isteğe bağlı)")+'<textarea name="n" rows="2" maxlength="400"></textarea></label>'
+  +'<ul class="mfo vfr"><li>'+tr("Profil fotoğrafı ve en az bir şarkı gerekir")+'</li><li>'+tr("Hesabın en az 7 günlük olmalı")+'</li><li>'+tr("Onay ücretsizdir, satın alınamaz")+'</li></ul>'
+  +'<button class="bt">'+tr("Başvuruyu gönder")+'</button></form></dialog>');
+  d=$("#vfd");d.addEventListener("click",e=>{if(e.target.closest("[data-vfdx]"))closeD(d)});
+  $("#vfdf").addEventListener("submit",async e=>{e.preventDefault();const f=e.target,b=$("button.bt",f);b.disabled=true;
+   try{await api("/rest/v1/rpc/doredor_verify_apply",json("POST",{p_kind:f.elements.k.value,p_links:f.elements.l.value,p_note:f.elements.n.value}),true);closeD(d);f.reset();VREQ={status:"pending"};toast(tr("Başvurun alındı. Genelde birkaç gün içinde incelenir."));if(view==="settings")render()}
+   catch(err){toast(err.message)}finally{b.disabled=false}})}
+ openD(d)}
+
+/* --- Yönetici: onay başvuruları --- */
+const VQK={artist:"Sanatçı / müzisyen",creator:"İçerik üreticisi",public:"Tanınmış kişi / kurum"};
+async function renderVQ(k){if(!S)return go("home");ldg();let L;
+ try{L=await api("/rest/v1/rpc/doredor_verify_queue",json("POST",{}),true)||[]}catch(e){if(k!==rv)return;main.innerHTML='<div class="em">'+ic("shield")+'<h2>'+tr("Erişim yok")+'</h2><p>'+esc(e.message)+'</p></div>';return}
+ if(k!==rv)return;VQN=L.length;L.forEach(x=>{if(!P.get(x.user_id))P.set(x.user_id,{user_id:x.user_id,username:x.username,avatar_url:x.avatar_url})});
+ let h='<div class="vqh"><button class="ib" data-go="settings" data-th="account" aria-label="'+tr("Geri")+'">'+ic("back")+'</button><h2 class="sh">'+tr("Onay başvuruları")+'</h2></div>';
+ h+=L.length?L.map(x=>'<div class="vqc" data-vqi="'+esc(x.id)+'"><button class="vqu" data-vqu="'+esc(x.user_id)+'">'+av(P.get(x.user_id),44,x.user_id)+'<span><b>@'+esc(x.username)+'</b><small>'+tr(VQK[x.kind]||x.kind)+' · '+x.tracks+' '+tr("şarkı")+' · '+nf(x.followers)+' '+tr("takipçi")+'</small></span></button>'
+  +(x.links?'<p class="vql">'+esc(x.links)+'</p>':'')+(x.note?'<p class="mu sm">'+esc(x.note)+'</p>':'')
+  +'<div class="vqb"><button class="bt" data-vqok="'+esc(x.id)+'">'+ic("check")+tr("Onayla")+'</button><button class="b3" data-vqno="'+esc(x.id)+'">'+tr("Reddet")+'</button></div></div>').join("")
+  :'<div class="em">'+ic("check")+'<h2>'+tr("Bekleyen başvuru yok")+'</h2><p>'+tr("Yeni başvurular burada görünür.")+'</p></div>';
+ main.innerHTML=h}
+async function vqDecide(id,ok,btn){let note="";
+ if(!ok){note=await ask(tr("Reddetme nedeni (kullanıcıya gösterilir)"),{input:true,cap:true,placeholder:tr("ör. Bağlantılar doğrulanamadı"),yes:"Reddet",kind:"danger"});if(note===null||note===false)return}
+ btn.disabled=true;try{await api("/rest/v1/rpc/doredor_verify_decide",json("POST",{p_id:id,p_ok:ok,p_note:note||null}),true);const c=btn.closest(".vqc");if(c)c.remove();VQN=Math.max(0,VQN-1);toast(tr(ok?"Hesap onaylandı.":"Başvuru reddedildi."));if(!$(".vqc"))render()}
+ catch(e){btn.disabled=false;toast(e.message)}}
+main.addEventListener("click",e=>{
+ const vb=e.target.closest("[data-vbuy]");if(vb)return buyVip(+vb.dataset.vbuy);
+ const mf=e.target.closest("[data-mfa]");if(mf)return mf.dataset.mfa==="on"?mfaOn():mfaOff();
+ if(e.target.closest("[data-vfy]"))return vfyApply();
+ const qo=e.target.closest("[data-vqok]");if(qo)return vqDecide(qo.dataset.vqok,true,qo);
+ const qn=e.target.closest("[data-vqno]");if(qn)return vqDecide(qn.dataset.vqno,false,qn);
+ const qu=e.target.closest("[data-vqu]");if(qu)return go("user",{pid:qu.dataset.vqu})});
+if(EN)Object.assign(EN,{"Gümüş":"Silver","Altın":"Gold","Elmas":"Diamond","VIP üyelik":"VIP membership","30 günlük paketler. Otomatik yenileme yok; süren bitince istersen uzatırsın. Yükseltirsen kalan süren yeni pakete oranlanarak eklenir.":"30-day packages. No auto-renewal; extend when it ends if you like. When you upgrade, your remaining time is converted proportionally to the new package.","En popüler":"Most popular","Daha üst paketin aktif":"A higher package is active","Katıl":"Join","Yükselt":"Upgrade","Uzat":"Extend","Seviye indirimin varsa ikisinden yüksek olan geçerli olur.":"If you also have a level discount, the higher one applies.","Her ay":"Every month","boost hakkı":"boost credits","10 kişilik sesli odalar":"10-person voice rooms","6 kişilik sesli odalar":"6-person voice rooms","Günlük ödüle":"Daily reward","Mağazada":"Store","indirim":"discount","Profilinde":"On your profile:","etiketi":"label","Daha düşük bir pakete geçemezsin; mevcut paketini uzatabilirsin.":"You can't switch to a lower package; you can extend your current one.","aktif! Ayrıcalıkların hemen açıldı.":"is active! Your perks are unlocked.","VIP bonusu dahil":"VIP bonus included","Reklamsız dinleme, boost hakları, büyük odalar, indirim":"Ad-free listening, boosts, bigger rooms, discounts","Yönet":"Manage","İncele":"View","Güvenlik ve onay":"Security and verification","Onay başvuruları":"Verification requests","bekleyen başvuru":"pending requests","İki adımlı doğrulama":"Two-step verification","Açık · giriş yaparken ve jeton harcarken doğrulama uygulamandaki kod istenir":"On · a code from your authenticator app is required to sign in and spend coins","Kapalı · hesabını şifrenin yanında telefonundaki kodla da koru":"Off · protect your account with a code from your phone as well as your password","Etkinleştir":"Turn on","Devre dışı bırak":"Turn off","Onaylı hesap":"Verified account","Hesabın onaylı. Adının yanında onay işareti görünür.":"Your account is verified. A checkmark appears next to your name.","Başvurun inceleniyor. Sonuç bildirim olarak gelecek.":"Your request is under review. You'll get a notification.","Bekliyor":"Pending","Son başvurun reddedildi":"Your last request was declined","30 gün sonra yeniden başvurabilirsin.":"You can apply again after 30 days.","Sanatçılar ve içerik üreticileri için adının yanında onay işareti":"A checkmark next to your name for artists and creators","Yeniden başvur":"Apply again","Başvur":"Apply","6 haneli kod":"6-digit code","Doğrula":"Verify","Anahtar kopyalandı.":"Key copied.","6 haneli kodu yaz.":"Enter the 6-digit code.","Kod yanlış ya da süresi doldu. Uygulamadaki güncel kodu yaz.":"Wrong or expired code. Enter the current code from the app.","Telefonuna bir doğrulama uygulaması kur: Google Authenticator, Microsoft Authenticator ya da 2FAS.":"Install an authenticator app on your phone: Google Authenticator, Microsoft Authenticator or 2FAS.","Aşağıdaki düğmeyle uygulamaya ekle; olmazsa anahtarı kopyalayıp uygulamaya elle gir. Başka bir cihazdan QR kodu da tarayabilirsin.":"Add it with the button below; if that doesn't work, copy the key and enter it in the app. You can also scan the QR code from another device.","Uygulamanın gösterdiği 6 haneli kodu yaz.":"Enter the 6-digit code the app shows.","Doğrulama uygulamasına ekle":"Add to authenticator app","Kopyala":"Copy","QR kodu göster":"Show QR code","İki adımlı doğrulamayı aç":"Turn on two-step verification","Hesabın şifre çalınsa bile güvende kalır":"Your account stays safe even if your password is stolen","İki adımlı doğrulama açıldı. Bundan sonra girişte kod istenecek.":"Two-step verification is on. A code will be required at sign-in.","İki adımlı doğrulama kapatılsın mı?":"Turn off two-step verification?","Hesabın yalnızca şifrenle korunur.":"Your account will be protected by your password only.","Kapatmak için onayla":"Confirm to turn off","Doğrulama uygulamandaki 6 haneli kodu yaz":"Enter the 6-digit code from your authenticator app","İki adımlı doğrulama kapatıldı.":"Two-step verification is off.","Uygulamaya erişemiyorsan iletisim sayfasından bize yaz.":"If you can't access the app, contact us from the contact page.","Kod girilmediği için oturum kapatıldı.":"Signed out because no code was entered.","Giriş tamamlanmadı.":"Sign-in was not completed.","Onaylı hesap başvurusu":"Verification request","Gerçek sanatçı ve üreticileri taklitçilerden ayırır":"Sets real artists and creators apart from impersonators","Hesap türü":"Account type","Sanatçı / müzisyen":"Artist / musician","İçerik üreticisi":"Content creator","Tanınmış kişi / kurum":"Public figure / organization","Bağlantılar":"Links","Spotify, YouTube, Instagram, TikTok… başka yerlerdeki hesapların":"Spotify, YouTube, Instagram, TikTok… your accounts elsewhere","Kısaca kendini tanıt (isteğe bağlı)":"Briefly introduce yourself (optional)","Profil fotoğrafı ve en az bir şarkı gerekir":"A profile photo and at least one song are required","Hesabın en az 7 günlük olmalı":"Your account must be at least 7 days old","Onay ücretsizdir, satın alınamaz":"Verification is free and can't be bought","Başvuruyu gönder":"Send request","Başvurun alındı. Genelde birkaç gün içinde incelenir.":"Request received. It's usually reviewed within a few days.","Erişim yok":"No access","Onayla":"Approve","Reddet":"Decline","Bekleyen başvuru yok":"No pending requests","Yeni başvurular burada görünür.":"New requests appear here.","Reddetme nedeni (kullanıcıya gösterilir)":"Reason for declining (shown to the user)","ör. Bağlantılar doğrulanamadı":"e.g. Links couldn't be verified","Hesap onaylandı.":"Account verified.","Başvuru reddedildi.":"Request declined.","Hesabın onaylandı ✓":"Your account is verified ✓","E-posta, şifre, iki adımlı doğrulama, onay":"Email, password, two-step verification, verification"});
+
 /* ---------- Hızlı görünüm penceresi: profil ve oda süslerini anında önizle, al, tak ---------- */
 const QSM={profile:[["frame","Çerçeve"],["cover","Kapak"],["name","İsim efekti"],["font","Yazı"],["msg","Mesaj rengi"],["ring","Konuşma"],["entry","Giriş"]],room:[["layout","Düzen"],["room","Tema"],["rname","İsim efekti"],["rfont","İsim yazısı"]]};
 const QS={mode:"profile",cat:"frame",sel:null};
@@ -2854,7 +3033,7 @@ async function dailyClaim(){if(!remote||!S||!ECO_OK||!me)return;let d="";try{d=n
 function showDaily(r){const d=$("#dly");if(!d)return;const s=+r.streak||1,pos=(s-1)%7;
  $("#dlyt").textContent=s>1?s+". "+tr("gün serisi!"):tr("Günlük ödülün hazır!");
  $("#dlyd").innerHTML=DAILY.map((v,i)=>'<span class="dd'+(i<pos?" ok":i===pos?" now":"")+'"><i>'+(i<pos?"✓":i===6?"🎁":"🪙")+'</i><b>'+v+'</b><small>'+tr("Gün")+" "+(i+1)+'</small></span>').join("");
- $("#dlyr").textContent="+"+r.reward+" "+tr("jeton");
+ $("#dlyr").textContent="+"+r.reward+" "+tr("jeton")+(r.vip?" · "+tr("VIP bonusu dahil")+" (+"+r.vip+")":"");
  $("#dlyn").textContent=tr("Yarın gel, seri devam etsin:")+" +"+r.next+" "+tr("jeton")+(r.best>s?" · "+tr("En iyi serin")+": "+r.best:"");
  openD(d);d.classList.remove("pop");void d.offsetWidth;d.classList.add("pop")}
 
@@ -4063,7 +4242,7 @@ uf.elements.g.oninput=paintGen;
 $("#ux").onclick=()=>closeUp();
 const startUp=()=>{if(remote&&!S)return openAuth();if(NB&&NB.requestMedia)try{NB.requestMedia()}catch(e){}resetUp();openUp()},ERR={"Invalid login credentials":"E-posta veya şifre hatalı.","User already registered":"Bu e-posta zaten kayıtlı."};
 const normPhone=x=>{let v=String(x||"").replace(/[\s().-]/g,"");if(/^0\d{10}$/.test(v))v="+9"+v;else if(/^5\d{9}$/.test(v))v="+90"+v;else if(/^90\d{10}$/.test(v))v="+"+v;return/^\+?\d{10,15}$/.test(v)?v:null};
-async function doAuth(signup){const f=$("#af");if(signup&&$("#aph").hidden){authMode(true);f.elements.ph.focus();return}if(!f.reportValidity())return;let ph=null;if(signup){ph=normPhone(f.elements.ph.value);if(!ph){toast("Kayıt için geçerli bir telefon numarası yaz.");f.elements.ph.focus();return}if(!$("#atmc").checked){const t=$("#atm");t.classList.remove("bad");void t.offsetWidth;t.classList.add("bad");return toast("Hesap açmak için sözleşmeleri onaylaman gerekiyor.")}try{localStorage.setItem("dr_terms",new Date().toISOString())}catch(e){}}const bs=$$("#af button");bs.forEach(x=>x.disabled=true);try{const ok=await Auth.go(f.elements.e.value.trim(),f.elements.p.value,signup,ph);if(signup){UPH=ph;UPH_OK=true}if(ok){closeAuth();f.reset();await Promise.all([loadMe(),loadBiz(),blkSync()]);render();nPoll();devReg();setTimeout(maybeAskNotif,2500);(PLAY()&&NB.playRestore&&NB.playRestore(),toast(me?"Giriş yapıldı.":"Giriş yapıldı. Profil sekmesinden kullanıcı adını seç."))}else toast("Hesap oluşturuldu. E-postandaki bağlantıyla onayla, sonra giriş yap.")}catch(e){toast(ERR[e.message]||e.message)}finally{bs.forEach(x=>x.disabled=false)}}
+async function doAuth(signup){const f=$("#af");if(signup&&$("#aph").hidden){authMode(true);f.elements.ph.focus();return}if(!f.reportValidity())return;let ph=null;if(signup){ph=normPhone(f.elements.ph.value);if(!ph){toast("Kayıt için geçerli bir telefon numarası yaz.");f.elements.ph.focus();return}if(!$("#atmc").checked){const t=$("#atm");t.classList.remove("bad");void t.offsetWidth;t.classList.add("bad");return toast("Hesap açmak için sözleşmeleri onaylaman gerekiyor.")}try{localStorage.setItem("dr_terms",new Date().toISOString())}catch(e){}}const bs=$$("#af button");bs.forEach(x=>x.disabled=true);try{const ok=await Auth.go(f.elements.e.value.trim(),f.elements.p.value,signup,ph);if(signup){UPH=ph;UPH_OK=true}if(ok){closeAuth();f.reset();if(!await mfaGate()){toast(tr("Giriş tamamlanmadı."));return}await Promise.all([loadMe(),loadBiz(),blkSync()]);render();nPoll();devReg();setTimeout(maybeAskNotif,2500);(PLAY()&&NB.playRestore&&NB.playRestore(),toast(me?"Giriş yapıldı.":"Giriş yapıldı. Profil sekmesinden kullanıcı adını seç."))}else toast("Hesap oluşturuldu. E-postandaki bağlantıyla onayla, sonra giriş yap.")}catch(e){toast(ERR[e.message]||e.message)}finally{bs.forEach(x=>x.disabled=false)}}
 $("#af").onsubmit=e=>{e.preventDefault();doAuth(false)};$("#asu").onclick=()=>doAuth(true);$("#ac").onclick=closeAuth;
 $("#ub").onclick=startUp;$("#uc").onclick=closeUp;up.addEventListener("close",()=>{if(upAbort)upAbort();if(upXhr){upXhr.abort();upXhr=null}vpv.pause()});
 /* MP4/MOV: oynatma bilgisi (moov) dosyanın sonundaysa başa taşınır. Video yeniden kodlanmaz,
@@ -4473,7 +4652,7 @@ function hideSplash(){const s=$("#spl");if(!s||s.classList.contains("out"))retur
  /* İkinci açılıştan itibaren son görülen liste hemen gösterilir, güncel liste arkadan gelir. */
  const C=remote&&!SID&&!OD&&Cloud.cached&&Cloud.cached();
  if(C&&C.length){tracks=C.map(fromRow);if(DEMO)tracks=[...DEMO_T,...tracks];await offHydrate();render();hideSplash()}
- await Store.init();if(DEMO)tracks=[...DEMO_T,...tracks];await offHydrate();await side;render();hideSplash();if(SID){await openShared(SID);if(CMQ)openCs(SID)}else if(UID_Q&&remote)await openSharedUser(UID_Q);else if(NQ&&S)go("notif");else if(DMQ&&S&&UUID.test(DMQ))go("msgs",{thread:DMQ});else if(RMQ&&UUID.test(RMQ))go("room",{pid:RMQ});else if(PLQ&&UUID.test(PLQ))go("pl",{pid:PLQ});else if(ANQ&&S){mtab="anon";go("msgs")}nPoll();devReg();setTimeout(maybeAskNotif,4000);setTimeout(dailyClaim,2500);setTimeout(()=>{try{if(S&&me&&permGranted("location")&&Date.now()-(+localStorage.getItem("dr_city_at")||0)>7*864e5)detectCity(true)}catch(e){}},6000)}catch(e){console.error(e);main.innerHTML='<p class="em">Bir sorun oluştu. Sayfayı yenile.</p>';hideSplash()}if(OD){try{localStorage.setItem("dr_wl","1")}catch(e){}result(OD==="basarili",OT);if(OD==="basarili")go(OT==="boost"?"home":"me")}else if(!SID)try{if(!localStorage.getItem(INTRO_KEY))showIntro()}catch(e){}if("serviceWorker"in navigator)navigator.serviceWorker.register("service-worker.js").catch(()=>{})})();
+ await Store.init();if(DEMO)tracks=[...DEMO_T,...tracks];await offHydrate();await side;render();hideSplash();setTimeout(mfaBoot,1500);if(SID){await openShared(SID);if(CMQ)openCs(SID)}else if(UID_Q&&remote)await openSharedUser(UID_Q);else if(NQ&&S)go("notif");else if(DMQ&&S&&UUID.test(DMQ))go("msgs",{thread:DMQ});else if(RMQ&&UUID.test(RMQ))go("room",{pid:RMQ});else if(PLQ&&UUID.test(PLQ))go("pl",{pid:PLQ});else if(ANQ&&S){mtab="anon";go("msgs")}nPoll();devReg();setTimeout(maybeAskNotif,4000);setTimeout(dailyClaim,2500);setTimeout(()=>{try{if(S&&me&&permGranted("location")&&Date.now()-(+localStorage.getItem("dr_city_at")||0)>7*864e5)detectCity(true)}catch(e){}},6000)}catch(e){console.error(e);main.innerHTML='<p class="em">Bir sorun oluştu. Sayfayı yenile.</p>';hideSplash()}if(OD){try{localStorage.setItem("dr_wl","1")}catch(e){}result(OD==="basarili",OT);if(OD==="basarili")go(OT==="boost"?"home":"me")}else if(!SID)try{if(!localStorage.getItem(INTRO_KEY))showIntro()}catch(e){}if("serviceWorker"in navigator)navigator.serviceWorker.register("service-worker.js").catch(()=>{})})();
 })();
 </script>
 <dialog id="ask" class="k-ok"><div class="akb"><div class="aki"></div><p class="akt"></p><p class="akm"></p><div class="akx"></div><div class="akr"><button class="akn" type="button" data-akn>Vazgeç</button><button class="aky" type="button" data-aky>Evet</button></div></div></dialog>
