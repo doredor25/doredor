@@ -140,6 +140,7 @@ public class NotifWorker extends Worker {
                 case "follow": title = who + " seni takip etmeye başladı"; link = HOME + "?u=" + Uri.encode(n.optString("actor_name")); break;
                 case "anon": title = "Sana gizli bir mesaj geldi 🎭"; body = ""; link = HOME + "?an=1"; break;
                 case "donate": title = who + " sana jeton gönderdi 🎁"; link = HOME + "?n=1"; break;
+                case "remix": title = who + " şarkını remixledi 🔁" + (track.isEmpty() ? "" : " · " + track); link = HOME + "?s=" + n.optString("track_id"); break;
                 case "mention": { String tid = n.optString("track_id", ""); title = who + " senden bahsetti"; link = (tid.isEmpty() || "null".equals(tid)) ? HOME + "?n=1" : HOME + "?s=" + tid + "&cm=1"; break; }
                 default: title = "Doredor"; link = HOME + "?n=1";
             }
