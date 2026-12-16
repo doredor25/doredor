@@ -635,6 +635,33 @@ public class MainActivity extends ComponentActivity {
         }
 
         @JavascriptInterface
+        public void shareImage(String b64, String text) {
+            if (!onOwnSite || b64 == null) return;
+            try {
+                String data = b64.contains(",") ? b64.substring(b64.indexOf(',') + 1) : b64;
+                byte[] bytes = android.util.Base64.decode(data, android.util.Base64.DEFAULT);
+                if (bytes.length > 12 * 1024 * 1024) return;
+                java.io.File dir = new java.io.File(getCacheDir(), "share");
+                if (!dir.exists()) dir.mkdirs();
+                java.io.File f = new java.io.File(dir, "doredor.png");
+                try (java.io.FileOutputStream o = new java.io.FileOutputStream(f)) { o.write(bytes); }
+                Uri uri = androidx.core.content.FileProvider.getUriForFile(MainActivity.this, getPackageName() + ".share", f);
+                runOnUiThread(() -> {
+                    Intent send = new Intent(Intent.ACTION_SEND)
+                            .setType("image/png")
+                            .putExtra(Intent.EXTRA_STREAM, uri)
+                            .putExtra(Intent.EXTRA_TEXT, text == null ? "" : text)
+                            .addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
+                    try {
+                        startActivity(Intent.createChooser(send, "Paylaş"));
+                    } catch (ActivityNotFoundException ignored) {
+                    }
+                });
+            } catch (Exception ignored) {
+            }
+        }
+
+        @JavascriptInterface
         public void open(String url) {
             if (!onOwnSite) return;
             Uri u = Uri.parse(url);
