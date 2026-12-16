@@ -720,6 +720,27 @@ html.kbd .rbub{display:none}
 
 /* Bağış satırı: seviye gizli, hayran etiketi küçük */
 .rmd2 .ulv{display:none!important}.rmd2 .fanb{zoom:.7;vertical-align:middle}
+
+/* Oda sohbeti: gruplu düzen (C) — tüm oda düzenleri ve temaları */
+#rchat .ulv,#rchat .uch,.rmd2 .uch,#rseats .snm .fanb,#rseats .snm .ulv,#rseats .snm .uch{display:none!important}
+#rchat .rmm .fanb{zoom:.7;vertical-align:middle}
+#rchat{gap:2px!important}
+#rchat .rmm,#rchat .rmm.me{display:flex!important;flex-direction:row!important;align-items:flex-start!important;gap:10px!important;align-self:stretch!important;max-width:none!important;padding:6px 4px 0!important;margin:0!important;background:none!important;backdrop-filter:none!important;border-radius:0!important;box-shadow:none!important}
+#rchat .rmm.cont{padding-top:0!important}
+#rchat .rmm .rav,#rchat .rmm.me .rav{display:block!important;flex:none;width:36px;visibility:visible}
+#rchat .rmm.cont .rav{visibility:hidden;height:0}
+#rchat .rmm>div,#rchat .rmm.me>div{display:flex!important;flex-direction:column!important;align-items:flex-start!important;justify-items:start!important;gap:1px!important;min-width:0;flex:1}
+#rchat .rwho,#rchat .rmm.me .rwho{display:flex!important;align-items:center;gap:5px;flex-wrap:wrap;margin:0!important;font-size:13.5px!important;font-weight:700;color:inherit}
+#rchat .rmm.cont .rwho{display:none!important}
+#rchat .rtm{font-size:11px;font-weight:500;color:var(--mu,#8a9aa3);opacity:.85}
+#rchat .rmb:not([class*="msg_"]),#rchat .rmm.me .rmb:not([class*="msg_"]){display:block!important;padding:1px 0!important;background:none!important;box-shadow:none!important;border:0!important;border-radius:0!important;font-size:15px!important;line-height:1.4;color:#eef3f5!important;-webkit-text-fill-color:#eef3f5!important;text-shadow:0 1px 3px rgba(0,0,0,.55)}
+#rchat .rmb[class*="msg_"]{margin-top:2px;border-radius:14px!important}
+#rchat .rmd2,.lay_neon #rchat .rmd2,.lay_wave #rchat .rmd2,.lay_camp #rchat .rmd2,.lay_galaxy #rchat .rmd2{zoom:1!important;align-self:stretch!important;display:flex;align-items:center;gap:8px;margin:8px 0 4px!important;padding:8px 10px!important;border:0!important;border-left:3px solid #f2c14e!important;border-radius:0 12px 12px 0!important;background:linear-gradient(90deg,rgba(242,193,78,.16),rgba(242,193,78,.05))!important;color:#f6dfa0!important;font-size:13px!important;font-weight:500;box-shadow:none!important}
+#rchat .rmd2.t4,#rchat .rmd2.t5{border-left-color:#ff4fd8!important;background:linear-gradient(90deg,rgba(255,79,216,.2),rgba(124,92,255,.08))!important}
+#rchat .rmd2 .rmge{font-size:20px;font-style:normal;flex:none}
+.rmda{display:flex;flex:none}.rmda .rav{padding:0;border:0;background:none;border-radius:50%;box-shadow:0 0 0 2px #1a1a1a}.rmda .rav+.rav{margin-left:-7px}
+.rmdt{min-width:0}#rchat .rmd2 .fanb{zoom:.7}#rchat .rmd2 .rmdt b{color:#ffd66b}
+.rmm .rrx:empty{display:none}
 </style>
 </head>
 <body>
@@ -3161,8 +3182,10 @@ function levels(){if(!R)return;let ch=false;R.srcs.forEach((s,k)=>{s.an.getByteT
 async function roomFetch(){if(!R)return;const r=R;try{const L=await api("/rest/v1/doredor_room_messages?select=*&room_id=eq."+r.id+(r.last?"&id=gt."+r.last:"")+"&order=id.desc&limit=60");if(R!==r)return;await addMsgs((L||[]).reverse());rxLoad()}catch(e){}}
 async function addMsgs(L){if(!R)return;L=L.filter(m=>m.id>R.last&&!BLK.has(m.user_id));const ginit=!R.gInit;R.gInit=true;if(!L.length)return;giftsFromMsgs(L,ginit);R.last=Math.max(R.last,...L.map(m=>m.id));await getProfiles(L.flatMap(m=>[m.user_id,m.to_user]).filter(Boolean));if(!R)return;
  const box=$("#rchat"),sc=$("#rbody");if(!box||!sc)return;const near=sc.scrollHeight-sc.scrollTop-sc.clientHeight<80;
- box.insertAdjacentHTML("beforeend",L.map(m=>{if(m.kind==="donate")return'<div class="rmd2 t'+giftOf(m.amount).t+'"><i class="rmge">'+giftOf(m.amount).e+'</i><span>'+uN(m.user_id)+' → '+uN(m.to_user)+' <b>'+nf(m.amount)+' '+tr("jeton")+'</b>'+(m.body?' · '+esc(m.body):'')+'</span></div>';
-  const st=STY.get(m.user_id)||{},mine=S&&m.user_id===S.uid;return'<div class="rmm'+(mine?" me":"")+'" data-mid="'+m.id+'"><button class="rav" data-u="'+esc(m.user_id)+'">'+av(P.get(m.user_id),30,m.user_id)+'</button><div><span class="rwho">'+uN(m.user_id)+(roleOf(m.user_id)==="owner"?'<i class="rrole">👑</i>':roleOf(m.user_id)==="mod"?'<i class="rrole">🛡️</i>':'')+(R.sup&&R.sup.has(m.user_id)?'<i class="rsup" title="'+tr("Destekçi")+'">💜</i>':'')+'</span><span class="rmb'+(st.msg?" "+st.msg:"")+'" data-rmb="'+m.id+'">'+esc(m.body)+'</span><div class="rrx" data-rrx="'+m.id+'"></div></div></div>'}).join(""));
+ const lc=box.lastElementChild;let pu=lc&&lc.classList.contains("rmm")?lc.dataset.uid:"",pt=lc?+lc.dataset.ts||0:0;
+ box.insertAdjacentHTML("beforeend",L.map(m=>{const ts=Date.parse(m.created_at)||Date.now();if(m.kind==="donate"){pu="";return'<div class="rmd2 t'+giftOf(m.amount).t+'"><i class="rmge">'+giftOf(m.amount).e+'</i><span class="rmda"><button class="rav" data-u="'+esc(m.user_id)+'">'+av(P.get(m.user_id),24,m.user_id)+'</button><button class="rav" data-u="'+esc(m.to_user)+'">'+av(P.get(m.to_user),24,m.to_user)+'</button></span><span class="rmdt">'+uN(m.user_id)+' → '+uN(m.to_user)+' <b>'+nf(m.amount)+' '+tr("jeton")+'</b>'+(m.body?' · '+esc(m.body):'')+'</span></div>'}
+  const st=STY.get(m.user_id)||{},mine=S&&m.user_id===S.uid,cont=pu===m.user_id&&ts-pt<300000;pu=m.user_id;pt=ts;const hm=new Date(ts).toLocaleTimeString(LANG==="en"?"en-US":"tr-TR",{hour:"2-digit",minute:"2-digit"});
+  return'<div class="rmm'+(mine?" me":"")+(cont?" cont":"")+'" data-mid="'+m.id+'" data-uid="'+esc(m.user_id)+'" data-ts="'+ts+'"><button class="rav" data-u="'+esc(m.user_id)+'">'+av(P.get(m.user_id),36,m.user_id)+'</button><div><span class="rwho">'+uN(m.user_id)+'<small class="rtm">'+hm+'</small>'+(roleOf(m.user_id)==="owner"?'<i class="rrole">👑</i>':roleOf(m.user_id)==="mod"?'<i class="rrole">🛡️</i>':'')+(R.sup&&R.sup.has(m.user_id)?'<i class="rsup" title="'+tr("Destekçi")+'">💜</i>':'')+'</span><span class="rmb'+(st.msg?" "+st.msg:"")+'" data-rmb="'+m.id+'">'+esc(m.body)+'</span><div class="rrx" data-rrx="'+m.id+'"></div></div></div>'}).join(""));
  while(box.children.length>200)box.firstChild.remove();if(near||L.some(m=>S&&m.user_id===S.uid))sc.scrollTop=sc.scrollHeight}
 async function roomSend(f){if(!R)return;if(!S)return openAuth();if(!me){toast("Önce Profil sekmesinden kullanıcı adı seç.");return go("me")}
  const i=f.elements.b,body=i.value.trim();if(!body)return;i.value="";i.focus();
@@ -3241,7 +3264,7 @@ const PERMS=[["msg_delete","Mesaj silme"],["seat","Koltuktan indirme ve mikrofon
 const isOwnerOf=u=>R&&u===R.room.owner,canU=(u,p)=>!!R&&!!u&&(isOwnerOf(u)||(R.mods.get(u)||[]).includes(p)),can=p=>!!S&&canU(S.uid,p);
 const roleOf=u=>isOwnerOf(u)?"owner":R&&R.mods.has(u)?"mod":"";
 async function modReload(){if(!R||!remote)return;const r=R;try{const L=await api("/rest/v1/doredor_room_mods?select=user_id,perms&room_id=eq."+r.id);if(R!==r)return;r.mods=new Map((L||[]).map(m=>[m.user_id,m.perms||[]]));await getProfiles([...r.mods.keys()])}catch(e){}}
-function modDelLocal(id,by){if(!R)return;const el=$('#rchat [data-mid="'+id+'"]');if(el){el.classList.add("gone");setTimeout(()=>el.remove(),260)}}
+function modDelLocal(id,by){if(!R)return;const el=$('#rchat [data-mid="'+id+'"]');if(el){const nx=el.nextElementSibling;if(nx&&!el.classList.contains("cont")&&nx.classList.contains("cont"))nx.classList.remove("cont");el.classList.add("gone");setTimeout(()=>el.remove(),260)}}
 async function modDelete(mid){if(!R)return;try{await api("/rest/v1/doredor_room_messages?id=eq."+(+mid),{method:"DELETE",headers:{Prefer:"return=minimal"}},true);modDelLocal(mid);R.ch.send("del",{id:+mid,by:S.uid});toast(tr("Mesaj silindi."))}catch(e){toast(e.message)}}
 function keysOf(u){return[...R.members.entries()].filter(([k,m])=>m.u===u).map(([k])=>k)}
 const permOf=a=>a==="ban"?"ban":/^(to\d+|unto|timeout|untimeout)$/.test(a)?"timeout":/^(spkon|spkoff)$/.test(a)?"speak":"seat";
