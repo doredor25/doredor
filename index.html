@@ -700,6 +700,23 @@ html.kbd .rbub{display:none}
 .frame_lv50::before{content:"💫";left:50%;top:-1em;font-size:1em;transform:translateX(-50%);filter:drop-shadow(0 2px 4px rgba(0,0,0,.5))}
 @keyframes fl50{50%{box-shadow:0 0 0 3px #3ddbc8,0 0 0 6px #ffd66b,0 0 28px 8px rgba(61,219,200,.7)}}
 .rm .ulv.l50,.rm .upop.l50,.rm .frame_lv50::after,.rm .rent{animation:none}
+
+/* Profil D tasarımı: kapak, büyük foto, kulüp kartı */
+.pw.pd{padding-top:0}.pcov{position:absolute;z-index:0;left:-16px;right:-16px;top:-12px;height:150px;background:radial-gradient(130% 120% at 85% 0%,#7c5cff 0%,#3b2a8a 38%,rgba(18,32,42,.9) 75%,transparent 100%);pointer-events:none}
+@media(min-width:801px){.pcov{left:-24px;right:-24px;top:-16px;border-radius:0 0 24px 24px}}
+.pw.pd>*:not(.pcov){position:relative;z-index:1}.pw.pd .tp{position:relative;justify-content:flex-end;gap:8px;margin:0;min-height:40px}.pw.pd .tp .ib{background:rgba(0,0,0,.25)}
+.pwc{display:flex;align-items:center;gap:8px}.pwc .coin{margin:0;padding:5px 5px 5px 11px;gap:6px;background:rgba(13,19,23,.55);backdrop-filter:blur(6px)}.pwp{width:24px;height:24px;border-radius:50%;display:grid;place-items:center;background:#f2c14e;color:#2b1a00}.pwp svg{width:14px!important;height:14px!important;stroke-width:3}
+.pw.pd .ph.pdh{margin:34px 0 0!important;align-items:flex-end;gap:14px}.pw.pd:not(:has(.tp)) .ph.pdh{margin-top:84px!important}
+.pdh .pfw{flex:none;border-radius:50%;box-shadow:0 0 0 4px var(--bg,#0d1317)}.pdh .pfq{transform:none}
+.pdb{flex:1;min-width:0;margin:0 0 6px!important;flex-wrap:nowrap!important}.pdb>button{min-height:42px;margin:0}.pdb .ed:first-child,.pdb .fb,.pdb>button:first-child{flex:1;justify-content:center}.pdb .pdl,.pdb .pmsg,.pdb .pmore{flex:none;width:42px;padding:0;display:grid;place-items:center}.pdb .pdl small{position:absolute;margin:-22px -22px 0 0;font-size:10px}
+.pdn{margin:12px 2px 0}.pdn h1{font-size:22px!important;line-height:1.2}
+.pdc{margin:14px 0 0;border-radius:22px;overflow:hidden;background:#151b22;box-shadow:inset 0 0 0 1px rgba(255,255,255,.07)}.pdc:has(#psup:empty):has(#plv:empty){display:none}
+.pdc .psup{margin:0;border:0;border-radius:0;background:linear-gradient(120deg,#3b2a8a,#7c5cff)}
+.pdc .psup:has(>.fcb){background:linear-gradient(120deg,#3b2a8a,#7c5cff)!important;padding:2px!important}.pdc .fcb{background:none;box-shadow:none;padding:12px 14px}.pdc .fcb .fct small,.pdc .psi small{color:#ece7ff}.pdc .fcb .fcg{color:#fff}.pdc .sst{box-shadow:0 0 0 2px #5a43c4}
+.pdc #plv .lvc{margin:0;border-radius:0;background:none;box-shadow:none;padding:14px 16px}
+.lvcr{gap:8px}.lvrw{flex:1;min-width:0;display:flex;align-items:center;gap:10px}.lvr{position:relative;width:60px;height:60px;flex:none;display:grid;place-items:center}.lvr svg{position:absolute;inset:0;width:100%;height:100%;transform:rotate(-90deg)}.lvr0,.lvr1{fill:none;stroke-width:6}.lvr0{stroke:rgba(255,255,255,.08)}.lvr1{stroke-linecap:round;transition:stroke-dashoffset .8s ease}.lvr b{position:relative;font-size:14px;font-weight:800}.lvrt{display:flex;flex-direction:column;min-width:0}.lvrt b{font-size:14px}.lvrt small{color:var(--mu);font-size:12px}
+.pw.pd~.ptb,.ptb{margin:16px 0 10px;padding:0;border-radius:0;background:none;box-shadow:inset 0 -1px 0 rgba(255,255,255,.08)}.ptb [data-pt]{border-radius:0;padding:12px 4px}
+.ptbi{top:auto;bottom:0;left:0;height:2px;width:calc(100%/var(--n));border-radius:2px;background:var(--ac);box-shadow:0 0 10px rgba(61,219,200,.5)}.ptbi::after{display:none}
 </style>
 </head>
 <body>
@@ -1269,14 +1286,15 @@ async function renderProfile(k){
  const songs=tracks.filter(t=>t.uid===id&&(window.DR_CLIPS||t.kind!=="video")),A=songs.filter(t=>t.kind!=="video"),V=songs.filter(t=>t.kind==="video");
  const [f,po]=await Promise.all([follows(id),loadPosts(id)]);if(k!==rv)return;
  const pfq=self?'<button class="pfq" data-pfq aria-label="'+tr("Profilini süsle")+'">'+ic("plus")+'</button>':'';
- let h='<div class="pw">'+(self?(ECO_OK&&WAL?gear.replace('<button class="ib"',coinChip()+'<button class="ib"'):gear):"")+'<div class="ph"><span class="pfw" style="position:relative;display:inline-grid">'+av(p,70)+pfq+'</span><div class="pn" style="margin:0;min-width:0"><h1>'+uN(id,p.username)+'</h1>'+(p.bio?'<p class="pb">'+esc(p.bio)+'</p>':'')+cityLine(p)+'</div></div></div>';
- h+='<div class="pn"><div class="pst">'+'<button class="pcn" data-fls="followers" data-id="'+esc(id)+'"><b id="fcn">'+nf(f?f.n:0)+'</b>takipçi</button><button class="pcn" data-fls="following" data-id="'+esc(id)+'"><b id="fgn">'+nf(f?f.m:0)+'</b>takip</button></div></div><div class="pa">';
- if(!self)h=h.replace(/<div class="pa">$/,'<div class="pa po">');
- if(self)h+='<button class="ed" data-edit>'+ic("edit")+'Düzenle</button><button class="ed" data-go="off">'+ic("off")+'İndirilenler'+(OFF.size?' <small>'+OFF.size+'</small>':'')+'</button>';
- else if(BLK.has(id))h+='<button class="b3 fx" data-unblk="'+esc(id)+'">Engeli kaldır</button><button class="b3 pmore" data-pm="'+esc(id)+'" aria-label="Diğer seçenekler">'+ic("more")+'</button>';
- else h+=folBtn(id,!!(f&&f.on))+'<button class="b3 pmsg" data-dm="'+esc(id)+'">'+ic("chat")+'<span>Mesaj</span></button><button class="b3 pmore" data-pm="'+esc(id)+'" aria-label="Diğer seçenekler">'+ic("more")+'</button>';
- h+='</div>'+(ECO_OK?'<div id="plv"></div><div class="psup" id="psup"></div>':'');
- if(self)h+='<div class="pwal2"><span class="pwi">'+ic("coin")+'</span><span class="pwt"><b>'+nf(coins())+'</b>'+(premium?'<small>Premium</small>':STRK&&STRK.streak?'<small>🔥 '+STRK.streak+'</small>':'')+'</span><button class="pwm" data-go="store">'+ic("bag")+tr("Mağaza")+'</button><button class="pwm on" data-go="shop">'+ic("plus")+tr("Jeton al")+'</button></div>';
+ const wal=self&&ECO_OK&&WAL?'<span class="pwc"><button class="coin" data-go="shop" aria-label="'+tr("Jeton al")+'">'+ic("coin")+'<b class="wc">'+coins().toLocaleString(LANG==="en"?"en-US":"tr-TR")+'</b><span class="pwp">'+ic("plus")+'</span></button><button class="ib pws" data-go="store" aria-label="'+tr("Mağaza")+'">'+ic("bag")+'</button></span>':'';
+ let pa='';
+ if(self)pa+='<button class="ed" data-edit>'+ic("edit")+tr("Düzenle")+'</button><button class="ed pdl" data-go="off" aria-label="'+tr("İndirilenler")+'">'+ic("off")+(OFF.size?' <small>'+OFF.size+'</small>':'')+'</button>';
+ else if(BLK.has(id))pa+='<button class="b3 fx" data-unblk="'+esc(id)+'">Engeli kaldır</button><button class="b3 pmore" data-pm="'+esc(id)+'" aria-label="Diğer seçenekler">'+ic("more")+'</button>';
+ else pa+=folBtn(id,!!(f&&f.on))+'<button class="b3 pmsg" data-dm="'+esc(id)+'" aria-label="'+tr("Mesaj")+'">'+ic("chat")+'</button><button class="b3 pmore" data-pm="'+esc(id)+'" aria-label="Diğer seçenekler">'+ic("more")+'</button>';
+ let h='<div class="pw pd"><span class="pcov" aria-hidden="true"></span>'+(self?gear.replace('<button class="ib"',wal+'<button class="ib"'):"")+'<div class="ph pdh"><span class="pfw" style="position:relative;display:inline-grid">'+av(p,92)+pfq+'</span><div class="pa pdb'+(self?'':' po')+'">'+pa+'</div></div>'
+  +'<div class="pn pdn"><h1>'+uN(id,p.username)+'</h1>'+(p.bio?'<p class="pb">'+esc(p.bio)+'</p>':'')+cityLine(p)+'</div></div>';
+ h+='<div class="pn"><div class="pst">'+'<button class="pcn" data-fls="followers" data-id="'+esc(id)+'"><b id="fcn">'+nf(f?f.n:0)+'</b>takipçi</button><button class="pcn" data-fls="following" data-id="'+esc(id)+'"><b id="fgn">'+nf(f?f.m:0)+'</b>takip</button></div></div>';
+ h+=ECO_OK?'<div class="pdc"><div class="psup" id="psup"></div><div id="plv"></div></div>':'';
  if(!self&&BLK.has(id)){main.innerHTML=h+'<div class="blkn">Bu hesabı engelledin. Şarkıları, yorumları ve mesajları sana gösterilmiyor.</div>'+foot;return}
  PV={self,A,V,po};
  if(ptab!=="posts"&&ptab!=="media"&&ptab!=="pls")ptab="posts";
@@ -1903,7 +1921,11 @@ async function lvLoad(ids,force){ids=[...new Set(ids)].filter(i=>i&&UUID.test(i)
 let CHAMP_T=0;async function champLoad(){if(!remote||Date.now()-CHAMP_T<600000)return;CHAMP_T=Date.now();try{const r=await api("/rest/v1/rpc/doredor_week_champs",json("POST",{}))||[];CHAMP.clear();r.forEach(x=>{if(x.user_id)CHAMP.set(x.user_id,tr(x.kind==="pop"?"Geçen haftanın en popüleri":"Geçen haftanın en cömerdi"))})}catch(e){}}
 const myLv=()=>S?lvOf((LV.get(S.uid)||{}).xp):1,lvDisc=()=>{const l=myLv();return l>=40?10:l>=25?5:0};
 /* Profil: seviye kartı */
-function lvCard(id){const s=LV.get(id)||{xp:0,pop:0},l=lvOf(s.xp),p=lvOf(s.pop),bar=(v,L)=>L>=50?100:Math.round((v-lvReq(L))/(lvReq(L+1)-lvReq(L))*100);
+function lvRing(v,L,cls,lab,col){const p=L>=50?100:Math.max(0,Math.min(100,Math.round((v-lvReq(L))/(lvReq(L+1)-lvReq(L))*100))),c=163.4;
+ return'<span class="lvr"><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="26" class="lvr0"/><circle cx="32" cy="32" r="26" class="lvr1" style="stroke:'+col+';stroke-dasharray:'+c+';stroke-dashoffset:'+(c*(1-p/100)).toFixed(1)+'"/></svg><b>'+cls+'</b></span><span class="lvrt"><b>'+tr(lab)+'</b><small>%'+p+'</small></span>'}
+function lvCard(id){const s=LV.get(id)||{xp:0,pop:0},l=lvOf(s.xp),p=lvOf(s.pop);
+ return'<button class="lvc lvcr" data-lvinfo="'+esc(id)+'"><span class="lvrw">'+lvRing(s.xp,l,"Lv"+l,"Seviye","var(--ac)")+'</span><span class="lvrw">'+lvRing(s.pop,p,"⭐"+p,"Popülerlik","#f2c14e")+'</span><span class="fcg">›</span></button>'}
+function lvCardOld(id){const s=LV.get(id)||{xp:0,pop:0},l=lvOf(s.xp),p=lvOf(s.pop),bar=(v,L)=>L>=50?100:Math.round((v-lvReq(L))/(lvReq(L+1)-lvReq(L))*100);
  return'<button class="lvc" data-lvinfo="'+esc(id)+'"><span class="lvx"><span class="lvh"><i class="ulv '+lvTier(l)+'">Lv'+l+'</i><small>'+tr("Seviye")+'</small></span><span class="lvb"><i style="width:'+bar(s.xp,l)+'%"></i></span></span><span class="lvx"><span class="lvh"><i class="upop '+lvTier(p)+'">⭐'+p+'</i><small>'+tr("Popülerlik")+'</small></span><span class="lvb pop"><i style="width:'+bar(s.pop,p)+'%"></i></span></span><span class="fcg">›</span></button>'}
 function lvInfo(id){const s=LV.get(id)||{xp:0,pop:0},l=lvOf(s.xp),p=lvOf(s.pop),self=S&&id===S.uid,nx=(v,L)=>L>=50?tr("En yüksek seviye!"):nf(lvReq(L+1)-v)+" "+tr("puan kaldı");
  const row=(need,cur,[lv,e,t])=>'<li class="'+(cur>=lv?"on":"")+'"><b>'+e+'</b><span>'+tr(t)+'</span><small>'+(need)+lv+'</small></li>';
