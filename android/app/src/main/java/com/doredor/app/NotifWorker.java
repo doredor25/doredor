@@ -128,6 +128,7 @@ public class NotifWorker extends Worker {
             String type = n.optString("type"), who = "@" + n.optString("actor_name", "biri"), body = n.optString("body", "");
             if ("null".equals(body)) body = "";
             if (body.matches("^\\[\\[st:[a-z]+\\]\\]$")) body = "Çıkartma gönderdi 🎨";
+            if (body.startsWith("[[vm:")) body = "🎤 Sesli mesaj";
             String track = n.optString("track_title", "");
             if ("null".equals(track)) track = "";
             String title;
