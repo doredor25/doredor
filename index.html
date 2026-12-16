@@ -741,6 +741,8 @@ html.kbd .rbub{display:none}
 .rmda{display:flex;flex:none}.rmda .rav{padding:0;border:0;background:none;border-radius:50%;box-shadow:0 0 0 2px #1a1a1a}.rmda .rav+.rav{margin-left:-7px}
 .rmdt{min-width:0}#rchat .rmd2 .fanb{zoom:.7}#rchat .rmd2 .rmdt b{color:#ffd66b}
 .rmm .rrx:empty{display:none}
+
+.qpp.qcv{position:relative;overflow:hidden;border-radius:18px;width:100%;box-sizing:border-box}.qcvb{position:absolute;left:0;right:0;top:0;height:62%;z-index:0}.qpp.qcv>*:not(.qcvb){position:relative;z-index:1}.stp .cvpv{margin:auto}
 </style>
 </head>
 <body>
@@ -882,6 +884,144 @@ dialog.vx{position:fixed;inset:0;width:100vw;height:100dvh;max-width:none;max-he
 .anl{display:grid;gap:8px}.anc{display:flex;gap:10px;padding:12px;border-radius:16px;border:1px solid var(--ed);background:rgba(255,255,255,.03)}.anc.new{border-color:var(--acb);background:var(--acs)}.anc>div{flex:1;min-width:0}.anc p{margin:4px 0 6px;overflow-wrap:anywhere;white-space:pre-wrap}
 .anav{width:40px;height:40px;flex:none;border-radius:50%;display:grid;place-items:center;background:#1f2e33;color:var(--ac)}.anav svg{width:24px;height:24px}.anav.out{background:none}
 .anwho{display:flex;align-items:center;gap:8px;font-weight:700;font-size:14px}.anwho time{font-weight:400;font-size:12px;color:var(--mu)}.ana{display:flex;gap:14px}.ana button{background:none;border:0;padding:0;color:var(--mu);font-size:13px}.ana .dng{color:#ec8995}
+
+/* ---- Yeni özelleştirmeler (2x) ---- */
+.frame_mint::after{box-shadow:0 0 0 2.5px #7df9c5,0 0 0 5px rgba(125,249,197,.25)}
+.frame_sunset::after{inset:-5px;background:conic-gradient(#ff7e5f,#feb47b,#ff6fb5,#ff7e5f);-webkit-mask:radial-gradient(farthest-side,transparent calc(100% - 4px),#000 calc(100% - 3.5px));mask:radial-gradient(farthest-side,transparent calc(100% - 4px),#000 calc(100% - 3.5px));animation:frs 6s linear infinite;}
+.frame_double::after{box-shadow:0 0 0 2px #fff,0 0 0 4px #0d1317,0 0 0 6px #3ddbc8}
+.frame_dash::after{inset:-5px;border:2.5px dashed #ffd66b;animation:frs 9s linear infinite}
+.frame_pixel::after{inset:-5px;border-radius:22%;background:repeating-conic-gradient(#3ddbc8 0 25%,#7c5cff 0 50%) 0 0/8px 8px;-webkit-mask:radial-gradient(closest-side,transparent calc(100% - 4px),#000 calc(100% - 3.5px));mask:radial-gradient(closest-side,transparent calc(100% - 4px),#000 calc(100% - 3.5px))}
+.frame_pixel img,.frame_pixel{border-radius:22%!important}
+.frame_bubble::after{box-shadow:0 0 0 2.5px #8fd3ff,0 0 12px 2px rgba(143,211,255,.5)}
+.frame_bubble::before{content:"🫧";right:-.38em;bottom:-.2em;font-size:.72em;animation:fbub 2.4s ease-in-out infinite}
+.frame_stars::after{box-shadow:0 0 0 2.5px #ffe27a,0 0 14px 3px rgba(255,226,122,.45)}
+.frame_stars::before{content:"✨";left:-.4em;top:-.35em;font-size:.72em;animation:fhb 1.6s ease-in-out infinite}
+.frame_moon::after{box-shadow:0 0 0 2.5px #c9d6ff,0 0 16px 4px rgba(170,190,255,.45)}
+.frame_moon::before{content:"🌙";right:-.4em;top:-.38em;font-size:.72em;animation:fsw 3s ease-in-out infinite}
+.frame_snow::after{inset:-5px;background:conic-gradient(#e0f7ff,#9ad8ff,#ffffff,#e0f7ff);-webkit-mask:radial-gradient(farthest-side,transparent calc(100% - 4px),#000 calc(100% - 3.5px));mask:radial-gradient(farthest-side,transparent calc(100% - 4px),#000 calc(100% - 3.5px));animation:frs 8s linear infinite;}
+.frame_snow::before{content:"❄️";right:-.4em;top:-.36em;font-size:.72em;animation:frs 6s linear infinite}
+.frame_cyber::after{inset:-5px;background:conic-gradient(#00f0ff,#ff00e6,#00f0ff);-webkit-mask:radial-gradient(farthest-side,transparent calc(100% - 4px),#000 calc(100% - 3.5px));mask:radial-gradient(farthest-side,transparent calc(100% - 4px),#000 calc(100% - 3.5px));animation:frs 2.2s linear infinite;filter:drop-shadow(0 0 5px #00f0ff)}
+.frame_toxic::after{box-shadow:0 0 0 3px #9dff3d,0 0 16px 4px rgba(157,255,61,.55);animation:frp 2s ease-in-out infinite}
+.frame_toxic::before{content:"☢️";right:-.42em;bottom:-.25em;font-size:.72em;animation:fhb 1.8s ease-in-out infinite}
+.frame_rose::after{box-shadow:0 0 0 3px #ff4d6d,0 0 12px 2px rgba(255,77,109,.5)}
+.frame_rose::before{content:"🌹";left:-.42em;bottom:-.25em;font-size:.72em;animation:fsw 2.6s ease-in-out infinite}
+.frame_butterfly::after{inset:-5px;background:conic-gradient(#a78bfa,#f472b6,#60a5fa,#a78bfa);-webkit-mask:radial-gradient(farthest-side,transparent calc(100% - 4px),#000 calc(100% - 3.5px));mask:radial-gradient(farthest-side,transparent calc(100% - 4px),#000 calc(100% - 3.5px));animation:frs 7s linear infinite;}
+.frame_butterfly::before{content:"🦋";right:-.48em;top:-.42em;font-size:.72em;animation:fbf 1.6s ease-in-out infinite}
+.frame_halo::after{inset:-6px;box-shadow:0 0 0 2px rgba(255,255,255,.9),0 0 18px 6px rgba(255,255,255,.55);animation:frp 2.6s ease-in-out infinite}
+.frame_vinyl::after{inset:-7px;background:repeating-radial-gradient(circle,#111 0 1.5px,#2a2a2a 1.5px 3px);-webkit-mask:radial-gradient(farthest-side,transparent calc(100% - 6px),#000 calc(100% - 5.5px));mask:radial-gradient(farthest-side,transparent calc(100% - 6px),#000 calc(100% - 5.5px));box-shadow:0 0 0 1px #3ddbc8;animation:frs 3s linear infinite}
+.frame_headset::after{box-shadow:0 0 0 3px #3ddbc8,0 0 14px 3px rgba(61,219,200,.5)}
+.frame_headset::before{content:"🎧";left:50%;top:-.62em;margin-left:-.5em;font-size:.9em;font-size:.72em;animation:fhb 1.2s ease-in-out infinite}
+.frame_holo::after{inset:-5px;background:conic-gradient(#ff9a9e,#fad0c4,#a1c4fd,#c2e9fb,#d4fc79,#ff9a9e);-webkit-mask:radial-gradient(farthest-side,transparent calc(100% - 4px),#000 calc(100% - 3.5px));mask:radial-gradient(farthest-side,transparent calc(100% - 4px),#000 calc(100% - 3.5px));animation:frs 3s linear infinite;filter:saturate(1.4) drop-shadow(0 0 6px rgba(161,196,253,.8))}
+.frame_royal::after{inset:-5px;background:conic-gradient(#ffd66b,#7c3aed,#ffd66b,#7c3aed,#ffd66b);-webkit-mask:radial-gradient(farthest-side,transparent calc(100% - 4px),#000 calc(100% - 3.5px));mask:radial-gradient(farthest-side,transparent calc(100% - 4px),#000 calc(100% - 3.5px));animation:frs 5s linear infinite;filter:drop-shadow(0 0 6px rgba(255,214,107,.7))}
+.frame_royal::before{content:"💎";right:-.4em;top:-.36em;font-size:.72em;animation:fhb 1.4s ease-in-out infinite}
+.frame_phoenix::after{inset:-5px;background:conic-gradient(#ff2d00,#ffd000,#ff6fb5,#7c3aed,#ff2d00);-webkit-mask:radial-gradient(farthest-side,transparent calc(100% - 4px),#000 calc(100% - 3.5px));mask:radial-gradient(farthest-side,transparent calc(100% - 4px),#000 calc(100% - 3.5px));animation:frs 2.6s linear infinite;filter:drop-shadow(0 0 8px #ff6a00)}
+.frame_phoenix::before{content:"🔥";left:50%;bottom:-.55em;margin-left:-.5em;font-size:.72em;animation:fhb .9s ease-in-out infinite}
+.name_candy{background:linear-gradient(90deg,#ff9ad5,#ffd6a5,#a0e7ff);-webkit-background-clip:text;background-clip:text;color:transparent!important;-webkit-text-fill-color:transparent;text-shadow:none!important;}
+.name_ocean{background:linear-gradient(90deg,#3ddbc8,#2f80ed);-webkit-background-clip:text;background-clip:text;color:transparent!important;-webkit-text-fill-color:transparent;text-shadow:none!important;}
+.name_toxic{color:#c6ff4d;text-shadow:0 0 6px #7cff00,0 0 14px rgba(124,255,0,.6)}
+.name_sunset{background:linear-gradient(90deg,#ff5f6d,#ffc371);-webkit-background-clip:text;background-clip:text;color:transparent!important;-webkit-text-fill-color:transparent;text-shadow:none!important;}
+.name_chrome{background:linear-gradient(180deg,#fff 0%,#9aa7b0 45%,#4b5660 50%,#dfe7ec 100%);-webkit-background-clip:text;background-clip:text;color:transparent!important;-webkit-text-fill-color:transparent;text-shadow:none!important;filter:drop-shadow(0 1px 0 rgba(0,0,0,.5))}
+.name_holo{background:linear-gradient(90deg,#ff9a9e,#a1c4fd,#d4fc79,#fbc2eb,#ff9a9e) 0 0/300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent!important;-webkit-text-fill-color:transparent;text-shadow:none!important;animation:rnsh 4s linear infinite}
+.name_3d{color:#fff;text-shadow:1px 1px 0 #7c5cff,2px 2px 0 #5b3bd0,3px 3px 0 #3b1f8f}
+.name_matrix{color:#4dff88;font-family:ui-monospace,Menlo,monospace;text-shadow:0 0 6px rgba(77,255,136,.8)}
+.name_lava{background:linear-gradient(0deg,#7a0000,#ff3d00 45%,#ffb300) 0 0/100% 200%;-webkit-background-clip:text;background-clip:text;color:transparent!important;-webkit-text-fill-color:transparent;text-shadow:none!important;animation:rnfi 1.6s ease-in-out infinite alternate}
+.name_royal{background:linear-gradient(90deg,#ffd66b,#c084fc,#ffd66b) 0 0/250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent!important;-webkit-text-fill-color:transparent;text-shadow:none!important;animation:rnsh 3.5s linear infinite;filter:drop-shadow(0 0 5px rgba(192,132,252,.6))}
+.font_comic{font-family:'Bangers',cursive;font-weight:400;letter-spacing:1px}
+.font_round{font-family:'Comfortaa',cursive;font-weight:400;font-weight:700}
+.font_script{font-family:'Kaushan Script',cursive;font-weight:400;}
+.font_sport{font-family:'Russo One',cursive;font-weight:400;}
+.font_type{font-family:'Special Elite',cursive;font-weight:400;}
+.font_west{font-family:'Rye',cursive;font-weight:400;}
+.font_tall{font-family:'Bebas Neue',cursive;font-weight:400;letter-spacing:1.5px;font-size:1.1em}
+.font_elegant{font-family:'Satisfy',cursive;font-weight:400;}
+.font_army{font-family:'Black Ops One',cursive;font-weight:400;}
+.font_groove{font-family:'Righteous',cursive;font-weight:400;}
+.rfont_comic{font-family:'Bangers',cursive;font-weight:400!important;letter-spacing:1px}
+.rfont_round{font-family:'Comfortaa',cursive;font-weight:400!important;font-weight:700!important}
+.rfont_script{font-family:'Kaushan Script',cursive;font-weight:400!important;}
+.rfont_sport{font-family:'Russo One',cursive;font-weight:400!important;}
+.rfont_west{font-family:'Rye',cursive;font-weight:400!important;}
+.rfont_tall{font-family:'Bebas Neue',cursive;font-weight:400!important;letter-spacing:2px}
+.rfont_elegant{font-family:'Satisfy',cursive;font-weight:400!important;}
+.rfont_army{font-family:'Black Ops One',cursive;font-weight:400!important;}
+.rname_candy{background:linear-gradient(90deg,#ff9ad5,#ffd6a5,#a0e7ff);-webkit-background-clip:text;background-clip:text;color:transparent!important;-webkit-text-fill-color:transparent;text-shadow:none!important;}
+.rname_ocean{background:linear-gradient(90deg,#3ddbc8,#2f80ed,#3ddbc8) 0 0/250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent!important;-webkit-text-fill-color:transparent;text-shadow:none!important;animation:rnsh 4s linear infinite}
+.rname_toxic{color:#c6ff4d!important;text-shadow:0 0 8px #7cff00,0 0 18px rgba(124,255,0,.6)}
+.rname_sunset{background:linear-gradient(90deg,#ff5f6d,#ffc371);-webkit-background-clip:text;background-clip:text;color:transparent!important;-webkit-text-fill-color:transparent;text-shadow:none!important;filter:drop-shadow(0 0 6px rgba(255,95,109,.5))}
+.rname_chrome{background:linear-gradient(180deg,#fff 0%,#9aa7b0 45%,#4b5660 50%,#dfe7ec 100%);-webkit-background-clip:text;background-clip:text;color:transparent!important;-webkit-text-fill-color:transparent;text-shadow:none!important;filter:drop-shadow(0 1px 0 rgba(0,0,0,.6))}
+.rname_holo{background:linear-gradient(90deg,#ff9a9e,#a1c4fd,#d4fc79,#fbc2eb,#ff9a9e) 0 0/300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent!important;-webkit-text-fill-color:transparent;text-shadow:none!important;animation:rnsh 4s linear infinite}
+.rname_3d{color:#fff!important;text-shadow:1px 1px 0 #ff3fd8,2px 2px 0 #b5179e,3px 3px 0 #7209b7}
+.rname_pink{color:#ffe1f7!important;text-shadow:0 0 6px #ff3fd8,0 0 14px #ff3fd8,0 0 24px rgba(255,63,216,.6)}
+.msg_forest{background:linear-gradient(135deg,#1e5631,#3c8d2f);color:#eaffde}
+.msg_sunset{background:linear-gradient(135deg,#ff5f6d,#ffc371);color:#2b0d00}
+.msg_berry{background:linear-gradient(135deg,#6a0572,#ab83a1);color:#fff}
+.msg_sky{background:#cfe9ff;color:#0b2a44}
+.msg_coffee{background:linear-gradient(135deg,#4b2e1e,#8a5a3b);color:#ffe9d2}
+.msg_mono{background:#f4f4f4;color:#111}
+.msg_retro{background:#fff3c4;color:#3b2400;box-shadow:3px 3px 0 #ff6b6b}
+.msg_toxic{background:#0d1a00;color:#c6ff4d;box-shadow:inset 0 0 0 1.5px #7cff00,0 0 10px rgba(124,255,0,.4)}
+.msg_peach{background:linear-gradient(135deg,#ffd1b3,#ffb3c6);color:#3a1020}
+.msg_royal{background:linear-gradient(135deg,#2e1065,#6d28d9);color:#ffe9a3;box-shadow:inset 0 0 0 1px #ffd66b}
+.msg_holo{background:linear-gradient(120deg,#ff9a9e,#a1c4fd,#d4fc79,#fbc2eb) 0 0/300% 300%;color:#1b1b2f;animation:rau 6s ease-in-out infinite}
+.msg_ice{background:linear-gradient(135deg,rgba(255,255,255,.85),rgba(186,230,253,.85));color:#0c3550;box-shadow:inset 0 0 0 1px #fff}
+.room_midnight{--rbg:radial-gradient(90% 70% at 80% 0,rgba(99,102,241,.45),transparent 60%),linear-gradient(170deg,#0f172a,#020617);--rbd:rgba(129,140,248,.5);}
+.room_desert{--rbg:radial-gradient(70% 50% at 70% 20%,#ffd27a,transparent 60%),linear-gradient(180deg,#e9a25a,#b35c2e 55%,#5b2a17);--rbd:rgba(255,210,122,.55);}
+.room_cyber{--rbg:repeating-linear-gradient(90deg,rgba(0,240,255,.08) 0 1px,transparent 1px 22px),linear-gradient(180deg,#140028,#2b0057 60%,#00121f);--rbd:#00f0ff;}
+.room_candy{--rbg:radial-gradient(60% 50% at 20% 20%,#ffd6e8,transparent 60%),radial-gradient(60% 50% at 80% 80%,#c7f9ff,transparent 60%),linear-gradient(135deg,#ff9ad5,#b388ff);--rbd:rgba(255,255,255,.6);}
+.room_arctic{--rbg:radial-gradient(80% 60% at 50% 0,rgba(255,255,255,.55),transparent 60%),linear-gradient(180deg,#7dd3fc,#1e40af);--rbd:rgba(224,242,254,.7);}
+.room_jungle{--rbg:radial-gradient(60% 50% at 30% 10%,rgba(163,230,53,.45),transparent 60%),linear-gradient(170deg,#14532d,#052e16);--rbd:rgba(163,230,53,.5);}
+.room_vapor{--rbg:linear-gradient(180deg,#ff71ce 0%,#b967ff 45%,#01cdfe 100%);--rbd:rgba(255,251,150,.6);}
+.room_storm{--rbg:radial-gradient(40% 30% at 70% 20%,rgba(255,255,255,.35),transparent 60%),linear-gradient(180deg,#334155,#0f172a);--rbd:rgba(148,163,184,.6);animation:rstm 7s steps(1) infinite}
+.room_rose{--rbg:radial-gradient(60% 50% at 80% 10%,rgba(255,77,109,.5),transparent 60%),linear-gradient(170deg,#4c0519,#1f0a12);--rbd:rgba(255,77,109,.55);}
+@keyframes rstm{0%,93%,100%{filter:none}94%{filter:brightness(1.8)}96%{filter:brightness(1.2)}97%{filter:brightness(1.9)}}@keyframes fbub{50%{transform:translateY(-4px) scale(1.1)}}@keyframes fsw{50%{transform:rotate(-14deg)}}@keyframes fbf{50%{transform:translate(-2px,-3px) rotate(-12deg) scaleX(.8)}}.rm .room_storm,.rm .msg_holo,.rm .name_holo,.rm .name_royal,.rm .rname_holo,.rm .rname_ocean{animation:none}
+.rmw.lay_studio,.rinfs.lay_studio{--rac:#3ddbc8}.lay_studio{--rbg:repeating-linear-gradient(90deg,rgba(61,219,200,.05) 0 1px,transparent 1px 18px),radial-gradient(70% 60% at 50% 0,rgba(61,219,200,.22),transparent 60%),linear-gradient(180deg,#151c22,#0a0f13);--rbd:rgba(61,219,200,.45);--rspk:#3ddbc8}
+.rmw.lay_studio .seat,.rmw.lay_studio .seat:nth-child(n){background:linear-gradient(170deg,#1f2a33,#11181e);box-shadow:inset 0 0 0 1px rgba(61,219,200,.35)}.rmw.lay_studio .seat.empty{background:transparent;box-shadow:none;border:2px dashed rgba(61,219,200,.4)}.rmw.lay_studio .rstg .seat.spk{box-shadow:0 0 0 2px #3ddbc8,0 0 20px rgba(61,219,200,.6)}
+.lpv.lay_studio .lps{display:flex;gap:4px}.lpv.lay_studio .lps i{width:16px;height:22px;border-radius:5px;background:#1f2a33;box-shadow:inset 0 0 0 1px #3ddbc8}.lpv.lay_studio .lpc i{background:rgba(61,219,200,.3);height:8px}
+.rmw.lay_sakura,.rinfs.lay_sakura{--rac:#ff8fc7}.lay_sakura{--rbg:radial-gradient(3px 3px at 15% 20%,#ffd1e8 50%,transparent 51%),radial-gradient(3px 3px at 70% 30%,#ffd1e8 50%,transparent 51%),radial-gradient(2.5px 2.5px at 40% 80%,#ffd1e8 50%,transparent 51%),radial-gradient(80% 60% at 20% 0,rgba(255,143,199,.45),transparent 60%),linear-gradient(170deg,#3b1530,#1a0b1a);--rbd:#ff8fc7;--rspk:#ff8fc7}
+.rmw.lay_sakura .rstg{box-shadow:inset 0 0 0 1.5px #ff8fc7,0 0 22px rgba(255,143,199,.35),0 0 0 14px var(--bg)!important}.rmw.lay_sakura .seat.empty .sav{border-color:rgba(255,143,199,.7)!important;color:#ffb3da!important}.rmw.lay_sakura .rstg .seat.spk .sav{box-shadow:0 0 0 3px #fff,0 0 0 6px #ff8fc7,0 0 24px #ff8fc7}.rmw.lay_sakura .rmtop .rft:not([class*="rfont_"]){text-shadow:0 0 10px rgba(255,143,199,.8)}
+.lpv.lay_sakura{background:linear-gradient(170deg,#3b1530,#1a0b1a)}.lpv.lay_sakura .lps i:first-child{box-shadow:0 0 6px #ff8fc7,0 0 0 2px #ff8fc7}
+.rmw.lay_arcade,.rinfs.lay_arcade{--rac:#4dff88}.lay_arcade{--rbg:repeating-linear-gradient(0deg,rgba(0,0,0,.25) 0 2px,transparent 2px 4px),radial-gradient(70% 60% at 50% 100%,rgba(77,255,136,.25),transparent 60%),linear-gradient(180deg,#05120a,#000);--rbd:#4dff88;--rspk:#4dff88}
+.rmw.lay_arcade .seat .sav,.rmw.lay_arcade .seat .sav .av,.rmw.lay_arcade .seat .sav .av img{border-radius:6px!important}.rmw.lay_arcade .seat.empty .sav{border:2px solid rgba(77,255,136,.6)!important;border-radius:6px!important;color:#4dff88!important;background:transparent!important}.rmw.lay_arcade .rstg .seat.spk .sav{box-shadow:0 0 0 2.5px #4dff88,0 0 16px rgba(77,255,136,.8)}.rmw.lay_arcade .snm{font-family:ui-monospace,Menlo,monospace}.rmw.lay_arcade .seat.spk .snm::after{filter:hue-rotate(-40deg)}.rmw.lay_arcade .rmtop .rft:not([class*="rfont_"]){font-family:'Press Start 2P',ui-monospace,monospace;font-size:14px;color:#4dff88}
+.lpv.lay_arcade{background:#000}.lpv.lay_arcade .lps{grid-template-columns:repeat(4,1fr)}.lpv.lay_arcade .lps i{border-radius:3px;width:14px;height:14px;background:#4dff88}.lpv.lay_arcade .lpc i{height:5px;background:rgba(77,255,136,.35)}
+.rmw.lay_lounge,.rinfs.lay_lounge{--rac:#ffd66b}.lay_lounge{--rbg:radial-gradient(45% 50% at 50% 0,rgba(255,214,107,.35),transparent 70%),radial-gradient(90% 60% at 50% 110%,rgba(124,58,237,.6),transparent 65%),linear-gradient(180deg,#1b0f2e,#0e0717);--rbd:rgba(255,214,107,.5);--rspk:#ffd66b}
+.rmw.lay_lounge .seats::after{background:none!important;content:"🎷";display:grid;place-items:center;font-size:34px;filter:drop-shadow(0 0 12px rgba(255,214,107,.7))}.rmw.lay_lounge .rstg .seat.spk .sav{box-shadow:0 0 0 3px #ffd66b,0 0 22px rgba(255,214,107,.7)}
+.lpv.lay_lounge{background:linear-gradient(180deg,#1b0f2e,#0e0717)}.lpv.lay_lounge .lps{grid-template-columns:repeat(3,1fr)}.lpv.lay_lounge .lps i:nth-child(1){grid-column:2;grid-row:1;width:20px;height:20px;background:#ffd66b}.lpv.lay_lounge .lps i:nth-child(2){grid-column:1;grid-row:1;margin-top:8px}.lpv.lay_lounge .lps i:nth-child(3){grid-column:3;grid-row:1;margin-top:8px}.lpv.lay_lounge .lps i:nth-child(4){display:none}.lpv.lay_lounge .lpc i:nth-child(2){justify-self:end;background:#c084fc}
+.rmw.lay_crystal,.rinfs.lay_crystal{--rac:#9ad8ff}.lay_crystal{--rbg:linear-gradient(135deg,rgba(255,255,255,.18) 0 20%,transparent 20% 50%,rgba(255,255,255,.1) 50% 62%,transparent 62%),radial-gradient(80% 70% at 50% 0,rgba(154,216,255,.45),transparent 60%),linear-gradient(180deg,#1b3a5c,#0b1626);--rbd:rgba(224,242,254,.7);--rspk:#9ad8ff}
+.rmw.lay_crystal .seat,.rmw.lay_crystal .seat:nth-child(n){background:linear-gradient(160deg,rgba(255,255,255,.28),rgba(255,255,255,.06));backdrop-filter:blur(6px);box-shadow:inset 0 0 0 1px rgba(255,255,255,.45)}.rmw.lay_crystal .seat.empty{background:transparent;box-shadow:none;border:2px dashed rgba(224,242,254,.55)}.rmw.lay_crystal .rstg .seat.spk{box-shadow:0 0 0 2px #e0f2fe,0 0 24px rgba(154,216,255,.9)}
+.lpv.lay_crystal{background:linear-gradient(180deg,#1b3a5c,#0b1626)}.lpv.lay_crystal .lps{display:flex;gap:4px}.lpv.lay_crystal .lps i{width:16px;height:22px;border-radius:5px;background:linear-gradient(160deg,rgba(255,255,255,.6),rgba(255,255,255,.15))}.lpv.lay_crystal .lpc i{background:rgba(154,216,255,.35);height:8px}
+.pcov.cover_ocean,.cvpv.cover_ocean{background:radial-gradient(130% 120% at 85% 0%,#38d6c4 0%,#0f6b7d 40%,rgba(7,26,48,.9) 75%,transparent 100%)}
+.pcov.cover_sunset,.cvpv.cover_sunset{background:radial-gradient(130% 120% at 85% 0%,#ffc371 0%,#ff5f6d 40%,rgba(60,10,30,.9) 75%,transparent 100%)}
+.pcov.cover_forest,.cvpv.cover_forest{background:radial-gradient(130% 120% at 85% 0%,#a3e635 0%,#166534 40%,rgba(5,46,22,.9) 75%,transparent 100%)}
+.pcov.cover_neon,.cvpv.cover_neon{background:repeating-linear-gradient(90deg,rgba(255,255,255,.05) 0 1px,transparent 1px 20px),radial-gradient(120% 120% at 10% 0%,#ff3fd8 0%,transparent 55%),radial-gradient(120% 120% at 95% 10%,#22d3ee 0%,transparent 55%),linear-gradient(180deg,#120a24,transparent)}
+.pcov.cover_galaxy,.cvpv.cover_galaxy{background:radial-gradient(1.5px 1.5px at 12% 20%,#fff 50%,transparent 51%),radial-gradient(1px 1px at 60% 30%,#fff 50%,transparent 51%),radial-gradient(1.5px 1.5px at 85% 60%,#fff 50%,transparent 51%),radial-gradient(1px 1px at 35% 70%,#fff 50%,transparent 51%),radial-gradient(120% 110% at 70% 0%,#7c3aed 0%,#1e1b4b 50%,transparent 100%)}
+.pcov.cover_aurora,.cvpv.cover_aurora{background:linear-gradient(120deg,#22d3ee,#4ade80,#7c86ff,#f472b6,#22d3ee)}
+.pcov.cover_fire,.cvpv.cover_fire{background:radial-gradient(90% 100% at 50% 0%,#ffd000 0%,#ff6a00 30%,#b91c1c 60%,transparent 100%)}
+.pcov.cover_candy,.cvpv.cover_candy{background:radial-gradient(80% 90% at 20% 0,#ffd6e8,transparent 60%),radial-gradient(80% 90% at 90% 10%,#c7f9ff,transparent 60%),linear-gradient(180deg,#ff9ad5,transparent)}
+.pcov.cover_gold,.cvpv.cover_gold{background:linear-gradient(100deg,#b8860b 0%,#ffe9a3 25%,#f2c14e 45%,#fff6d0 55%,#d4a017 75%,#ffe9a3 100%)}
+.pcov.cover_city,.cvpv.cover_city{background:linear-gradient(0deg,#0d1317 0 8%,transparent 8%),repeating-linear-gradient(90deg,#141c26 0 18px,#1c2733 18px 30px,#0f151d 30px 44px),linear-gradient(180deg,#3b2a8a,#ff6fb5)}
+.pcov.cover_sakura,.cvpv.cover_sakura{background:radial-gradient(3px 3px at 20% 30%,#fff 50%,transparent 51%),radial-gradient(3px 3px at 75% 20%,#ffd1e8 50%,transparent 51%),radial-gradient(130% 120% at 85% 0%,#ff8fc7 0%,#9d174d 45%,transparent 100%)}
+.pcov.cover_mono,.cvpv.cover_mono{background:linear-gradient(180deg,#2a3138,transparent)}
+.pcov.cover_aurora,.cvpv.cover_aurora{background-size:300% 300%!important;animation:rau 10s ease-in-out infinite}.pcov.cover_city,.cvpv.cover_city{background-size:auto,auto 60%,auto!important;background-position:0 0,0 100%,0 0!important;background-repeat:no-repeat,repeat-x,no-repeat!important}.pcov.cover_gold{opacity:.85}.pcov[class*=cover_]{-webkit-mask:linear-gradient(180deg,#000 55%,transparent);mask:linear-gradient(180deg,#000 55%,transparent)}.rm .pcov.cover_aurora{animation:none}
+.ring_wave{--rgs:0 0 0 3px #3ddbc8,0 0 0 8px rgba(61,219,200,.35),0 0 0 14px rgba(61,219,200,.15);--rga:rgwv 1s ease-out infinite}
+.ring_fire{--rgs:0 0 0 3px #ffb400,0 0 18px 6px rgba(255,90,0,.85);--rga:rgfl .5s ease-in-out infinite alternate}
+.ring_rainbow{--rgs:0 0 0 3px #ff3fd8,0 0 0 6px #ffd66b,0 0 0 9px #3ddbc8;--rga:rghu 1.6s linear infinite}
+.ring_heart{--rgs:0 0 0 3px #ff4d6d,0 0 16px 4px rgba(255,77,109,.7);--rga:rghb .8s ease-in-out infinite}
+.ring_gold{--rgs:0 0 0 3px #ffd66b,0 0 22px 8px rgba(255,214,107,.75);--rga:rgfl .7s ease-in-out infinite alternate}
+.ring_ice{--rgs:0 0 0 3px #e0f7ff,0 0 16px 5px rgba(154,216,255,.85);--rga:rgfl 1s ease-in-out infinite alternate}
+.ring_neon{--rgs:0 0 0 2px #fff,0 0 0 5px #ff3fd8,0 0 24px 6px #ff3fd8;--rga:rgfl .45s steps(2) infinite alternate}
+.ring_galaxy{--rgs:0 0 0 3px #8b6bff,0 0 0 7px rgba(255,79,216,.45),0 0 28px 8px rgba(139,107,255,.8);--rga:rghu 3s linear infinite}
+.rmw .rstg .seat.spk[class*=ring_] .sav{box-shadow:var(--rgs)!important;animation:var(--rga)}.rgpv .av{box-shadow:var(--rgs);animation:var(--rga)}@keyframes rgwv{0%{filter:none}50%{filter:brightness(1.35)}}@keyframes rgfl{to{filter:brightness(1.4) saturate(1.3)}}@keyframes rghu{to{filter:hue-rotate(360deg)}}@keyframes rghb{0%,100%{transform:scale(1)}30%{transform:scale(1.07)}60%{transform:scale(.98)}}.rm .rmw .rstg .seat.spk[class*=ring_] .sav,.rm .rgpv .av{animation:none!important}
+.rent.entry_rocket{background:linear-gradient(90deg,#1e3a8a,#3b82f6,#93c5fd);animation-name:rentIn,entRk;animation-duration:4.2s,.7s;animation-timing-function:ease,cubic-bezier(.2,1.4,.4,1);animation-fill-mode:forwards,none;font-size:14px;padding:9px 16px}
+.rent.entry_car{background:linear-gradient(90deg,#7f1d1d,#ef4444,#fca5a5);animation-name:rentIn,entRk;animation-duration:4.2s,.7s;animation-timing-function:ease,cubic-bezier(.2,1.4,.4,1);animation-fill-mode:forwards,none;font-size:14px;padding:9px 16px}
+.rent.entry_dragon{background:linear-gradient(90deg,#064e3b,#10b981,#fde047);animation-name:rentIn,entBg;animation-duration:4.2s,.7s;animation-timing-function:ease,cubic-bezier(.2,1.4,.4,1);animation-fill-mode:forwards,none;font-size:14px;padding:9px 16px}
+.rent.entry_crown{background:linear-gradient(90deg,#b8860b,#ffe9a3,#f2c14e,#fff6d0,#d4a017);animation-name:rentIn,entBg;animation-duration:4.2s,.7s;animation-timing-function:ease,cubic-bezier(.2,1.4,.4,1);animation-fill-mode:forwards,none;font-size:14px;padding:9px 16px}
+.rent.entry_star{background:linear-gradient(90deg,#312e81,#7c3aed,#fde047);animation-name:rentIn,entPop;animation-duration:4.2s,.7s;animation-timing-function:ease,cubic-bezier(.2,1.4,.4,1);animation-fill-mode:forwards,none;font-size:14px;padding:9px 16px}
+.rent.entry_neon{background:linear-gradient(90deg,#0b0b16,#0b0b16);animation-name:rentIn,entPop;animation-duration:4.2s,.7s;animation-timing-function:ease,cubic-bezier(.2,1.4,.4,1);animation-fill-mode:forwards,none;font-size:14px;padding:9px 16px}
+.rent.entry_fire{background:linear-gradient(90deg,#7c2d12,#f97316,#fde047);animation-name:rentIn,entRk;animation-duration:4.2s,.7s;animation-timing-function:ease,cubic-bezier(.2,1.4,.4,1);animation-fill-mode:forwards,none;font-size:14px;padding:9px 16px}
+.rent.entry_wings{background:linear-gradient(90deg,#e0f2fe,#ffffff,#fef3c7);animation-name:rentIn,entPop;animation-duration:4.2s,.7s;animation-timing-function:ease,cubic-bezier(.2,1.4,.4,1);animation-fill-mode:forwards,none;font-size:14px;padding:9px 16px}
+.rent.entry_unicorn{background:linear-gradient(90deg,#f472b6,#a78bfa,#60a5fa,#4ade80);animation-name:rentIn,entBg;animation-duration:4.2s,.7s;animation-timing-function:ease,cubic-bezier(.2,1.4,.4,1);animation-fill-mode:forwards,none;font-size:14px;padding:9px 16px}
+.rent.entry_storm{background:linear-gradient(90deg,#1e293b,#475569,#facc15);animation-name:rentIn,entPop;animation-duration:4.2s,.7s;animation-timing-function:ease,cubic-bezier(.2,1.4,.4,1);animation-fill-mode:forwards,none;font-size:14px;padding:9px 16px}
+.rent.entry_neon{color:#ffe1f7;box-shadow:inset 0 0 0 1.5px #ff3fd8,0 0 18px #ff3fd8}.rent.entry_wings,.rent.entry_crown{color:#2b1a00}.rent .ene{display:inline-block;font-size:1.3em;margin-right:4px;animation:entE 1s ease-in-out infinite}@keyframes entRk{from{transform:translateX(-120%) skewX(-12deg)}}@keyframes entBg{from{transform:scale(.4);opacity:0;filter:blur(6px)}}@keyframes entPop{from{transform:translateY(-30px) scale(.8);opacity:0}}@keyframes entE{50%{transform:translateY(-3px) rotate(-8deg)}}.stp .rent{position:static;animation:none!important;margin:0;font-size:11px!important;padding:6px 10px!important;max-width:100%}.rm .rent .ene{animation:none}
 </style><dialog id="vx" class="vx" aria-label="Klip düzenleyici">
 <div class="vxh"><button type="button" class="vxi" id="vxc" aria-label="Vazgeç"><svg><use href="#i-x"/></svg></button><b>Düzenle</b><button type="button" class="vxok" id="vxd">Bitti</button></div>
 <div class="vxw" id="vxw"><div class="vxs" id="vxs"><canvas id="vxbg" width="27" height="48" hidden></canvas><video id="vxv" playsinline muted loop preload="auto"></video><div class="vxgr" aria-hidden="true"></div><div class="vxo" id="vxo"></div><span class="vxpl" id="vxpl" hidden><svg><use href="#i-play"/></svg></span><div class="vxtr" id="vxtr" hidden><svg><use href="#i-trash"/></svg></div></div></div>
@@ -1315,7 +1455,7 @@ async function renderProfile(k){
  if(self)pa+='<button class="ed" data-edit>'+ic("edit")+tr("Düzenle")+'</button><button class="ed pdl" data-go="off" aria-label="'+tr("İndirilenler")+'">'+ic("off")+(OFF.size?' <small>'+OFF.size+'</small>':'')+'</button>';
  else if(BLK.has(id))pa+='<button class="b3 fx" data-unblk="'+esc(id)+'">Engeli kaldır</button><button class="b3 pmore" data-pm="'+esc(id)+'" aria-label="Diğer seçenekler">'+ic("more")+'</button>';
  else pa+=folBtn(id,!!(f&&f.on))+'<button class="b3 pmsg" data-dm="'+esc(id)+'" aria-label="'+tr("Mesaj")+'">'+ic("chat")+'</button><button class="b3 pmore" data-pm="'+esc(id)+'" aria-label="Diğer seçenekler">'+ic("more")+'</button>';
- let h='<div class="pw pd"><span class="pcov" aria-hidden="true"></span>'+(self?gear.replace('<button class="ib"',wal+'<button class="ib"'):"")+'<div class="ph pdh"><span class="pfw" style="position:relative;display:inline-grid">'+av(p,92)+pfq+'</span><div class="pa pdb'+(self?'':' po')+'">'+pa+'</div></div>'
+ const cov=(STY.get(id)||{}).cover;let h='<div class="pw pd"><span class="pcov'+(cov?" "+cov:"")+'" aria-hidden="true"></span>'+(self?gear.replace('<button class="ib"',wal+'<button class="ib"'):"")+'<div class="ph pdh"><span class="pfw" style="position:relative;display:inline-grid">'+av(p,92)+pfq+'</span><div class="pa pdb'+(self?'':' po')+'">'+pa+'</div></div>'
   +'<div class="pn pdn"><h1>'+uN(id,p.username)+'</h1>'+(p.bio?'<p class="pb">'+esc(p.bio)+'</p>':'')+cityLine(p)+'</div></div>';
  h+='<div class="pn"><div class="pst">'+'<button class="pcn" data-fls="followers" data-id="'+esc(id)+'"><b id="fcn">'+nf(f?f.n:0)+'</b>takipçi</button><button class="pcn" data-fls="following" data-id="'+esc(id)+'"><b id="fgn">'+nf(f?f.m:0)+'</b>takip</button></div></div>';
  h+=ECO_OK?'<div class="pdc"><div class="psup" id="psup"></div><div id="plv"></div></div>':'';
@@ -1921,12 +2061,13 @@ if(EN)Object.assign(EN,{"Jeton bakiyen": "Coin balance", "Paketler": "Packages",
 let WAL=null,SUBS=[],INV=new Map(),STORE=[],CAT=[],ECO_OK=true;const STY=new Map();
 const NOTEX=m=>/does not exist|schema cache|PGRST20|PGRST205|404/i.test(m||"");
 const FONTFAM={font_neon:"Monoton",font_retro:"'Press Start 2P'",font_hand:"Pacifico",font_bold:"Bungee"};
-let fontsOn=false;function loadFonts(){if(fontsOn)return;fontsOn=true;const l=document.createElement("link");l.rel="stylesheet";l.href="https://fonts.googleapis.com/css2?family=Audiowide&family=Bungee&family=Creepster&family=Lobster&family=Monoton&family=Orbitron:wght@800&family=Pacifico&family=Permanent+Marker&family=Press+Start+2P&family=Rubik+Glitch&display=swap";document.head.appendChild(l)}
+let fontsOn=false;function loadFonts(){if(fontsOn)return;fontsOn=true;const l=document.createElement("link");l.rel="stylesheet";l.href="https://fonts.googleapis.com/css2?family=Audiowide&family=Bungee&family=Creepster&family=Lobster&family=Monoton&family=Orbitron:wght@800&family=Pacifico&family=Permanent+Marker&family=Press+Start+2P&family=Rubik+Glitch&family=Bangers&family=Comfortaa:wght@700&family=Kaushan+Script&family=Russo+One&family=Special+Elite&family=Rye&family=Bebas+Neue&family=Satisfy&family=Black+Ops+One&family=Righteous&display=swap";document.head.appendChild(l)}
 /* Başkalarının taktığı süslemeler (çerçeve, isim efekti, yazı tipi, rozet, mesaj rengi) */
 async function loadStyles(ids){ids=[...new Set(ids)].filter(i=>i&&UUID.test(i)&&!STY.has(i));if(!ids.length||!remote||!ECO_OK)return;ids.forEach(i=>STY.set(i,{}));
  try{const r=await api("/rest/v1/doredor_inventory?select=user_id,item_id&equipped=is.true&user_id=in.("+ids.join(",")+")")||[];r.forEach(x=>{const o=STY.get(x.user_id)||{};o[x.item_id.split("_")[0]]=x.item_id;STY.set(x.user_id,o)});if(r.some(x=>/^r?font_/.test(x.item_id)))loadFonts();await fanLoad(ids)}
  catch(e){if(NOTEX(e.message))ECO_OK=false}}
-const layPv=id=>'<span class="lpv '+id+'"><span class="lps"><i></i><i></i><i></i><i></i></span><span class="lpc"><i></i><i></i><i></i></span></span>';
+const LAYB={lay_studio:"lay_galaxy",lay_sakura:"lay_neon",lay_arcade:"lay_wave",lay_lounge:"lay_camp",lay_crystal:"lay_galaxy"},layOk=id=>/^lay_(wave|camp|galaxy|studio|sakura|arcade|lounge|crystal)$/.test(id||""),layBase=id=>layOk(id)?(LAYB[id]||id):"lay_neon",layCls=id=>layOk(id)?(LAYB[id]?LAYB[id]+" "+id:id):"lay_neon";
+const layPv=id=>'<span class="lpv '+layCls(id)+'"><span class="lps"><i></i><i></i><i></i><i></i></span><span class="lpc"><i></i><i></i><i></i></span></span>';
 const BADGE={badge_star:"★",badge_crown:"👑",badge_fire:"🔥",badge_note:"🎵",badge_mic:"🎙️",badge_diamond:"💎",badge_bolt:"⚡",badge_heart:"💜",badge_alien:"👽",badge_moon:"🌙",badge_wave:"🌊",badge_dj:"🎧"};
 const frameCls=id=>{const st=id&&STY.get(id);return st&&st.frame?" fr "+st.frame:""};
 /* Kullanıcı adı: isim efekti, yazı tipi ve rozetle */
@@ -1958,7 +2099,7 @@ function lvInfo(id){const s=LV.get(id)||{xp:0,pop:0},l=lvOf(s.xp),p=lvOf(s.pop),
   +'<h3>'+tr("Seviye avantajları")+'</h3><ul class="lvp">'+LV_PERKS.map(x=>row("Lv",l,x)).join("")+'</ul><h3>'+tr("Popülerlik avantajları")+'</h3><ul class="lvp">'+POP_PERKS.map(x=>row("⭐",p,x)).join("")+'</ul>';
  openD($("#lvd"))}
 /* Odaya giriş animasyonu (Lv10+) */
-async function lvEntry(u){if(!R||!u||(S&&u===S.uid))return;await Promise.all([lvLoad([u]),getProfiles([u]),loadStyles([u])]);const s=LV.get(u);if(!s||!R||R.min)return;const l=lvOf(s.xp);if(l<10)return;
+async function lvEntry(u){if(!R||!u||(S&&u===S.uid))return;await Promise.all([lvLoad([u]),getProfiles([u]),loadStyles([u])]);const s=LV.get(u)||{xp:0},en=(STY.get(u)||{}).entry;if(!R||R.min)return;const l=lvOf(s.xp);if(en){const box=$("#rbody");if(!box)return;const el=document.createElement("div");el.className="rent "+en;el.innerHTML='<i class="ene">'+(ENTE[en]||"✨")+'</i><span class="rent-glow">'+uN(u)+'</span> '+tr("odaya geldi");box.appendChild(el);setTimeout(()=>el.remove(),4300);return}if(l<10)return;
  const box=$("#rbody");if(!box)return;const el=document.createElement("div");el.className="rent "+lvTier(l);el.innerHTML=(l>=50?'💫 ':l>=30?'✨ ':'🚪 ')+'<span class="'+(l>=30?"rent-glow":"")+'">'+uN(u)+'</span> '+tr("odaya geldi");box.appendChild(el);setTimeout(()=>el.remove(),l>=50?5200:3600);
  if(l>=50&&typeof gfxEl==="function"&&!RMOT){try{gfxEl();gfxSize();confetti(GFX.W/2,GFX.H*.3,90,["#ffd66b","#ff4fd8","#fff"],12)}catch(e){}}}
 /* Ana sayfa: Yükselen yıldızlar (⭐25+) */
@@ -2012,8 +2153,8 @@ $("#fcef").addEventListener("submit",async e=>{e.preventDefault();if(!FCE||!S)re
   FCL.delete(S.uid);[...FAN.entries()].forEach(([u,x])=>{if(x.owner===S.uid)FAN.delete(u)});closeD($("#fce"));toast(tr("Kulübün kaydedildi."));if(view==="me")paintFan(S.uid,true)}catch(er){toast(er.message)}finally{b.disabled=false}});
 async function fcWear(owner,on){if(!S||!me)return;try{await api("/rest/v1/doredor_profiles?user_id=eq."+S.uid,json("PATCH",{fan_of:on?null:owner}),true);me.fan_of=on?null:owner;const p=P.get(S.uid);if(p)p.fan_of=me.fan_of;await fanLoad([S.uid]);toast(tr(on?"Rozet çıkarıldı.":"Rozet profiline takıldı."));paintFan(owner,false)}catch(e){toast(e.message)}}
 function uN(id,name){const st=(id&&STY.get(id))||{},p=id&&P.get(id);let b="";const fb=id&&FAN.get(id);if(fb)b=fcChip(fb);
- else if(st.badge==="badge_age"){const t=p&&p.created_at?Date.parse(p.created_at):0;if(t){const mo=Math.max(1,Math.floor((Date.now()-t)/2629800000)),y=mo>=12;b='<i class="ubd" title="'+esc(y?Math.floor(mo/12)+" "+tr("yıllık üye"):mo+" "+tr("aylık üye"))+'">'+(y?Math.floor(mo/12)+tr("y"):mo+tr("a"))+'</i>'}}
- else if(st.badge&&BADGE[st.badge])b='<i class="ubd ej '+st.badge+'">'+BADGE[st.badge]+'</i>';
+ else if(0){const t=p&&p.created_at?Date.parse(p.created_at):0;if(t){const mo=Math.max(1,Math.floor((Date.now()-t)/2629800000)),y=mo>=12;b='<i class="ubd" title="'+esc(y?Math.floor(mo/12)+" "+tr("yıllık üye"):mo+" "+tr("aylık üye"))+'">'+(y?Math.floor(mo/12)+tr("y"):mo+tr("a"))+'</i>'}}
+ else if(0)b='<i class="ubd ej '+st.badge+'">'+BADGE[st.badge]+'</i>';
  const n=String(name||(p&&p.username)||"?").replace(/^@/,"");
  return'<span class="nm'+(st.name?" "+st.name:"")+(st.font?" "+st.font:"")+'" data-nt="@'+esc(n)+'">@'+esc(n)+'</span>'+b+lvChip(id)+champChip(id)}
 async function loadEco(){if(!remote||!S||!ECO_OK)return;
@@ -2026,7 +2167,7 @@ const subEnd=p=>{const x=SUBS.filter(s=>s.plan===p).sort((a,b)=>Date.parse(b.end
 const coinChip=()=>'<button class="coin" data-go="shop" aria-label="'+tr("Jeton bakiyen")+'">'+ic("coin")+'<b class="wc">'+coins().toLocaleString(LANG==="en"?"en-US":"tr-TR")+'</b></button>';
 function paintCoins(){$$(".wc").forEach(x=>x.textContent=(coins()).toLocaleString(LANG==="en"?"en-US":"tr-TR"))}
 async function loadCat(){if(CAT.length)return;try{CAT=await api("/rest/v1/doredor_catalog?select=*&order=sort")||[]}catch(e){if(NOTEX(e.message))ECO_OK=false}}
-async function loadStore(){if(STORE.length)return;try{STORE=await api("/rest/v1/doredor_store_items?select=*&order=category,sort")||[]}catch(e){if(NOTEX(e.message))ECO_OK=false}}
+async function loadStore(){if(STORE.length)return;try{STORE=(await api("/rest/v1/doredor_store_items?select=*&order=category,sort")||[]).filter(x=>x.category!=="badge")}catch(e){if(NOTEX(e.message))ECO_OK=false}}
 const ecoOff='<div class="em">'+'<svg><use href="#i-coin"/></svg>'+'<h2>'+"Çok yakında"+'</h2><p>'+"Jeton, mağaza ve odalar etkinleştiriliyor."+'</p></div>';
 
 /* ---------- Paketler: jeton, premium, büyük oda ---------- */
@@ -2064,10 +2205,10 @@ async function buyPack(id,track){if(!S)return openAuth();const pr=CP[id];if(!pr)
 function openBuy(id){if(!S)return openAuth();if(PLAY())return playBuy(id);const c=CAT.find(x=>x.id===id);if(!c)return;$("#odt").textContent=c.label;$("#odp").textContent=nf(c.price_try)+" TL";$("#odf").dataset.item=id;fillBill($("#odf"));openD($("#od"))}
 
 /* ---------- Mağaza ---------- */
-const SCATS=[["frame","Çerçeveler"],["msg","Mesaj renkleri"],["badge","Rozetler"],["name","İsim efektleri"],["font","Yazı efektleri"],["room","Oda temaları"],["rfont","Oda yazıları"],["layout","Oda düzenleri"],["rname","Oda isimleri"]];let scat="frame";
+const SCATS=[["frame","Çerçeveler"],["cover","Profil kapakları"],["name","İsim efektleri"],["font","Yazı efektleri"],["msg","Mesaj renkleri"],["ring","Konuşma efektleri"],["entry","Giriş efektleri"],["room","Oda temaları"],["rfont","Oda yazıları"],["layout","Oda düzenleri"],["rname","Oda isimleri"]];let scat="frame";
 let STSOFT=0;
 /* Mağaza üç bölüm: Profil süsleri, Oda süsleri, Paketler (jeton, Premium, oda kapasitesi, özel oda) */
-const SGRP=[["profile","Profil",["frame","name","font","badge","msg"]],["room","Oda",["layout","room","rname","rfont"]],["pack","Paketler",[]]];
+const SGRP=[["profile","Profil",["frame","cover","name","font","msg","ring","entry"]],["room","Oda",["layout","room","rname","rfont"]],["pack","Paketler",[]]];
 const sgOf=c=>(SGRP.find(g=>g[2].includes(c))||SGRP[0])[0];
 const storeSeg=a=>'<div class="sseg" role="tablist">'+SGRP.map(([id,l])=>'<button role="tab" data-sg="'+id+'" aria-selected="'+(id===a)+'">'+ic(id==="profile"?"user":id==="room"?"room":"crown")+tr(l)+'</button>').join("")+'</div>';
 const roomLimit=()=>SUBS.some(x=>x.plan==="room10")?10:SUBS.some(x=>x.plan==="room6")?6:4;
@@ -2085,7 +2226,7 @@ async function renderStore(k){
  h+=SL.map(x=>{const own=INV.has(x.id),eq=INV.get(x.id)===true;let pv="";
   if(x.category==="frame")pv='<span class="av fr '+x.id+'" style="--s:62px;--h:180;font-size:26px">'+(myAv.avatar_url?'<img src="'+esc(pub(myAv.avatar_url))+'" alt="">':esc(myName[0].toUpperCase()))+'</span>';
   else if(x.category==="msg")pv='<span class="rmb '+x.id+'">'+tr("Merhaba oda!")+'</span>';
-  else if(x.category==="badge")pv='<span class="nm">@'+esc(myName)+'</span>'+(x.id==="badge_age"?'<i class="ubd">3'+tr("a")+'</i>':'<i class="ubd ej '+x.id+'">'+(BADGE[x.id]||"★")+'</i>');
+  else if(x.category==="cover"||x.category==="ring"||x.category==="entry")pv=extPv(x.id,myAv,myName,1);
   else if(x.category==="room")pv='<span class="rmc rsq '+x.id+'"><span class="rmi">'+ic("room")+'</span><b>'+tr("Gece sohbeti")+'</b></span>';
   else if(x.category==="rfont")pv='<b class="rft '+x.id+'">'+tr("Gece sohbeti")+'</b>';
   else if(x.category==="layout")pv=layPv(x.id);
@@ -2093,7 +2234,7 @@ async function renderStore(k){
   else pv='<span class="nm '+x.id+'" data-nt="@'+esc(myName)+'">@'+esc(myName)+'</span>';
   const roomc=/^(room|rfont|layout|rname)$/.test(x.category);
   return'<div class="sti'+(eq?" eq":"")+'"><div class="stp'+(roomc?' pvok" data-spv="'+x.id+'"':'"')+' style="position:relative">'+pv+(roomc?'<i class="pvh">'+tr("Önizle")+'</i>':'')+'</div><b>'+esc(tr(x.name))+'</b>'+(own?'<button class="'+(eq?"b3":"bt")+'" data-seq="'+x.id+'" data-on="'+(!eq)+'">'+tr(eq?"Kullanılıyor ✓":"Kullan")+'</button>':x.min_lv&&myLv()<x.min_lv?'<button class="b3 lvlk" disabled>🔒 Lv'+x.min_lv+' '+tr("gerekli")+'</button>':'<button class="bt" data-sbuy="'+x.id+'">'+(x.price?ic("coin")+(lvDisc()?'<s>'+x.price.toLocaleString(LANG==="en"?"en-US":"tr-TR")+'</s> ':'')+(x.price-Math.floor(x.price*lvDisc()/100)).toLocaleString(LANG==="en"?"en-US":"tr-TR"):tr("Ücretsiz al"))+'</button>')+'</div>'}).join("");
- h+='</div>';if(scat==="layout")h+='<p class="mu sm">'+tr("Oda düzeni koltukların şeklini, sahnenin renklerini ve sohbet akışını değiştirir. Standart düzen Neon Kulüp’tür; taktığın düzen açtığın tüm odalarda herkese görünür.")+'</p>';if(scat==="room"||scat==="rfont")h+='<p class="mu sm">'+tr("Taktığın oda teması ve yazısı, açtığın tüm odalarda herkese görünür.")+'</p>';if(scat==="badge")h+='<p class="mu sm">'+tr("Kıdem rozeti, isminin yanında kaç aydır (ya da yıldır) Doredor üyesi olduğunu gösterir.")+'</p>';
+ h+='</div>';if(scat==="layout")h+='<p class="mu sm">'+tr("Oda düzeni koltukların şeklini, sahnenin renklerini ve sohbet akışını değiştirir. Standart düzen Neon Kulüp’tür; taktığın düzen açtığın tüm odalarda herkese görünür.")+'</p>';if(scat==="room"||scat==="rfont")h+='<p class="mu sm">'+tr("Taktığın oda teması ve yazısı, açtığın tüm odalarda herkese görünür.")+'</p>';if(scat==="cover")h+='<p class="mu sm">'+tr("Profil kapağı, profilinin en üstündeki renkli alanı değiştirir.")+'</p>';if(scat==="ring")h+='<p class="mu sm">'+tr("Konuşma efekti, odada koltukta konuşurken fotoğrafının etrafında görünür.")+'</p>';if(scat==="entry")h+='<p class="mu sm">'+tr("Giriş efekti, bir odaya girdiğinde herkese özel bir duyuru olarak görünür.")+'</p>';
  const chx=soft&&main.querySelector(".ch")?main.querySelector(".ch").scrollLeft:null;main.innerHTML=h+foot;if(soft)main.scrollTop=keep;const ac=main.querySelector(".ch [aria-pressed=true]");if(chx!=null)ac.parentNode.scrollLeft=chx;else if(ac&&ac.parentNode.scrollTo)ac.parentNode.scrollTo({left:ac.offsetLeft-ac.parentNode.clientWidth/2+ac.offsetWidth/2})}
 async function storeBuy(id){if(!S)return openAuth();const x=STORE.find(i=>i.id===id);if(!x)return;
  if(coins()<x.price){toast(tr("Yetersiz jeton.")+" "+tr("Jeton al sayfasına geçiliyor."));return go("shop")}
@@ -2102,24 +2243,30 @@ async function storeBuy(id){if(!S)return openAuth();const x=STORE.find(i=>i.id==
 async function storeEquip(id,on,btn){if(btn){btn.disabled=true;btn.textContent="…"}try{await api("/rest/v1/rpc/doredor_equip",json("POST",{p_item:id,p_on:on}),true);STY.delete(S.uid);await loadEco();STSOFT=1;render()}catch(e){toast(e.message);if(btn)btn.disabled=false}}
 
 
+
+const ENTE={"entry_rocket": "🚀", "entry_car": "🏎️", "entry_dragon": "🐉", "entry_crown": "👑", "entry_star": "⭐", "entry_neon": "💡", "entry_fire": "🔥", "entry_wings": "🪽", "entry_unicorn": "🦄", "entry_storm": "⚡"};
+function extPv(id,u,n,big){const c=id.split("_")[0],a='<span class="av" style="--s:'+(big?46:34)+'px;width:'+(big?46:34)+'px;height:'+(big?46:34)+'px;font-size:'+(big?18:14)+'px">'+(u&&u.avatar_url?'<img src="'+esc(pub(u.avatar_url))+'" alt="">':esc(String(n||"?")[0].toUpperCase()))+'</span>';
+ if(c==="cover")return'<span class="cvpv '+id+'" style="display:block;width:'+(big?120:72)+'px;height:'+(big?62:44)+'px;border-radius:12px;position:relative;overflow:hidden;background-color:#151b22"></span>';
+ if(c==="ring")return'<span class="rgpv '+id+'" style="display:inline-grid;border-radius:50%">'+a+'</span>';
+ return'<span class="rent '+id+'"><i class="ene">'+(ENTE[id]||"✨")+'</i>@'+esc(String(n||"").slice(0,big?10:5))+'</span>'}
 /* ---------- Hızlı görünüm penceresi: profil ve oda süslerini anında önizle, al, tak ---------- */
-const QSM={profile:[["frame","Çerçeve"],["name","İsim efekti"],["font","Yazı"],["badge","Rozet"],["msg","Mesaj rengi"]],room:[["layout","Düzen"],["room","Tema"],["rname","İsim efekti"],["rfont","İsim yazısı"]]};
+const QSM={profile:[["frame","Çerçeve"],["cover","Kapak"],["name","İsim efekti"],["font","Yazı"],["msg","Mesaj rengi"],["ring","Konuşma"],["entry","Giriş"]],room:[["layout","Düzen"],["room","Tema"],["rname","İsim efekti"],["rfont","İsim yazısı"]]};
 const QS={mode:"profile",cat:"frame",sel:null};
 async function openQuick(mode,cat,id){if(!S)return openAuth();if(!remote)return;QS.mode=mode;QS.cat=cat||QSM[mode][0][0];QS.sel=id===undefined?null:id;
  $("#qsh").textContent=tr(mode==="room"?"Oda görünümü":"Profilini süsle");openD($("#qst"));$("#qsl").innerHTML='<p class="mu sm" style="padding:20px">'+tr("Yükleniyor…")+'</p>';
  await Promise.all([loadStore(),loadEco(),loadMe()]);if(QS.sel===null)QS.sel=eqOf(QS.cat);paintQuick()}
 const eqOf=c=>{for(const[k,v]of INV)if(v===true){const it=STORE.find(x=>x.id===k);if(it&&it.category===c)return k}return""};
 function qsStyle(){const st=Object.assign({},STY.get(S.uid)||{});const it=STORE.find(x=>x.id===QS.sel);const key=c=>({layout:"lay"}[c]||c);if(QS.sel==="")delete st[key(QS.cat)];else if(it)st[it.id.split("_")[0]]=it.id;return st}
-function roomMock(st,name){const L=/^lay_(wave|camp|galaxy)$/.test(st.lay||"")?st.lay:"lay_neon",my=me||{username:"sen"};
+function roomMock(st,name){const LC=layCls(st.lay),L=layBase(st.lay),my=me||{username:"sen"};
  const seat=(u,n,spk)=>'<div class="seat'+(spk?" spk":"")+'"><span class="sav">'+av(u,48,u.user_id||n)+'</span><span class="snm">@'+esc(n)+'</span></div>';
  const msg=(n,t,cl)=>'<div class="rmm"><span class="rav">'+av({username:n},26,n)+'</span><div><span class="rwho">@'+esc(n)+'</span><span class="rmb'+(cl?" "+cl:"")+'">'+esc(t)+'</span></div></div>';
- return'<div class="rmw '+L+'"><div class="rmtop"><div class="rmti"><b class="rft rnm'+(st.rfont?" "+st.rfont:"")+(st.rname?" "+st.rname:"")+'" data-t="'+esc(name)+'">'+esc(name)+'</b><span>'+tr("Müzik")+' · @'+esc(my.username)+'</span></div></div><div class="rstg'+(st.room?" "+st.room:"")+'" style="--h1:280;--h2:330"><div class="seats" style="--n:'+(L==="lay_wave"?4:L==="lay_camp"?3:2)+';--sz:48px">'+seat(my,my.username,1)+seat({username:"deniz"},"deniz_beats",0)+seat({username:"elif"},"lofi.elif",0)+'<div class="seat empty"><span class="sav">'+ic("plus")+'</span><span class="snm">'+tr("Boş")+'</span></div></div></div><div class="rchat">'+msg("deniz_beats","Bu ses çok temiz 🔥")+msg(my.username,tr("Hoş geldiniz!"),(STY.get(S.uid)||{}).msg)+'</div></div>'}
+ return'<div class="rmw '+LC+'"><div class="rmtop"><div class="rmti"><b class="rft rnm'+(st.rfont?" "+st.rfont:"")+(st.rname?" "+st.rname:"")+'" data-t="'+esc(name)+'">'+esc(name)+'</b><span>'+tr("Müzik")+' · @'+esc(my.username)+'</span></div></div><div class="rstg'+(st.room?" "+st.room:"")+'" style="--h1:280;--h2:330"><div class="seats" style="--n:'+(L==="lay_wave"?4:L==="lay_camp"?3:2)+';--sz:48px">'+seat(my,my.username,1)+seat({username:"deniz"},"deniz_beats",0)+seat({username:"elif"},"lofi.elif",0)+'<div class="seat empty"><span class="sav">'+ic("plus")+'</span><span class="snm">'+tr("Boş")+'</span></div></div></div><div class="rchat">'+msg("deniz_beats","Bu ses çok temiz 🔥")+msg(my.username,tr("Hoş geldiniz!"),(STY.get(S.uid)||{}).msg)+'</div></div>'}
 function profMock(st){const my=me||{username:"sen"},fr=st.frame;
- return'<div class="qpp">'+(fr?'<span class="av fr '+fr+'" style="--s:78px;--h:180;font-size:30px">'+(my.avatar_url?'<img src="'+esc(pub(my.avatar_url))+'" alt="">':esc(my.username[0].toUpperCase()))+'</span>':av(my,78,S.uid))+'<span class="nmw"><span class="nm'+(st.name?" "+st.name:"")+(st.font?" "+st.font:"")+'" data-nt="@'+esc(my.username)+'">@'+esc(my.username)+'</span>'+(st.badge?(st.badge==="badge_age"?'<i class="ubd">1'+tr("a")+'</i>':'<i class="ubd ej '+st.badge+'">'+(BADGE[st.badge]||"★")+'</i>'):'')+'</span><span class="rmb'+(st.msg?" "+st.msg:"")+'">'+tr("Merhaba oda!")+'</span></div>'}
+ return'<div class="qpp'+(st.cover?' qcv':'')+'">'+(st.cover?'<span class="cvpv qcvb '+st.cover+'"></span>':'')+'<span class="'+(st.ring?'rgpv '+st.ring:'')+'" style="display:inline-grid;border-radius:50%">'+(fr?'<span class="av fr '+fr+'" style="--s:78px;--h:180;font-size:30px">'+(my.avatar_url?'<img src="'+esc(pub(my.avatar_url))+'" alt="">':esc(my.username[0].toUpperCase()))+'</span>':av(my,78,S.uid))+'</span><span class="nmw"><span class="nm'+(st.name?" "+st.name:"")+(st.font?" "+st.font:"")+'" data-nt="@'+esc(my.username)+'">@'+esc(my.username)+'</span></span>'+(st.entry?'<span class="rent '+st.entry+'" style="position:static;animation:none;margin:0"><i class="ene">'+(ENTE[st.entry]||"✨")+'</i>@'+esc(my.username)+' '+tr("odaya geldi")+'</span>':'')+'<span class="rmb'+(st.msg?" "+st.msg:"")+'">'+tr("Merhaba oda!")+'</span></div>'}
 function qsItemPv(x){const my=me||{username:"sen"};if(!x)return'<span class="mu" style="font-size:24px">∅</span>';const c=x.category;
  if(c==="frame")return'<span class="av fr '+x.id+'" style="--s:46px;--h:180;font-size:18px">'+(my.avatar_url?'<img src="'+esc(pub(my.avatar_url))+'" alt="">':esc(my.username[0].toUpperCase()))+'</span>';
  if(c==="msg")return'<span class="rmb '+x.id+'" style="font-size:11px;padding:5px 9px">'+tr("Merhaba")+'</span>';
- if(c==="badge")return x.id==="badge_age"?'<i class="ubd">1'+tr("a")+'</i>':'<i class="ubd ej '+x.id+'" style="font-size:22px">'+(BADGE[x.id]||"★")+'</i>';
+ if(c==="cover"||c==="ring"||c==="entry")return extPv(x.id,my,my.username,0);
  if(c==="layout")return'<span style="transform:scale(.6)">'+layPv(x.id)+'</span>';
  if(c==="room")return'<span class="rmc rsq '+x.id+'" style="width:72px;height:56px;padding:6px"><span class="rmi">'+ic("room")+'</span></span>';
  if(c==="rname")return'<b class="rft rnm '+x.id+'" data-t="Oda" style="font-size:17px">Oda</b>';
@@ -2144,7 +2291,7 @@ async function quickApply(){const it=STORE.find(x=>x.id===QS.sel),cur=eqOf(QS.ca
   STY.delete(S.uid);await loadEco();if(/^r?font/.test(QS.cat))loadFonts();toast(tr(it?"Takıldı ✓":"Çıkarıldı"));paintQuick();liveRestyle()}
  catch(e){toast(e.message);paintQuick()}}
 /* Takılan süs açık sayfada hemen görünsün */
-function liveRestyle(){if(view==="room"&&R&&R.own){const st=STY.get(S.uid)||{},w=$(".rmw");if(w){w.className="rmw "+(/^lay_(wave|camp|galaxy)$/.test(st.lay||"")?st.lay:"lay_neon")}const g=$(".rstg");if(g)g.className="rstg"+(st.room?" "+st.room:"");const t=$(".rmti b");if(t)t.className="rft rnm"+(st.rfont?" "+st.rfont:"")+(st.rname?" "+st.rname:"");paintRoom()}
+function liveRestyle(){if(view==="room"&&R&&R.own){const st=STY.get(S.uid)||{},w=$(".rmw");if(w){w.className="rmw "+layCls(st.lay)}const g=$(".rstg");if(g)g.className="rstg"+(st.room?" "+st.room:"");const t=$(".rmti b");if(t)t.className="rft rnm"+(st.rfont?" "+st.rfont:"")+(st.rname?" "+st.rname:"");paintRoom()}
  else if(view==="me"||view==="store"){STSOFT=1;render()}paintNavAv()}
 $("#qst").addEventListener("click",e=>{const d=$("#qst");if(e.target===d||e.target.closest("[data-qsx]"))return closeD(d);
  const c=e.target.closest("[data-qsc]");if(c){QS.cat=c.dataset.qsc;QS.sel=eqOf(QS.cat);return paintQuick()}
@@ -2983,7 +3130,7 @@ async function renderRooms(k){
 function openRoomNew(){if(!S)return openAuth();if(!me){toast("Önce Profil sekmesinden kullanıcı adı seç.");return go("me")}
  const f=$("#rmf");f.reset();f.dataset.cap="4";f.dataset.lay=curLay();paintCap();paintLay();openD($("#rmd"));Promise.all([loadEco(),loadStore()]).then(()=>{f.dataset.lay=curLay();paintCap();paintLay()});api("/rest/v1/rpc/doredor_room_price",json("POST",{}),true).then(pr=>{const e=$("#rmprice");if(!e||!pr)return;e.hidden=false;e.className="rmpr"+(pr.price?"":" free");e.innerHTML=pr.price?"🪙 "+tr("Oda kurmak")+" <b>"+pr.price+" "+tr("jeton")+"</b>":"🎉 <b>"+tr("Lansman hediyesi:")+"</b> "+tr("ilk odan ücretsiz!")}).catch(()=>{})}
 const curLay=()=>{for(const[k,v]of INV)if(v===true&&k.startsWith("lay_"))return k;return""};
-const LAYN={"":"Neon Kulüp",lay_wave:"Okyanus Dalga",lay_camp:"Kamp Ateşi",lay_galaxy:"Galaksi Yayın"};
+const LAYN={"":"Neon Kulüp",lay_wave:"Okyanus Dalga",lay_camp:"Kamp Ateşi",lay_galaxy:"Galaksi Yayın",lay_studio:"Kayıt Stüdyosu",lay_sakura:"Sakura Bahçesi",lay_arcade:"Arcade",lay_lounge:"Caz Salonu",lay_crystal:"Kristal Saray"};
 const pickTag=(id,price)=>!id?tr("Ücretsiz"):INV.has(id)?tr("Sende var"):price!=null?price.toLocaleString(LANG==="en"?"en-US":"tr-TR")+" "+tr("jeton"):"";
 function paintLay(){const f=$("#rmf"),sel=f.dataset.lay||"",L=[{id:"",price:0},...STORE.filter(x=>x.category==="layout").sort((a,b)=>a.price-b.price)];
  $("#rmlay").innerHTML=L.map(x=>'<button type="button" role="radio" class="lpk" data-lay="'+x.id+'" aria-checked="'+(x.id===sel)+'">'+layPv(x.id||"lay_neon")+'<b>'+tr(LAYN[x.id]||x.name)+'</b><small'+(!x.id?' class="fr"':'')+'>'+pickTag(x.id,x.price)+'</small></button>').join("");
@@ -3111,8 +3258,8 @@ async function renderRoom(k){
  if(S&&(BANS||[]).some(b=>b.user_id===S.uid)&&room.owner!==S.uid){main.innerHTML='<div class="em">'+ic("door")+'<h2>'+tr("Bu odaya giremezsin")+'</h2><p>'+tr("Oda yetkilileri seni bu odadan çıkardı.")+'</p><br><button class="bt" data-go-rooms>'+tr("Odalara dön")+'</button></div>';return}
  if(room.access&&room.access!=="public"&&!(S&&room.owner===S.uid)){let ok=false;if(S)try{ok=await api("/rest/v1/rpc/doredor_room_access",json("POST",{p_room:room.id}),true)}catch(e){}if(k!==rv)return;if(!ok){main.innerHTML=roomGate(room);return}}
  const own=S&&room.owner===S.uid,rst=STY.get(room.owner)||{};if(rst.rfont)loadFonts();
- const LAY=/^lay_(wave|camp|galaxy)$/.test(rst.lay||"")?rst.lay:"lay_neon";
- main.innerHTML='<div class="rmw '+LAY+'"><div class="rmtop"><button class="ib" data-go-rooms aria-label="'+tr("Odalara dön")+'">'+ic("back")+'</button><div class="rmti"><b class="rft rnm'+(rst.rfont?" "+rst.rfont:"")+(rst.rname?" "+rst.rname:"")+'">'+esc(room.name)+'</b><span class="rrul" id="rrul"></span><span>'+(room.topic?esc(room.topic)+' · ':'')+uN(room.owner)+'</span></div>'+(S?coinChip():'')+'<button class="ib rxit" data-rexit aria-label="'+tr("Odadan çık")+'">'+ic("door")+'</button><button class="ib" data-rshare aria-label="'+tr("Paylaş")+'">'+ic("share")+'</button>'+'<button class="ib" data-rinfo aria-label="'+tr("Oda bilgileri")+'">'+ic("more")+'</button>'+'</div>'
+ const LAY=layBase(rst.lay);
+ main.innerHTML='<div class="rmw '+layCls(rst.lay)+'"><div class="rmtop"><button class="ib" data-go-rooms aria-label="'+tr("Odalara dön")+'">'+ic("back")+'</button><div class="rmti"><b class="rft rnm'+(rst.rfont?" "+rst.rfont:"")+(rst.rname?" "+rst.rname:"")+'">'+esc(room.name)+'</b><span class="rrul" id="rrul"></span><span>'+(room.topic?esc(room.topic)+' · ':'')+uN(room.owner)+'</span></div>'+(S?coinChip():'')+'<button class="ib rxit" data-rexit aria-label="'+tr("Odadan çık")+'">'+ic("door")+'</button><button class="ib" data-rshare aria-label="'+tr("Paylaş")+'">'+ic("share")+'</button>'+'<button class="ib" data-rinfo aria-label="'+tr("Oda bilgileri")+'">'+ic("more")+'</button>'+'</div>'
   +'<div class="rbody" id="rbody"><div class="rstg'+(rst.room?" "+rst.room:"")+'" style="'+rhue(room.id)+'"><div class="seats c'+(room.capacity>6?10:room.capacity>4?6:4)+'" id="rseats" style="--n:'+(LAY==="lay_wave"?(room.capacity>6?5:room.capacity>4?3:4):LAY==="lay_camp"&&room.capacity<=4?3:room.capacity>6?5:room.capacity>4?3:2)+';--sz:'+(room.capacity>6?46:room.capacity>4?54:LAY==="lay_wave"?58:66)+'px"></div></div><div class="rsub"><div class="rctl" id="rctl" role="toolbar" aria-label="'+tr("Oda kontrolleri")+'"></div></div><div class="rmus" id="rmus"></div><div class="rlis" id="rlis"></div>'
   +'<div class="rchat" id="rchat" aria-live="polite"></div></div><form id="rcf" class="cf rcf" autocomplete="off"><div class="remp" id="remp" hidden></div><button type="button" class="ib remo" data-remo aria-label="'+tr("Emoji")+'">'+ic("smile")+'</button><input class="in" name="b" maxlength="500" placeholder="'+tr(S?"Odaya yaz…":"Yazmak için giriş yap")+'" aria-label="'+tr("Mesaj")+'"><button type="button" class="ib rdn" data-rdon aria-label="'+tr("Bağış")+'">'+ic("gift")+'</button><button class="ib snd" aria-label="'+tr("Gönder")+'">'+ic("send")+'</button></form></div>';
  {const o=document.getElementById("rdbar");if(o)o.remove();const b=document.createElement("button");b.className="rdbar rdbub";b.id="rdbar";b.dataset.dvopen="";b.hidden=true;b.setAttribute("aria-label",tr("Oylamayı aç"));document.body.appendChild(b)}
@@ -3135,7 +3282,7 @@ function memberChange(){const ids=[...R.members.values()].map(m=>m.u).filter(Boo
  if(R.seat&&!seatMap().some(x=>x&&x[0]===R.key)){toast(tr("Oda dolu, dinleyici olarak devam ediyorsun."));leaveSeat();return}
  rtcSync();paintRoom()}
 function paintRoom(){if(!R)return;const sb=$("#rseats");if(!sb)return;const SM=seatMap(),cap=R.room.capacity,lay=($(".rmw")||{}).className||"",SZ=cap>6?46:cap>4?54:/lay_wave/.test(lay)?58:/lay_camp/.test(lay)?60:66;let h="";
- for(let i=0;i<cap;i++){const x=SM[i];if(x){const[k,m]=x,u=m.u,p=u&&P.get(u),me_=k===R.key;h+='<div class="seat'+(R.lvl.get(k)>.04&&!m.mute?" spk":"")+(me_?" me":"")+'" data-sk="'+esc(k)+'">'+'<button class="sav" '+(u?'data-u="'+esc(u)+'"':'')+'>'+av(p||{username:"?"},SZ,u||k)+(m.mute?'<i class="smu">'+ic("micoff")+'</i>':'')+'</button><span class="snm">'+(u?uN(u):tr("Misafir"))+(u&&u===R.room.owner?'<i class="sown">'+ic("crown")+'</i>':'')+'</span></div>'}
+ for(let i=0;i<cap;i++){const x=SM[i];if(x){const[k,m]=x,u=m.u,p=u&&P.get(u),me_=k===R.key;const rg=u&&(STY.get(u)||{}).ring;h+='<div class="seat'+(R.lvl.get(k)>.04&&!m.mute?" spk":"")+(me_?" me":"")+(rg?" "+rg:"")+'" data-sk="'+esc(k)+'">'+'<button class="sav" '+(u?'data-u="'+esc(u)+'"':'')+'>'+av(p||{username:"?"},SZ,u||k)+(m.mute?'<i class="smu">'+ic("micoff")+'</i>':'')+'</button><span class="snm">'+(u?uN(u):tr("Misafir"))+(u&&u===R.room.owner?'<i class="sown">'+ic("crown")+'</i>':'')+'</span></div>'}
   else h+='<button class="seat empty" data-seat="'+i+'">'+'<span class="sav">'+ic("plus")+'</span><span class="snm">'+(cap>4?(i+1):tr(R.seat?"Boş":"Koltuğa geç"))+'</span></button>'}
  sb.innerHTML=h;
  const lis=[...allM().entries()].filter(([k,m])=>!m.seat),hands=lis.filter(([k,m])=>m.hand&&m.u);$("#rlis").innerHTML=(hands.length&&can("speak")?'<button type="button" class="rhnd" data-rhands>'+ic("hand")+'<b>'+hands.length+'</b> '+tr("kişi söz istiyor")+'<span>'+tr("Gör")+' ›</span></button>':'')+(lis.length?'<span class="mu sm">'+tr("Dinleyenler")+' · '+lis.length+'</span><div class="rla">'+lis.slice(0,14).map(([k,m])=>m.u?'<button data-u="'+esc(m.u)+'" class="'+(m.hand?"hnd":"")+(R.tmo.has(m.u)&&R.tmo.get(m.u)>Date.now()?" tmo":"")+'">'+av(P.get(m.u),30,m.u)+'</button>':'<span>'+av({username:"?"},30,k)+'</span>').join("")+(lis.length>14?'<span class="mu sm">+'+(lis.length-14)+'</span>':'')+'</div>':'');paintRules();
@@ -3221,7 +3368,7 @@ function rxTap(el){const mid=el.dataset.rmb,now=Date.now();clearTimeout(rxT);
 
 /* ---- Oda bilgileri: açıklama, odadakiler, bağışçılar, son bağışlar, müdavimler ---- */
 let RIT="info",RIS=null,RIX=null;
-function openRoomInfo(tab){if(!R)return;RIT=tab||"info";RIS=null;RIX=null;const st=STY.get(R.room.owner)||{},d=$("#rinf"),lay=(($(".rmw")||{}).className||"").match(/lay_\w+/);
+function openRoomInfo(tab){if(!R)return;RIT=tab||"info";RIS=null;RIX=null;const st=STY.get(R.room.owner)||{},d=$("#rinf"),lay=(($(".rmw")||{}).className||"").match(/lay_\w+( lay_\w+)?/);
  d.className="rinfs "+(lay?lay[0]:"lay_neon");$("#rinh").className="rinh"+(st.room?" "+st.room:"");$("#rinh").setAttribute("style",rhue(R.id));
  $("#rint").className="rft"+(st.rfont?" "+st.rfont:"");$("#rint").textContent=R.room.name;$("#rintp").textContent=R.room.topic||"";$("#rins").textContent=tr("Oda bilgileri");
  riTabs();openD(d);riPaint();
