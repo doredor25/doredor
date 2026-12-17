@@ -721,6 +721,7 @@ html.kbd .rbub{display:none}
 
 /* Bağış satırı: seviye gizli, hayran etiketi küçük */
 .rmd2 .ulv{display:none!important}.rmd2 .fanb{zoom:.7;vertical-align:middle}
+.ubd.fanb:not(.lg):not(.xl){zoom:.7;vertical-align:middle}
 
 /* Oda sohbeti: gruplu düzen (C) — tüm oda düzenleri ve temaları */
 #rchat .ulv,#rchat .uch,.rmd2 .uch,#rseats .snm .fanb,#rseats .snm .ulv,#rseats .snm .uch{display:none!important}
@@ -1199,6 +1200,10 @@ a.lnk{color:#8fd3ff;text-decoration:underline;text-underline-offset:2px;word-bre
 
 /* Meydan/sohbet şarkı ve oda davet kartları %40 küçük */
 .sgc,.inv{zoom:.6}
+
+#nbd.dot{min-width:0;width:10px;height:10px;padding:0;border-radius:50%;box-shadow:0 0 0 2px var(--bg,#0d1317)}
+
+.sgr button b{font-weight:800;font-size:13px;margin-left:4px;min-width:0}.sgr button.on{background:rgba(255,255,255,.22);box-shadow:inset 0 0 0 1px rgba(255,255,255,.35)}
 </style><dialog id="vx" class="vx" aria-label="Klip düzenleyici">
 <div class="vxh"><button type="button" class="vxi" id="vxc" aria-label="Vazgeç"><svg><use href="#i-x"/></svg></button><b>Düzenle</b><button type="button" class="vxok" id="vxd">Bitti</button></div>
 <div class="vxw" id="vxw"><div class="vxs" id="vxs"><canvas id="vxbg" width="27" height="48" hidden></canvas><video id="vxv" playsinline muted loop preload="auto"></video><div class="vxgr" aria-hidden="true"></div><div class="vxo" id="vxo"></div><span class="vxpl" id="vxpl" hidden><svg><use href="#i-play"/></svg></span><div class="vxtr" id="vxtr" hidden><svg><use href="#i-trash"/></svg></div></div></div>
@@ -1526,7 +1531,7 @@ const NTYPES=["reply","comment","comment_like","dm","follow","donate","anon","me
 const nText=n=>{if(n.type==="mod")return'<b>'+esc(n.body||tr("Yönetimden bildirim"))+'</b>';if(n.type==="verify")return'<b>'+esc(n.body||tr("Hesabın onaylandı ✓"))+'</b>';if(n.type==="anon")return'<b>'+tr("Sana gizli bir mesaj geldi")+'</b>';const a='<b>@'+esc(uname(n.actor).replace(/^@/,""))+'</b> ';
  return a+tr({remix:"şarkını remixledi",mention:"senden bahsetti",reply:"yorumuna yanıt verdi",comment:"şarkına yorum yaptı",comment_like:"yorumunu beğendi",dm:"sana mesaj gönderdi",follow:"seni takip etmeye başladı",donate:"sana jeton gönderdi",anon:"Sana gizli bir mesaj geldi"}[n.type]||"")};
 const nPlain=n=>n.type==="mod"?(n.body||tr("Yönetimden bildirim")):n.type==="verify"?(n.body||tr("Hesabın onaylandı ✓")):n.type==="anon"?tr("Sana gizli bir mesaj geldi"):"@"+(n.actor_name||uname(n.actor).replace(/^@/,""))+" "+tr({remix:"şarkını remixledi",mention:"senden bahsetti",reply:"yorumuna yanıt verdi",comment:"şarkına yorum yaptı",comment_like:"yorumunu beğendi",dm:"sana mesaj gönderdi",follow:"seni takip etmeye başladı",donate:"sana jeton gönderdi",anon:"Sana gizli bir mesaj geldi"}[n.type]||"");
-function paintBadge(){const b=$("#nbd");b.hidden=!NUNREAD;b.textContent=NUNREAD>9?"9+":NUNREAD;$("#nbt").setAttribute("aria-label",tr("Bildirimler")+(NUNREAD?" ("+NUNREAD+")":""))}
+function paintBadge(){const b=$("#nbd");const dot=!NUNREAD&&evDot();b.hidden=!NUNREAD&&!dot;b.classList.toggle("dot",dot);b.textContent=NUNREAD?(NUNREAD>9?"9+":NUNREAD):"";$("#nbt").setAttribute("aria-label",tr("Bildirimler")+(NUNREAD?" ("+NUNREAD+")":""))}
 const permState=()=>{if(NB&&NB.notifState){try{return NB.notifState()}catch(e){}}return"Notification"in window?Notification.permission:"unsupported"};
 async function askNotif(){
  try{localStorage.setItem("dr_np_asked","1")}catch(e){}
@@ -1557,7 +1562,7 @@ async function renderNotif(k){
  const ps=permState();
  let h='<div class="hx"><h2 class="sh" style="margin-top:4px">Bildirimler</h2><button data-go="settings">Ayarlar ›</button></div>';
  if(ps!=="granted"&&ps!=="unsupported")h+='<div class="npc">'+ic("bell")+'<span><b>'+tr("Bildirimleri aç")+'</b>'+tr(ps==="denied"?"İzin kapalı. Açmak için dokun, ayarlara yönlendireceğiz.":"Yanıt, beğeni ve mesajlar telefonuna gelsin.")+'</span><button class="bt" data-act="nperm">'+tr("İzin ver")+'</button></div>';
- if(S&&remote){await Promise.all([chLoad(),tkLoad()]).catch(()=>{});if(k!==rv)return}
+ if(S&&remote){await Promise.all([chLoad(),tkLoad()]).catch(()=>{});if(k!==rv)return;try{localStorage.setItem("dr_nev_day",new Date().toDateString())}catch(e){}paintBadge()}
  h+=nEvents();
  ldg(h);
  let L=[];try{L=await api("/rest/v1/doredor_notifications?select=*&order=id.desc&limit=60",{},true)||[];NOK=true}catch(e){if(k!==rv)return;NOK=!/does not exist|schema cache|PGRST20|404/i.test(e.message);main.innerHTML=h+'<div class="em">'+ic("bell")+'<h2>'+(NOK?"Bildirimler yüklenemedi":"Bildirimler henüz etkin değil")+'</h2><p>'+(NOK?esc(e.message):"Çok yakında burada olacak.")+'</p></div>';return}
@@ -1648,7 +1653,7 @@ async function renderProfile(k){
  else if(BLK.has(id))pa+='<button class="b3 fx" data-unblk="'+esc(id)+'">Engeli kaldır</button><button class="b3 pmore" data-pm="'+esc(id)+'" aria-label="Diğer seçenekler">'+ic("more")+'</button>';
  else pa+=folBtn(id,!!(f&&f.on))+'<button class="b3 pmsg" data-dm="'+esc(id)+'" aria-label="'+tr("Mesaj")+'">'+ic("chat")+'</button><button class="b3 pmore" data-pm="'+esc(id)+'" aria-label="Diğer seçenekler">'+ic("more")+'</button>';
  const cov=(STY.get(id)||{}).cover;let h='<div class="pw pd"><span class="pcov'+(cov?" "+cov:"")+'" aria-hidden="true"></span>'+(self?gear.replace('<button class="ib"',wal+'<button class="ib"'):"")+'<div class="ph pdh"><span class="pfw" style="position:relative;display:inline-grid">'+av(p,64)+pfq+'</span><div class="pa pdb'+(self?'':' po')+'">'+pa+'</div></div>'
-  +'<div class="pn pdn"><h1>'+uN(id,p.username)+'</h1>'+vipChip(id)+''+(p.bio?'<p class="pb">'+esc(p.bio)+'</p>':'')+cityLine(p)+'</div></div>';
+  +'<div class="pn pdn"><h1>'+uN(id,p.username)+lvChip(id)+champChip(id)+'</h1>'+vipChip(id)+''+(p.bio?'<p class="pb">'+esc(p.bio)+'</p>':'')+cityLine(p)+'</div></div>';
  h+='<div class="pn"><div class="pst">'+'<button class="pcn" data-fls="followers" data-id="'+esc(id)+'"><b id="fcn">'+nf(f?f.n:0)+'</b>takipçi</button><button class="pcn" data-fls="following" data-id="'+esc(id)+'"><b id="fgn">'+nf(f?f.m:0)+'</b>takip</button></div></div>';
  h+=ECO_OK?'<div class="pdc"><div class="psup" id="psup"></div><div id="plv"></div></div>':'';
  if(!self&&BLK.has(id)){main.innerHTML=h+'<div class="blkn">Bu hesabı engelledin. Şarkıları, yorumları ve mesajları sana gösterilmiyor.</div>'+foot;return}
@@ -1784,7 +1789,7 @@ function renderSettings(k){ if(S&&remote&&!UPH_OK)loadPhone();if(S&&remote&&SECL
  h+='<p class="mu" style="text-align:center;font-size:12px;margin:18px 0">Doredor · '+APPV+' · '+new Date().getFullYear()+'</p>';
  main.innerHTML=h;
 }
-let STQ="",SLEEP={v:"0",at:0,t:0};const T_OPEN=Date.now(),APPV="v92";
+let STQ="",SLEEP={v:"0",at:0,t:0};const T_OPEN=Date.now(),APPV="v93";
 const ACC={teal:["#3ddbc8","Turkuaz"],violet:["#8b6bff","Mor"],pink:["#ff5fae","Pembe"],gold:["#f2c14e","Altın"],blue:["#4f9dff","Mavi"],lime:["#9ee35a","Yeşil"],coral:["#ff7a59","Mercan"]};
 function applyAcc(){const c=(ACC[PREF.acc]||ACC.teal)[0],r=document.documentElement.style;if(!PREF.acc||PREF.acc==="teal"){["--ac","--ach","--acs","--acb","--duo"].forEach(v=>r.removeProperty(v));return}const h=c.replace("#",""),n=parseInt(h,16),R=n>>16,G=n>>8&255,B=n&255;r.setProperty("--ac",c);r.setProperty("--ach",c);r.setProperty("--acs","rgba("+R+","+G+","+B+",.14)");r.setProperty("--acb","rgba("+R+","+G+","+B+",.32)");r.setProperty("--duo","rgba("+R+","+G+","+B+",.3)")}
 applyAcc();
@@ -1827,12 +1832,12 @@ async function renderMsgs(k){
 }
 const mtabs=()=>'<div class="stb" role="tablist" aria-label="Mesaj türü"><button role="tab" data-mt="dm" aria-selected="'+(mtab==="dm")+'">'+ic("user")+'Kişiler</button><button role="tab" data-mt="anon" aria-selected="'+(mtab==="anon")+'">'+ic("mask")+'Gizli'+(ANUN?'<small class="tdot">'+ANUN+'</small>':'')+'</button></div>';
 async function fetchThread(){
- if(thread==="g"){const r=await api("/rest/v1/doredor_messages?select=*&order=created_at.desc&limit=100");await Promise.all([roomInfo((r||[]).map(x=>(INVRX.exec(x.body||"")||[])[1]).filter(Boolean)),needTracks((r||[]).map(x=>(SNGRX.exec(x.body||"")||[])[1]).filter(Boolean))]);return(r||[]).reverse().filter(x=>!BLK.has(x.user_id)).map(x=>({id:x.id,me:!!S&&x.user_id===S.uid,from:x.user_id,name:x.username,body:x.body,at:x.created_at}))}
+ if(thread==="g"){const r=await api("/rest/v1/doredor_messages?select=*&order=created_at.desc&limit=100");await Promise.all([roomInfo((r||[]).map(x=>(INVRX.exec(x.body||"")||[])[1]).filter(Boolean)),needTracks((r||[]).map(x=>(SNGRX.exec(x.body||"")||[])[1]).filter(Boolean))]);const R0=(r||[]).filter(x=>!MZROLD.test(x.body||""));await mzrLoad(R0.filter(x=>SNGRX.test(x.body||"")).map(x=>x.id));return R0.reverse().filter(x=>!BLK.has(x.user_id)).map(x=>({id:x.id,me:!!S&&x.user_id===S.uid,from:x.user_id,name:x.username,body:x.body,at:x.created_at}))}
  const a=S.uid,b=thread;const r=await api("/rest/v1/doredor_dms?select=*&or=(and(sender.eq."+a+",recipient.eq."+b+"),and(sender.eq."+b+",recipient.eq."+a+"))&order=created_at.desc&limit=200",{},true);
  if((r||[]).some(x=>x.sender===b&&!x.read_at&&"read_at"in x))api("/rest/v1/rpc/doredor_dm_seen",json("POST",{p_other:b}),true).catch(()=>{});
  return(r||[]).reverse().map(x=>({id:x.id,me:x.sender===a,from:x.sender,body:x.body,at:x.created_at,seen:x.read_at||null}))
 }
-let SEEN=new Set(),SEEN_T=null;const bubbles=L=>{const lm=thread!=="g"?L.map(x=>x.me).lastIndexOf(true):-1;return bubbles0(L,lm)},bubbles0=(L,lm)=>L.length?L.map((x,i)=>'<div class="bb'+(x.me?" me":"")+(SEEN_T===thread&&!SEEN.has(String(x.id))?" nw":"")+'" data-id="'+esc(String(x.id))+'"'+(x.me?' data-me="1"':'')+'>'+(thread==="g"&&!x.me?'<small><button data-u="'+esc(x.from)+'">@'+esc(x.name)+'</button></small>':'')+(thread==="g"&&INVRX.test(x.body)?invCard(INVRX.exec(x.body)[1],INVRX.exec(x.body)[2]):thread==="g"&&SNGRX.test(x.body)?songCard(SNGRX.exec(x.body)[1],SNGRX.exec(x.body)[2]):(stkOf(x.body)||vmOf(x.body)||mtx(x.body)))+'<time datetime="'+esc(x.at)+'">'+ago(x.at)+(i===lm?(x.seen&&seenOk()?' · <b class="seen">'+tr("Görüldü")+'</b>':' · '+tr("İletildi")):'')+'</time></div>').join(""):'<p class="mu" style="margin:auto;text-align:center">Henüz mesaj yok. İlk mesajı sen yaz.</p>';
+let SEEN=new Set(),SEEN_T=null;const bubbles=L=>{const lm=thread!=="g"?L.map(x=>x.me).lastIndexOf(true):-1;return bubbles0(L,lm)},bubbles0=(L,lm)=>L.length?L.map((x,i)=>'<div class="bb'+(x.me?" me":"")+(SEEN_T===thread&&!SEEN.has(String(x.id))?" nw":"")+'" data-id="'+esc(String(x.id))+'"'+(x.me?' data-me="1"':'')+'>'+(thread==="g"&&!x.me?'<small><button data-u="'+esc(x.from)+'">@'+esc(x.name)+'</button></small>':'')+(thread==="g"&&INVRX.test(x.body)?invCard(INVRX.exec(x.body)[1],INVRX.exec(x.body)[2]):thread==="g"&&SNGRX.test(x.body)?songCard(SNGRX.exec(x.body)[1],SNGRX.exec(x.body)[2],x.id):(stkOf(x.body)||vmOf(x.body)||mtx(x.body)))+'<time datetime="'+esc(x.at)+'">'+ago(x.at)+(i===lm?(x.seen&&seenOk()?' · <b class="seen">'+tr("Görüldü")+'</b>':' · '+tr("İletildi")):'')+'</time></div>').join(""):'<p class="mu" style="margin:auto;text-align:center">Henüz mesaj yok. İlk mesajı sen yaz.</p>';
 async function renderThread(k){
  const g=thread==="g";
  if(!g&&(!S||!UUID.test(thread))){thread=null;return renderMsgs(k)}
@@ -2417,7 +2422,7 @@ function uN(id,name){const st=(id&&STY.get(id))||{},p=id&&P.get(id);let b="";con
  else if(0){const t=p&&p.created_at?Date.parse(p.created_at):0;if(t){const mo=Math.max(1,Math.floor((Date.now()-t)/2629800000)),y=mo>=12;b='<i class="ubd" title="'+esc(y?Math.floor(mo/12)+" "+tr("yıllık üye"):mo+" "+tr("aylık üye"))+'">'+(y?Math.floor(mo/12)+tr("y"):mo+tr("a"))+'</i>'}}
  else if(0)b='<i class="ubd ej '+st.badge+'">'+BADGE[st.badge]+'</i>';
  const n=String(name||(p&&p.username)||"?").replace(/^@/,"");
- return'<span class="nm'+(st.name?" "+st.name:"")+(st.font?" "+st.font:"")+'" data-nt="@'+esc(n)+'">@'+esc(n)+'</span>'+b+vfyTick(id)+lvChip(id)+champChip(id)}
+ return'<span class="nm'+(st.name?" "+st.name:"")+(st.font?" "+st.font:"")+'" data-nt="@'+esc(n)+'">@'+esc(n)+'</span>'+b+vfyTick(id)}
 async function loadEco(){if(!remote||!S||!ECO_OK)return;
  try{const now=new Date().toISOString(),[w,su,inv]=await Promise.all([api("/rest/v1/doredor_wallets?select=coins,received&user_id=eq."+S.uid,{},true),api("/rest/v1/doredor_subs?select=plan,ends_at,boost_credits&user_id=eq."+S.uid+"&ends_at=gt."+now+"&order=ends_at.desc",{},true),api("/rest/v1/doredor_inventory?select=item_id,equipped&user_id=eq."+S.uid,{},true)]);
   WAL=(w&&w[0])||{coins:0,received:0};SUBS=su||[];INV=new Map((inv||[]).map(x=>[x.item_id,x.equipped]));if(SUBS.some(x=>x.plan==="premium"))premium=true;setTimeout(dailyClaim,1500);
@@ -2600,7 +2605,7 @@ async function renderCh(k){ldg();const c=await chLoad(true);if(k!==rv)return;if(
  h+='<div class="hx"><h2 class="sh">'+tr("Katılımcılar")+' · '+E.length+'</h2></div>'+(E.length?'<div class="qp">'+E.map((x,i)=>li(byId(x.track_id),i+1)).join("")+'</div>':'<p class="mu" style="padding:10px 4px">'+tr("Henüz kimse katılmadı. İlk sen ol!")+'</p>');
  main.innerHTML=h+foot}
 async function chJoin(){if(!S)return openAuth();const L=tracks.filter(t=>t.uid===S.uid&&t.kind!=="video"&&Date.now()-t.ts<48*3600000);
- if(!L.length){if(await ask(tr("Yarışmaya son 48 saatte yüklediğin bir şarkıyla katılabilirsin. Şimdi yeni bir şarkı yüklemek ister misin?"),{yes:tr("Şarkı yükle"),no:tr("Vazgeç")})){const b=$("[data-up]");if(b)b.click();else if(typeof openUp==="function")openUp()}return}
+ if(!L.length){if(await ask(tr("Yarışmaya son 48 saatte yüklediğin bir şarkıyla katılabilirsin. Şimdi yeni bir şarkı yüklemek ister misin?"),{yes:tr("Şarkı yükle"),no:tr("Vazgeç")}))setTimeout(startUp,300);return}
  const pick=L.length===1?L[0].id:await new Promise(r=>{const mo2=$("#mo");$("#mot").textContent=tr("Hangi şarkınla katılıyorsun?");$("#moa").textContent="";$("#moc").innerHTML="";$("#moS").innerHTML="";$("#moL").innerHTML=L.map(t=>'<button class="mi" data-chpick="'+t.id+'">'+thumb(t)+'<span>'+esc(t.title)+'</span></button>').join("");const h=e=>{const b=e.target.closest("[data-chpick]");if(!b)return;mo2.removeEventListener("click",h,true);e.stopPropagation();closeD(mo2);r(b.dataset.chpick)};mo2.addEventListener("click",h,true);mo2.addEventListener("close",()=>{mo2.removeEventListener("click",h,true);r(null)},{once:true});openD(mo2)});
  if(!pick)return;try{await api("/rest/v1/rpc/doredor_challenge_join",json("POST",{p_track:pick}),true);toast(tr("Yarışmaya katıldın! Bol şans 🎤"));CH=null;render()}catch(e){toast(e.message)}}
 main.addEventListener("click",async e=>{if(e.target.closest("[data-chjoin]"))return chJoin();if(e.target.closest("[data-chclaim]")){try{const left=await api("/rest/v1/rpc/doredor_challenge_claim",json("POST",{}),true);if(WAL)WAL.coins=+left;paintCoins&&paintCoins();toast("🎁 "+tr("500 jeton hesabına eklendi. Tebrikler!"));CH=null;render()}catch(err){toast(err.message)}}});
@@ -3091,6 +3096,24 @@ function lpScan(){if(!lpOn())return;if(!LPIO&&"IntersectionObserver"in window)LP
 let LPRAF=0;new MutationObserver(()=>{if(LPRAF)return;LPRAF=requestAnimationFrame(()=>{LPRAF=0;lpScan()})}).observe(document.body,{childList:true,subtree:true});
 if(EN)Object.assign(EN,{"Bağlantı önizlemeleri":"Link previews","Mesaj ve yorumlardaki bağlantıların başlığı ve görseli gösterilir":"Show the title and image of links in messages and comments"});
 
+
+/* Zilde kırmızı nokta: okunmamış bildirim yoksa bile, bugün yeni yarışma/etkinliklere bakılmadıysa ya da alınacak görev ödülü varsa. */
+function evDot(){try{if(!S||!remote)return false;let seen="";try{seen=localStorage.getItem("dr_nev_day")||""}catch(e){}
+ return seen!==new Date().toDateString()||!!(TK&&TK.some(x=>!x.claimed&&x.done>=x.goal))}catch(e){return false}}
+setTimeout(()=>{if(S&&remote)tkLoad().then(paintBadge).catch(()=>{});paintBadge()},2500);
+setInterval(()=>{if(S&&remote&&!document.hidden)tkLoad(true).then(paintBadge).catch(()=>{})},300000);
+
+/* Meydan şarkı kartı tepkileri: ayrı mesaj yok, emojilerin yanında sayı. */
+const MZR=new Map(),MZROLD=/^(❤️|🔥|👏) şarkına · /;
+async function mzrLoad(ids){ids=ids.filter(Boolean);if(!ids.length||!remote)return;try{const r=await api("/rest/v1/doredor_mz_reacts?select=message_id,user_id,emoji&message_id=in.("+ids.join(",")+")")||[];
+ ids.forEach(i=>MZR.set(String(i),{mine:new Set()}));r.forEach(x=>{const o=MZR.get(String(x.message_id));o[x.emoji]=(o[x.emoji]||0)+1;if(S&&x.user_id===S.uid)o.mine.add(x.emoji)})}catch(e){}}
+async function mzrToggle(b){const mid=b.dataset.mid,e=b.dataset.sgr;if(b.disabled)return;const o=MZR.get(mid)||{mine:new Set()};MZR.set(mid,o);const on=o.mine.has(e);b.disabled=true;
+ const paint=()=>{b.classList.toggle("on",o.mine.has(e));b.setAttribute("aria-pressed",o.mine.has(e));const c=b.querySelector("b");if(c)c.textContent=o[e]||""};
+ if(on){o.mine.delete(e);o[e]=Math.max(0,(o[e]||1)-1)}else{o.mine.add(e);o[e]=(o[e]||0)+1}paint();
+ try{if(on)await api("/rest/v1/doredor_mz_reacts?message_id=eq."+mid+"&user_id=eq."+S.uid+"&emoji=eq."+encodeURIComponent(e),{method:"DELETE",headers:{Prefer:"return=minimal"}},true);
+  else await api("/rest/v1/doredor_mz_reacts",json("POST",{message_id:+mid,emoji:e},{Prefer:"return=minimal"}),true)}
+ catch(err){if(on){o.mine.add(e);o[e]=(o[e]||0)+1}else{o.mine.delete(e);o[e]=Math.max(0,(o[e]||1)-1)}paint();if(!/duplicate|23505/.test(err.message))toast(err.message)}
+ finally{b.disabled=false}}
 /* ---------- Hızlı görünüm penceresi: profil ve oda süslerini anında önizle, al, tak ---------- */
 const QSM={profile:[["frame","Çerçeve"],["cover","Kapak"],["name","İsim efekti"],["font","Yazı"],["msg","Mesaj rengi"],["ring","Konuşma"],["entry","Giriş"]],room:[["layout","Düzen"],["room","Tema"],["rname","İsim efekti"],["rfont","İsim yazısı"]]};
 const QS={mode:"profile",cat:"frame",sel:null};
@@ -3502,8 +3525,8 @@ const TPL_INV=["🎤 Odam açık, mikrofon sende! Gel sohbet edelim","🎧 Canl�
 let mz="chat";const ROOMC=new Map(),INVRX=/^\[\[oda:([0-9a-f-]{36})\]\](?:\s([\s\S]{0,200}))?$/i,SNGRX=/^\[\[sarki:([0-9a-f-]{36})\]\](?:\s([\s\S]{0,200}))?$/i;
 const mzHead=()=>'<div class="mzh"><div><h2>'+tr("Meydan")+'</h2><span>'+tr("Herkesle tanış, sohbet et, odana çağır")+'</span></div>'+(S?coinChip():'')+'</div><div class="stb mzt" role="tablist" aria-label="'+tr("Meydan")+'">'+[["chat","💬","Sohbet"],["city","📍","Şehrimdekiler"],["new","✨","Yeni gelenler"]].map(([id,e,l])=>'<button role="tab" data-mz="'+id+'" aria-selected="'+(mz===id)+'"><i>'+e+'</i>'+tr(l)+'</button>').join("")+'</div>';
 async function roomInfo(ids){ids=[...new Set(ids)].filter(i=>!ROOMC.has(i));if(!ids.length)return;try{const r=await api("/rest/v1/doredor_rooms?select=id,name,topic,owner,capacity,last_active,access&id=in.("+ids.join(",")+")")||[];ids.forEach(i=>ROOMC.set(i,null));r.forEach(x=>ROOMC.set(x.id,x));await getProfiles(r.map(x=>x.owner))}catch(e){}}
-function songCard(id,note){const t=tk(id);if(!t)return'<span class="inv off">🎵 '+tr("Şarkı artık yok")+'</span>';
- return'<span class="sgc"><button class="sgp" data-mplay2="'+esc(t.id)+'">'+thumb(t)+'<i>'+ic("play")+'</i></button><span class="sgt"><small>🎧 '+tr("Nasıl olmuş?")+'</small><b>'+esc(t.title)+'</b><small>'+esc(t.artist)+'</small>'+(note?'<em>'+esc(note)+'</em>':'')+'</span><span class="sgr">'+[["❤️",1],["🔥",2],["👏",3]].map(([e])=>'<button data-sgr="'+e+'" data-id="'+esc(t.id)+'">'+e+'</button>').join("")+'</span></span>'}
+function songCard(id,note,mid){const t=tk(id);if(!t)return'<span class="inv off">🎵 '+tr("Şarkı artık yok")+'</span>';
+ return'<span class="sgc"><button class="sgp" data-mplay2="'+esc(t.id)+'">'+thumb(t)+'<i>'+ic("play")+'</i></button><span class="sgt"><small>🎧 '+tr("Nasıl olmuş?")+'</small><b>'+esc(t.title)+'</b><small>'+esc(t.artist)+'</small>'+(note?'<em>'+esc(note)+'</em>':'')+'</span><span class="sgr">'+[["❤️",1],["🔥",2],["👏",3]].map(([e])=>{const r=mid!=null&&MZR.get(String(mid)),n=r?r[e]||0:0,on=r&&r.mine&&r.mine.has(e);return'<button data-sgr="'+e+'" data-id="'+esc(t.id)+'"'+(mid!=null?' data-mid="'+esc(String(mid))+'"':'')+(on?' class="on" aria-pressed="true"':' aria-pressed="false"')+'>'+e+'<b>'+(n||"")+'</b></button>'}).join("")+'</span></span>'}
 function invCard(id,note){const r=ROOMC.get(id);if(!r)return'<span class="inv off">🎙 '+tr("Oda artık yok")+'</span>';const live=r.last_active&&Date.now()-Date.parse(r.last_active)<15*60000;
  return'<button class="inv" data-room="'+esc(r.id)+'" style="'+rhue(r.id)+'"><span class="invi">🎙</span><span class="invt"><small>'+tr("Odama gel!")+(live?' · <b class="lv">● '+tr("CANLI")+'</b>':'')+'</small><b>'+esc(r.name)+'</b><small>'+(r.topic?esc(r.topic)+' · ':'')+uN(r.owner)+'</small>'+(note?'<em class="invn">'+esc(note)+'</em>':'')+'</span><span class="invj">'+tr("Katıl")+'</span></button>'}
 function mzSnap(){if(view!=="meydan")return;const t=$(".mzt",main);if(!t)return;let h="";for(let n=t.nextElementSibling;n;n=n.nextElementSibling)h+=n.outerHTML;if(h.length<400000)MZC[mz]=h.replace(/ id="/g,' data-oid="')}
@@ -3579,8 +3602,7 @@ document.addEventListener("click",e=>{const t=e.target;let b;
  if(t.closest("[data-mzinv]"))return mzInvite();
  if(t.closest("[data-mzsong]"))return mzSong();
  if((b=t.closest("[data-mplay2]")))return playOne(b.dataset.mplay2);
- if((b=t.closest("[data-sgr]"))){const tt=tk(b.dataset.id);if(!S)return openAuth();if(!me)return go("me");if(b.disabled)return;b.disabled=true;b.classList.add("on");
-  return api("/rest/v1/doredor_messages",json("POST",{username:me.username,body:b.dataset.sgr+" "+tr("şarkına")+" · "+(tt?tt.title:"")}),true).then(()=>refreshThread(false)).catch(x=>toast(x.message))}
+ if((b=t.closest("[data-sgr]"))){if(!S)return openAuth();if(!b.dataset.mid)return;return mzrToggle(b)}
  if((b=t.closest("[data-hi]")))return sayHi(b.dataset.hi);
 });
 
