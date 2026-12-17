@@ -10,6 +10,7 @@ create unique index if not exists doredor_reports_once on doredor_reports(report
 create index if not exists doredor_reports_open on doredor_reports(target_type, target_id) where resolved_at is null;
 
 -- ===== Gizleme bayrağı =====
+-- Not: politikada alt sorgu (select ...) kullanılmaz; kendi tablosunu sorgulayan ekleme politikalarıyla özyineleme hatası verir.
 grant execute on function doredor_is_admin() to anon, authenticated;
 alter table doredor_tracks add column if not exists hidden boolean not null default false;
 alter table doredor_comments add column if not exists hidden boolean not null default false;
@@ -17,13 +18,13 @@ alter table doredor_posts add column if not exists hidden boolean not null defau
 
 drop policy if exists mod_hide on doredor_tracks;
 create policy mod_hide on doredor_tracks as restrictive for select to public
-  using (not hidden or user_id = (select auth.uid()) or (select doredor_is_admin()));
+  using (not hidden or user_id = auth.uid() or doredor_is_admin());
 drop policy if exists mod_hide on doredor_comments;
 create policy mod_hide on doredor_comments as restrictive for select to public
-  using (not hidden or user_id = (select auth.uid()) or (select doredor_is_admin()));
+  using (not hidden or user_id = auth.uid() or doredor_is_admin());
 drop policy if exists mod_hide on doredor_posts;
 create policy mod_hide on doredor_posts as restrictive for select to public
-  using (not hidden or user_id = (select auth.uid()) or (select doredor_is_admin()));
+  using (not hidden or user_id = auth.uid() or doredor_is_admin());
 
 -- ===== Askıya alma =====
 create table if not exists doredor_bans (
@@ -34,7 +35,7 @@ create table if not exists doredor_bans (
   created_at timestamptz not null default now());
 alter table doredor_bans enable row level security;
 drop policy if exists ban_sel on doredor_bans;
-create policy ban_sel on doredor_bans for select to authenticated using (user_id = (select auth.uid()) or (select doredor_is_admin()));
+create policy ban_sel on doredor_bans for select to authenticated using (user_id = auth.uid() or doredor_is_admin());
 revoke all on doredor_bans from anon, authenticated;
 grant select on doredor_bans to authenticated;
 
