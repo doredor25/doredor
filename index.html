@@ -1213,6 +1213,8 @@ a.lnk{color:#8fd3ff;text-decoration:underline;text-underline-offset:2px;word-bre
 .nev1,.rcb,.lpc,.sto2,.inv,.sgr button,.vqu,.rmc,.nl,.so,.lpk,.stwho,.mbdd label,.vipk,.fcb,.chbn,.tkbn,.rcbn,.mqc .lk,.sgp{transition:transform .14s ease,background-color .2s,box-shadow .2s}
 .nev1:active,.rcb:active,.lpc:active,.sto2:active,.inv:active,.sgr button:active,.vqu:active,.rmc:active,.nl:active,.so:active,.lpk:active,.stwho:active,.mbdd label:active,.fcb:active,.sgp:active{transform:scale(.96)}
 .ovout{animation:ovOut .2s ease forwards!important}@keyframes ovOut{to{opacity:0;transform:scale(.98)}}
+
+.rb.rbrx{background:linear-gradient(135deg,#ff5fae,#9b5cff 55%,#3ddbc8)!important;color:#fff!important;font-weight:800;box-shadow:0 4px 14px -4px rgba(155,92,255,.6)}.rb.rbrx svg{color:#fff}
 </style><dialog id="vx" class="vx" aria-label="Klip düzenleyici">
 <div class="vxh"><button type="button" class="vxi" id="vxc" aria-label="Vazgeç"><svg><use href="#i-x"/></svg></button><b>Düzenle</b><button type="button" class="vxok" id="vxd">Bitti</button></div>
 <div class="vxw" id="vxw"><div class="vxs" id="vxs"><canvas id="vxbg" width="27" height="48" hidden></canvas><video id="vxv" playsinline muted loop preload="auto"></video><div class="vxgr" aria-hidden="true"></div><div class="vxo" id="vxo"></div><span class="vxpl" id="vxpl" hidden><svg><use href="#i-play"/></svg></span><div class="vxtr" id="vxtr" hidden><svg><use href="#i-trash"/></svg></div></div></div>
@@ -1804,7 +1806,7 @@ function renderSettings(k){ if(S&&remote&&!UPH_OK)loadPhone();if(S&&remote&&SECL
  h+='<p class="mu" style="text-align:center;font-size:12px;margin:18px 0">Doredor · '+APPV+' · '+new Date().getFullYear()+'</p>';
  main.innerHTML=h;
 }
-let STQ="",SLEEP={v:"0",at:0,t:0};const T_OPEN=Date.now(),APPV="v95";
+let STQ="",SLEEP={v:"0",at:0,t:0};const T_OPEN=Date.now(),APPV="v96";
 const ACC={teal:["#3ddbc8","Turkuaz"],violet:["#8b6bff","Mor"],pink:["#ff5fae","Pembe"],gold:["#f2c14e","Altın"],blue:["#4f9dff","Mavi"],lime:["#9ee35a","Yeşil"],coral:["#ff7a59","Mercan"]};
 function applyAcc(){const c=(ACC[PREF.acc]||ACC.teal)[0],r=document.documentElement.style;if(!PREF.acc||PREF.acc==="teal"){["--ac","--ach","--acs","--acb","--duo"].forEach(v=>r.removeProperty(v));return}const h=c.replace("#",""),n=parseInt(h,16),R=n>>16,G=n>>8&255,B=n&255;r.setProperty("--ac",c);r.setProperty("--ach",c);r.setProperty("--acs","rgba("+R+","+G+","+B+",.14)");r.setProperty("--acb","rgba("+R+","+G+","+B+",.32)");r.setProperty("--duo","rgba("+R+","+G+","+B+",.3)")}
 applyAcc();
@@ -1987,7 +1989,7 @@ document.addEventListener("visibilitychange",()=>{if(document.hidden)window.drHi
 window.drRepaint=()=>{let x=document.getElementById("rpx");if(!x){x=document.createElement("i");x.id="rpx";x.setAttribute("aria-hidden","true");document.body.appendChild(x)}x.style.background=x.style.background?"":"#000";requestAnimationFrame(()=>{x.style.transform="translateZ(0) scale("+(1+Math.random()*.01)+")"})};
 document.addEventListener("visibilitychange",()=>{if(!document.hidden){drRepaint();setTimeout(drRepaint,150)}});addEventListener("pageshow",()=>drRepaint());
 /* Beğeni / beğenmeme */
-const rx=(t,row)=>{const v=MYR.get(t.id)||0;return(row?'':'<span class="rx" data-rx="'+esc(t.id)+'">')+'<button class="rb" data-r="1" data-id="'+esc(t.id)+'" aria-pressed="'+(v===1)+'" aria-label="Beğen">'+ic("up")+'<span>'+nf(t.likes||0)+'</span></button><button class="rb" data-r="-1" data-id="'+esc(t.id)+'" aria-pressed="'+(v===-1)+'" aria-label="Beğenme">'+ic("dn")+'<span>'+nf(t.dislikes||0)+'</span></button><button class="rb" data-cm="'+esc(t.id)+'" aria-label="Yorumlar">'+ic("cm")+'<span>'+nf(t.cc||0)+'</span></button><button class="rb" data-more="'+esc(t.id)+'" aria-label="Paylaş ve diğer seçenekler">'+ic("share")+'<span>Paylaş</span></button>'+(t.uid&&!t.demo&&remote&&ECO_OK?'<button class="rb don" data-don="'+esc(t.id)+'" aria-label="Bağış yap">'+ic("gift")+'<span>'+tr("Bağış")+'</span></button>':'')+(row?'':'</span>')};
+const rx=(t,row)=>{const v=MYR.get(t.id)||0;return(row?'':'<span class="rx" data-rx="'+esc(t.id)+'">')+'<button class="rb" data-r="1" data-id="'+esc(t.id)+'" aria-pressed="'+(v===1)+'" aria-label="Beğen">'+ic("up")+'<span>'+nf(t.likes||0)+'</span></button><button class="rb" data-r="-1" data-id="'+esc(t.id)+'" aria-pressed="'+(v===-1)+'" aria-label="Beğenme">'+ic("dn")+'<span>'+nf(t.dislikes||0)+'</span></button><button class="rb" data-cm="'+esc(t.id)+'" aria-label="Yorumlar">'+ic("cm")+'<span>'+nf(t.cc||0)+'</span></button>'+(t.kind!=="video"&&remote&&!t.demo&&RX_OK&&(t.allowRx||(S&&t.uid===S.uid))?'<button class="rb rbrx" data-rbrx="'+esc(t.id)+'" aria-label="'+tr("Remixle")+'">'+ic("rep")+'<span>'+tr("Remixle")+'</span></button>':'<button class="rb" data-more="'+esc(t.id)+'" aria-label="Paylaş ve diğer seçenekler">'+ic("share")+'<span>'+tr("Paylaş")+'</span></button>')+(t.uid&&!t.demo&&remote&&ECO_OK?'<button class="rb don" data-don="'+esc(t.id)+'" aria-label="Bağış yap">'+ic("gift")+'<span>'+tr("Bağış")+'</span></button>':'')+(row?'':'</span>')};
 const paintRx=t=>{$$('[data-rx="'+t.id+'"]').forEach(x=>x.innerHTML=rx(t,1));if(queue[cur]===t.id)$("#nr").innerHTML=rx(t,1)};
 async function react(id,v){
  const t=byId(id);if(!t)return;if(!t.demo&&!S)return openAuth();
@@ -3132,6 +3134,10 @@ async function mzrToggle(b){const mid=b.dataset.mid,e=b.dataset.sgr;if(b.disable
   else await api("/rest/v1/doredor_mz_reacts",json("POST",{message_id:+mid,emoji:e},{Prefer:"return=minimal"}),true)}
  catch(err){if(on){o.mine.add(e);o[e]=(o[e]||0)+1}else{o.mine.delete(e);o[e]=Math.max(0,(o[e]||1)-1)}paint();if(!/duplicate|23505/.test(err.message))toast(err.message)}
  finally{b.disabled=false}}
+
+/* Oynatıcıdaki renkli Remixle düğmesi (paylaşım üstteki ⋯ menüsünde) */
+document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-rbrx]");if(!b)return;const t=byId(b.dataset.rbrx);if(!t)return;if(!S)return openAuth();np.classList.remove("on");startRemix(t)});
+if(EN)Object.assign(EN,{"Remixle":"Remix"});
 /* ---------- Hızlı görünüm penceresi: profil ve oda süslerini anında önizle, al, tak ---------- */
 const QSM={profile:[["frame","Çerçeve"],["cover","Kapak"],["name","İsim efekti"],["font","Yazı"],["msg","Mesaj rengi"],["ring","Konuşma"],["entry","Giriş"]],room:[["layout","Düzen"],["room","Tema"],["rname","İsim efekti"],["rfont","İsim yazısı"]]};
 const QS={mode:"profile",cat:"frame",sel:null};
