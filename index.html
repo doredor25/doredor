@@ -1625,9 +1625,9 @@ async function follows(id){
 }
 /* Takipçi / takip listesi */
 const fd=$("#fd");let fdId=null,fdTab="followers",fdK=0;
-async function openFollows(id,tab){$$("#fd .stb").forEach(x=>x.hidden=false);fdId=id;const p=P.get(id);$("#fdt").textContent=p?"@"+p.username:"";openD(fd);showFollows(tab)}
+async function openFollows(id,tab){if(!id||id==="null"||id==="undefined")return;$$("#fd .stb").forEach(x=>x.hidden=false);fdId=id;const p=P.get(id);$("#fdt").textContent=p?"@"+p.username:"";openD(fd);showFollows(tab)}
 async function showFollows(tab){
- fdTab=tab;const k=++fdK,l=$("#fdl");$$("[data-fdt]",fd).forEach(b=>b.setAttribute("aria-selected",b.dataset.fdt===tab));
+ if(!fdId)return;fdTab=tab;const k=++fdK,l=$("#fdl");$$("[data-fdt]",fd).forEach(b=>b.setAttribute("aria-selected",b.dataset.fdt===tab));
  l.innerHTML='<p class="mu" style="padding:16px">Yükleniyor…</p>';
  let ids=[];
  try{const fo=tab==="followers",r=await api("/rest/v1/doredor_follows?select="+(fo?"follower":"followee")+"&"+(fo?"followee":"follower")+"=eq."+fdId+"&order=created_at.desc&limit=500");ids=(r||[]).map(x=>fo?x.follower:x.followee);await getProfiles(ids)}
@@ -1736,7 +1736,7 @@ function renderSettings(k){ if(S&&remote&&!UPH_OK)loadPhone();if(S&&remote&&SECL
  h+='<p class="mu" style="text-align:center;font-size:12px;margin:18px 0">Doredor · '+APPV+' · '+new Date().getFullYear()+'</p>';
  main.innerHTML=h;
 }
-let STQ="",SLEEP={v:"0",at:0,t:0};const T_OPEN=Date.now(),APPV="v89";
+let STQ="",SLEEP={v:"0",at:0,t:0};const T_OPEN=Date.now(),APPV="v90";
 const ACC={teal:["#3ddbc8","Turkuaz"],violet:["#8b6bff","Mor"],pink:["#ff5fae","Pembe"],gold:["#f2c14e","Altın"],blue:["#4f9dff","Mavi"],lime:["#9ee35a","Yeşil"],coral:["#ff7a59","Mercan"]};
 function applyAcc(){const c=(ACC[PREF.acc]||ACC.teal)[0],r=document.documentElement.style;if(!PREF.acc||PREF.acc==="teal"){["--ac","--ach","--acs","--acb","--duo"].forEach(v=>r.removeProperty(v));return}const h=c.replace("#",""),n=parseInt(h,16),R=n>>16,G=n>>8&255,B=n&255;r.setProperty("--ac",c);r.setProperty("--ach",c);r.setProperty("--acs","rgba("+R+","+G+","+B+",.14)");r.setProperty("--acb","rgba("+R+","+G+","+B+",.32)");r.setProperty("--duo","rgba("+R+","+G+","+B+",.3)")}
 applyAcc();
