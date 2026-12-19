@@ -1,5 +1,5 @@
 // Ağ öncelikli: bağlantı varsa güncel dosyayı getirir; ağ yoksa önbelleğe düşer.
-const CACHE_NAME = "doredor-v96";
+const CACHE_NAME = "doredor-v97";
 // Çevrimdışı dinleme kayıtları ayrı bir önbellekte durur; sürüm değişince silinmez.
 const KEEP = ["dr-offline-v1", "dr-media-v1"];
 // Sessiz medya önbelleği: dinlenen şarkılar ve görülen kapak/profil resimleri telefonda tutulur,

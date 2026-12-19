@@ -1215,6 +1215,47 @@ a.lnk{color:#8fd3ff;text-decoration:underline;text-underline-offset:2px;word-bre
 .ovout{animation:ovOut .2s ease forwards!important}@keyframes ovOut{to{opacity:0;transform:scale(.98)}}
 
 .rb.rbrx{background:linear-gradient(135deg,#ff5fae,#9b5cff 55%,#3ddbc8)!important;color:#fff!important;font-weight:800;box-shadow:0 4px 14px -4px rgba(155,92,255,.6)}.rb.rbrx svg{color:#fff}
+
+/* ===== Arayüz düzen geçişi (v97) ===== */
+/* Profil sekme çubuğu: kaydırınca üstte takılı kalır, her yerden sekme değiştirilebilir */
+.ptb{position:sticky;top:-12px;z-index:6}
+.ptb::before{content:"";position:absolute;inset:0 -16px;z-index:-1;background:rgba(12,21,24,.86);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);box-shadow:inset 0 -1px 0 rgba(255,255,255,.08);pointer-events:none}
+@media(min-width:801px){.ptb{top:-16px}.ptb::before{inset:0 -24px}}
+#plst{transition:min-height 0s}
+#plst.ptin>*{animation:ptin .22s cubic-bezier(.2,.8,.2,1) both}
+@keyframes ptin{from{opacity:0;transform:translateY(6px)}}
+.plsk{pointer-events:none}.plsk i{display:block;aspect-ratio:1;border-radius:12px;background:rgba(255,255,255,.06);animation:rkld 1.1s ease-in-out infinite alternate}
+.plsk i:nth-child(2){animation-delay:.15s}.plsk i:nth-child(3){animation-delay:.3s}.plsk i:nth-child(4){animation-delay:.45s}
+.plgc.e .plcv{opacity:.55}
+.rm #plst.ptin>*,.rm .plsk i{animation:none}
+/* Gönderi ızgarası: "+" ayrı satır yerine ilk kare */
+.pgadd{display:grid;place-content:center;justify-items:center;gap:4px;color:var(--ac);font-size:12px;font-weight:600;background:rgba(61,219,200,.08);box-shadow:inset 0 0 0 1.5px rgba(61,219,200,.35)}
+.pgadd svg{width:28px;height:28px}
+.pgadd:active{transform:scale(.97)}
+/* Profil başlığı: kapakla avatar arasındaki boşluk daraltıldı */
+.pw.pd{display:flow-root}.pw.pd .ph.pdh{margin-top:18px!important}.pw.pd:not(:has(.tp)) .ph.pdh{margin-top:58px!important}.pcov{height:134px}
+/* Yasal bağlantılar yalnızca ana sayfanın en altında; diğer sayfaları kalabalıklaştırmaz */
+body:not([data-v=home]) #main .lf{display:none}
+/* En çok dinlenenler: yandaki sütun yalnızca numarayla değil, kapağıyla görünür */
+.qp{grid-auto-columns:min(calc(100% - 64px),340px)}
+@media(max-width:800px){
+ /* Mini oynatıcı: kapak + şarkı solda, kontroller sağda; ilerleme ince çizgi, içeriğin üstüne taşmaz */
+ #pl #pi{order:1;flex:1;min-width:0}
+ #pl .pc{order:2;gap:2px}
+ #pr{inset:-7px 0 auto;height:14px}
+ #pr::-webkit-slider-runnable-track{height:2px}
+ #pr::-moz-range-track{height:2px}
+ #pr::-webkit-slider-thumb{width:0;height:0;margin-top:-5px;transition:width .12s,height .12s}
+ #pr:active::-webkit-slider-thumb{width:12px;height:12px}
+ #pr::-moz-range-thumb{width:0;height:0}
+ #pr:active::-moz-range-thumb{width:12px;height:12px}
+ /* Liste sayfası: kapak ortada, başlık ve butonlar altında tek düzende */
+ .plh{flex-direction:column;align-items:center;text-align:center;gap:14px;margin-top:2px}
+ .plh>.plcv{width:min(58vw,230px);box-shadow:0 18px 40px -18px rgba(0,0,0,.7)}
+ .plhi{min-width:0;width:100%}
+ .plhi small{display:block;line-height:1.5}
+ .plha{justify-content:center}
+}
 </style><dialog id="vx" class="vx" aria-label="Klip düzenleyici">
 <div class="vxh"><button type="button" class="vxi" id="vxc" aria-label="Vazgeç"><svg><use href="#i-x"/></svg></button><b>Düzenle</b><button type="button" class="vxok" id="vxd">Bitti</button></div>
 <div class="vxw" id="vxw"><div class="vxs" id="vxs"><canvas id="vxbg" width="27" height="48" hidden></canvas><video id="vxv" playsinline muted loop preload="auto"></video><div class="vxgr" aria-hidden="true"></div><div class="vxo" id="vxo"></div><span class="vxpl" id="vxpl" hidden><svg><use href="#i-play"/></svg></span><div class="vxtr" id="vxtr" hidden><svg><use href="#i-trash"/></svg></div></div></div>
@@ -1447,7 +1488,7 @@ async function setBlock(id,on){
   else await api("/rest/v1/doredor_blocks?blocker=eq."+S.uid+"&blocked=eq."+id,{method:"DELETE"},true)}catch(e){console.warn("Engelleme yalnızca bu cihazda kaydedildi",e)}
  toast(on?"Engellendi. Bu kişinin içerikleri ve mesajları artık sana gösterilmeyecek.":"Engel kaldırıldı.");render()}
 /* Profiller */
-let ptab="posts",mtab="dm",PV=null;const FC=new Map();
+let ptab="posts",mtab="dm",PV=null;const FC=new Map();const PLPROF=new Map();
 const P=new Map(),UUID=/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;let me=null;
 async function getProfiles(ids){ids=[...new Set(ids)].filter(i=>i&&UUID.test(i)&&!P.has(i));if(!ids.length||!remote)return;try{const r=await api("/rest/v1/doredor_profiles?select=*&user_id=in.("+ids.join(",")+")");ids.forEach(i=>P.set(i,null));(r||[]).forEach(p=>P.set(p.user_id,p))}catch(e){console.error(e)}await loadStyles(ids)}
 async function loadMe(){if(!remote||!S){me=null;return}P.delete(S.uid);await getProfiles([S.uid]);me=S?P.get(S.uid)||null:null}
@@ -1599,7 +1640,7 @@ let NOKEEP=0,SOFT=false,LDK="",SOFTK=null,MSEQ=0,NAVFX=0;
 function softRestore(o){if(rv!==o.k)return;if(o.keep>=0&&Math.abs(main.scrollTop-o.keep)>2&&main.scrollHeight-main.clientHeight>=o.keep-2)main.scrollTop=o.keep;const L=[...main.querySelectorAll(".ch,[role=tablist]")];o.chx.forEach((x,i)=>{if(L[i]&&x&&!L[i].scrollLeft)L[i].scrollLeft=x})}
 function ldg(pre){if(SOFT)return;const k=rv,sq=MSEQ;setTimeout(()=>{if(k===rv&&sq===MSEQ){main.innerHTML=(pre||"")+'<div class="ldsk" aria-label="'+tr("Yükleniyor…")+'"><i></i><i></i><i></i></div>';MSEQ=sq}},260)}
 new MutationObserver(()=>{MSEQ++;if(NAVFX&&!main.querySelector(":scope>.ldsk")){NAVFX=0;if(typeof vfx==="function")vfx()}}).observe(main,{childList:true});
-function render0(k){main.classList.remove("cm");document.body.classList.toggle("rkfs",view==="rank");if(view==="room"&&!document.body.classList.contains("inroom")&&!(R&&R.min)){try{if(!m.paused)m.pause()}catch(e){}}document.body.classList.toggle("inroom",view==="room");
+function render0(k){main.classList.remove("cm");document.body.dataset.v=view;document.body.classList.toggle("rkfs",view==="rank");if(view==="room"&&!document.body.classList.contains("inroom")&&!(R&&R.min)){try{if(!m.paused)m.pause()}catch(e){}}document.body.classList.toggle("inroom",view==="room");
  $$(".tab,#mb,#nbt").forEach(b=>b.dataset.v===(view==="settings"||view==="shop"||view==="store"?"me":view==="room"?"rooms":view==="rank"?"home":view)?b.setAttribute("aria-current","page"):b.removeAttribute("aria-current"));
  if(view==="rooms")return renderRooms(k);
  if(view==="rank")return renderRank(k);
@@ -1673,13 +1714,21 @@ async function renderProfile(k){
  if(ptab!=="posts"&&ptab!=="media"&&ptab!=="pls")ptab="posts";
  {const T=[["posts","img","Paylaşılanlar"],["media","note","Şarkılar"]].concat(remote?[["pls","lib","Listeler"]]:[]),ix=Math.max(0,T.findIndex(x=>x[0]===ptab));
  h+='<div class="ptb" role="tablist" aria-label="Profil içerikleri" style="--n:'+T.length+';--i:'+ix+'"><span class="ptbi" aria-hidden="true"></span>'+T.map(([k,icn,l])=>'<button role="tab" data-pt="'+k+'" aria-selected="'+(ptab===k)+'">'+ic(icn)+'<span>'+tr(l)+'</span></button>').join("")+'</div><div id="plst">'+profList()+'</div>'}
- main.innerHTML=h+foot;if(ptab==="pls")plProf();if(ECO_OK){paintFan(id,self);lvLoad([id],1).then(()=>{const el=$("#plv");if(el)el.innerHTML=lvCard(id)})}
+ main.innerHTML=h+foot;ptFit();if(ECO_OK){paintFan(id,self);lvLoad([id],1).then(()=>{const el=$("#plv");if(el)el.innerHTML=lvCard(id)})}
 }
 function profList(){
- if(!PV)return"";if(ptab==="posts")return postGrid();if(ptab==="pls"){setTimeout(plProf,0);return'<div id="ppl"><p class="mu" style="padding:20px 4px">'+tr("Yükleniyor…")+'</p></div>'}if(ptab==="media")return mediaList();const c=ptab==="clips",L=c?PV.V:PV.A,self=PV.self;
+ if(!PV)return"";if(ptab==="posts")return postGrid();if(ptab==="pls"){const c=PLPROF.get(PV.self?S&&S.uid:pid);if(c&&Date.now()-c.t<90000)return'<div id="ppl">'+plProfHtml(c.L)+'</div>';setTimeout(plProf,0);return'<div id="ppl" aria-busy="true">'+'<div class="plg plsk">'+'<i></i>'.repeat(4)+'</div></div>'}if(ptab==="media")return mediaList();const c=ptab==="clips",L=c?PV.V:PV.A,self=PV.self;
  if(!L.length)return'<p class="mu" style="padding:20px 4px">'+(c?(self?"Henüz klip yüklemedin.":"Henüz klip yok."):(self?"Henüz şarkı yüklemedin.":"Henüz şarkı yok."))+'</p>';
  if(self)return'<p class="mu" style="font-size:13px;margin:0 0 6px">Şarkını ana sayfada öne çıkarmak için “Öne çıkar” butonuna dokun.</p>'+L.map(row).join("");
  return c?'<div class="cg">'+L.map(ccard).join("")+'</div>':lst(L)}
+/* Profil sekmeleri: geçişte sayfa yerinden oynamaz.
+   Liste alanı en az bir ekran boyu tutulur, içerik değişirken eski yükseklik korunur,
+   sekme çubuğu yukarıda takılıysa yeni içerik çubuğun hemen altından başlar. */
+function ptFit(hold){const l=$("#plst"),bar=$(".ptb",main);if(!l||!bar)return;const vmin=Math.max(0,main.clientHeight-bar.offsetHeight-4);l.style.minHeight=Math.max(vmin,hold||0)+"px"}
+function ptSwitch(pt){ptab=pt.dataset.pt;const bar=pt.parentElement,bs=[...bar.querySelectorAll("[data-pt]")];bar.style.setProperty("--i",bs.indexOf(pt));bs.forEach(b=>b.setAttribute("aria-selected",b===pt));
+ const l=$("#plst");if(!l)return;const mt=main.getBoundingClientRect().top,start=l.getBoundingClientRect().top-mt+main.scrollTop-bar.offsetHeight,stuck=main.scrollTop>start+1;
+ ptFit(l.offsetHeight);l.innerHTML=profList();l.classList.remove("ptin");void l.offsetWidth;l.classList.add("ptin");
+ if(stuck)main.scrollTop=start;if(ptab!=="pls")requestAnimationFrame(()=>ptFit())}
 const folBtn=(id,on)=>'<button class="'+(on?"b3":"bt")+' fx" data-fl="'+esc(id)+'" aria-pressed="'+on+'">'+ic(on?"check":"plus")+(on?"Takip ediliyor":"Takip et")+'</button>';
 async function follows(id){
  if(!remote)return null;
@@ -1806,7 +1855,7 @@ function renderSettings(k){ if(S&&remote&&!UPH_OK)loadPhone();if(S&&remote&&SECL
  h+='<p class="mu" style="text-align:center;font-size:12px;margin:18px 0">Doredor · '+APPV+' · '+new Date().getFullYear()+'</p>';
  main.innerHTML=h;
 }
-let STQ="",SLEEP={v:"0",at:0,t:0};const T_OPEN=Date.now(),APPV="v96";
+let STQ="",SLEEP={v:"0",at:0,t:0};const T_OPEN=Date.now(),APPV="v97";
 const ACC={teal:["#3ddbc8","Turkuaz"],violet:["#8b6bff","Mor"],pink:["#ff5fae","Pembe"],gold:["#f2c14e","Altın"],blue:["#4f9dff","Mavi"],lime:["#9ee35a","Yeşil"],coral:["#ff7a59","Mercan"]};
 function applyAcc(){const c=(ACC[PREF.acc]||ACC.teal)[0],r=document.documentElement.style;if(!PREF.acc||PREF.acc==="teal"){["--ac","--ach","--acs","--acb","--duo"].forEach(v=>r.removeProperty(v));return}const h=c.replace("#",""),n=parseInt(h,16),R=n>>16,G=n>>8&255,B=n&255;r.setProperty("--ac",c);r.setProperty("--ach",c);r.setProperty("--acs","rgba("+R+","+G+","+B+",.14)");r.setProperty("--acb","rgba("+R+","+G+","+B+",.32)");r.setProperty("--duo","rgba("+R+","+G+","+B+",.3)")}
 applyAcc();
@@ -3365,7 +3414,7 @@ const thumbOf=p=>p.replace(/(\.[a-z0-9]+)$/i,"_t$1");
 async function loadPosts(id){if(!remote)return[];try{return await api("/rest/v1/doredor_posts?select=*&user_id=eq."+id+"&order=created_at.desc&limit=90")||[]}catch(e){return NOTEX(e.message)?[]:[]}}
 function postGrid(){const L=PV.po||[],self=PV.self;
  if(!L.length)return self?'<div class="pem"><span class="pemi">🖼️</span><b>'+tr("İlk fotoğrafını paylaş")+'</b><p>'+tr("Stüdyon, kapak tasarımın, sahne anın… Takipçilerin görsün.")+'</p><button class="bt" data-phnew>'+ic("plus")+tr("Fotoğraf paylaş")+'</button></div>':'<p class="mu" style="padding:20px 4px">'+tr("Henüz paylaşım yok.")+'</p>';
- return(self?'<div class="pgh"><button class="pplus" data-phnew aria-label="'+tr("Fotoğraf paylaş")+'" title="'+tr("Fotoğraf paylaş")+'">'+ic("plus")+'</button></div>':'')+'<div class="pgr">'+L.map(x=>'<button class="pgi" data-post="'+esc(x.id)+'"><img src="'+esc(pub(thumbOf(x.image_url)))+'" alt="'+esc((x.caption||"").slice(0,80))+'" loading="lazy" decoding="async" onerror="this.onerror=null;this.src=\''+esc(pub(x.image_url))+'\'">'+(x.likes?'<span class="pgl">♥ '+nf(x.likes)+'</span>':'')+'</button>').join("")+'</div>'}
+ return'<div class="pgr">'+(self?'<button class="pgi pgadd" data-phnew aria-label="'+tr("Fotoğraf paylaş")+'">'+ic("plus")+'<span>'+tr("Paylaş")+'</span></button>':'')+L.map(x=>'<button class="pgi" data-post="'+esc(x.id)+'"><img src="'+esc(pub(thumbOf(x.image_url)))+'" alt="'+esc((x.caption||"").slice(0,80))+'" loading="lazy" decoding="async" onerror="this.onerror=null;this.src=\''+esc(pub(x.image_url))+'\'">'+(x.likes?'<span class="pgl">♥ '+nf(x.likes)+'</span>':'')+'</button>').join("")+'</div>'}
 function mediaList(){const A=PV.A,V=PV.V,self=PV.self;
  if(!A.length&&!V.length)return'<p class="mu" style="padding:20px 4px">'+(self?tr("Henüz şarkı ya da klip yüklemedin."):tr("Henüz şarkı ya da klip yok."))+'</p>';
  let h="";
@@ -3777,7 +3826,7 @@ async function renderPl(k){if(!UUID.test(pid||""))return go("home");main.innerHT
 /* Oluştur / ekle / düzenle */
 async function plCreate(addTid){if(!S)return openAuth();if(!me){toast("Önce Profil sekmesinden kullanıcı adı seç.");return go("me")}
  const n=await ask(tr("Yeni oynatma listesi"),{input:true,cap:1,yes:"Oluştur",icon:"note",placeholder:tr("Liste adı, ör. Gece sürüşü")});if(n==null)return;const title=String(n).trim().slice(0,60);if(!title)return toast(tr("Bir liste adı yaz."));
- try{const r=await api("/rest/v1/doredor_playlists",json("POST",{title},{Prefer:"return=representation"}),true),p=r&&r[0];if(!p)throw new Error(tr("Liste oluşturulamadı."));MYPL=null;PLRAIL.t=0;
+ try{const r=await api("/rest/v1/doredor_playlists",json("POST",{title},{Prefer:"return=representation"}),true),p=r&&r[0];if(!p)throw new Error(tr("Liste oluşturulamadı."));MYPL=null;PLRAIL.t=0;PLPROF.clear();
   if(addTid){await api("/rest/v1/doredor_playlist_items",json("POST",{playlist_id:p.id,track_id:addTid,position:0}),true);toast(tr("Liste oluşturuldu, şarkı eklendi."));return plAddOpen(addTid)}
   toast(tr("Liste oluşturuldu."));go("pl",{pid:p.id})}catch(e){toast(e.message)}}
 async function plAddOpen(tid){if(!S)return openAuth();const t=tk(tid);if(!t)return;if(t.kind==="video")return toast(tr("Listelere yalnızca şarkılar eklenebilir."));PLADD=tid;const d=$("#plad"),l=$("#pldl");
@@ -3788,17 +3837,17 @@ async function plAddOpen(tid){if(!S)return openAuth();const t=tk(tid);if(!t)retu
 async function plToggle(b){const id=b.dataset.pltog,on=b.getAttribute("aria-pressed")==="true",tid=PLADD;if(!tid||b.disabled)return;b.disabled=true;
  try{if(on)await api("/rest/v1/doredor_playlist_items?playlist_id=eq."+id+"&track_id=eq."+tid,{method:"DELETE"},true);
   else{const p=(MYPL||[]).find(x=>x.id===id);await api("/rest/v1/doredor_playlist_items",json("POST",{playlist_id:id,track_id:tid,position:(p&&p.item_count)||0}),true);if(p)p.item_count=(p.item_count||0)+1}
-  b.setAttribute("aria-pressed",String(!on));b.querySelector("i").innerHTML=ic(on?"plus":"check");toast(tr(on?"Listeden çıkarıldı.":"Listeye eklendi."));PLRAIL.t=0}
+  b.setAttribute("aria-pressed",String(!on));b.querySelector("i").innerHTML=ic(on?"plus":"check");toast(tr(on?"Listeden çıkarıldı.":"Listeye eklendi."));PLRAIL.t=0;PLPROF.clear()}
  catch(e){toast(/duplicate|23505|unique/i.test(e.message)?tr("Bu şarkı zaten listede."):e.message)}finally{b.disabled=false}}
-async function plRemove(tid){if(!PLV||!PLV.own)return;try{await api("/rest/v1/doredor_playlist_items?playlist_id=eq."+PLV.p.id+"&track_id=eq."+tid,{method:"DELETE"},true);MYPL=null;PLRAIL.t=0;toast(tr("Listeden çıkarıldı."));render()}catch(e){toast(e.message)}}
+async function plRemove(tid){if(!PLV||!PLV.own)return;try{await api("/rest/v1/doredor_playlist_items?playlist_id=eq."+PLV.p.id+"&track_id=eq."+tid,{method:"DELETE"},true);MYPL=null;PLRAIL.t=0;PLPROF.clear();toast(tr("Listeden çıkarıldı."));render()}catch(e){toast(e.message)}}
 async function plMove(tid){if(!PLV||!PLV.own)return;const a=PLV.ids,i=a.indexOf(tid);if(i<1)return;[a[i-1],a[i]]=[a[i],a[i-1]];
- try{await api("/rest/v1/rpc/doredor_playlist_reorder",json("POST",{p_id:PLV.p.id,p_ids:a}),true);PLRAIL.t=0;render()}catch(e){toast(e.message);render()}}
+ try{await api("/rest/v1/rpc/doredor_playlist_reorder",json("POST",{p_id:PLV.p.id,p_ids:a}),true);PLRAIL.t=0;PLPROF.clear();render()}catch(e){toast(e.message);render()}}
 function plEdit(){if(!PLV||!PLV.own)return;const f=$("#plef"),p=PLV.p;f.elements.t.value=p.title;f.elements.d.value=p.description||"";f.elements.p.checked=!!p.is_public;openD($("#ple"))}
 $("#plef").addEventListener("submit",async e=>{e.preventDefault();if(!PLV)return;const f=e.target,t=f.elements.t.value.trim().slice(0,60);if(!t)return toast(tr("Bir liste adı yaz."));
- try{await api("/rest/v1/doredor_playlists?id=eq."+PLV.p.id,json("PATCH",{title:t,description:f.elements.d.value.trim().slice(0,200)||null,is_public:f.elements.p.checked}),true);MYPL=null;PLRAIL.t=0;closeD($("#ple"));toast(tr("Kaydedildi."));render()}catch(er){toast(er.message)}});
+ try{await api("/rest/v1/doredor_playlists?id=eq."+PLV.p.id,json("PATCH",{title:t,description:f.elements.d.value.trim().slice(0,200)||null,is_public:f.elements.p.checked}),true);MYPL=null;PLRAIL.t=0;PLPROF.clear();closeD($("#ple"));toast(tr("Kaydedildi."));render()}catch(er){toast(er.message)}});
 document.addEventListener("click",async e=>{const t=e.target;let b;
  if(t.closest("[data-plex]"))return closeD($("#ple"));
- if(t.closest("[data-pldel]")&&PLV){if(!await ask(tr("Liste silinsin mi?")+" "+tr("Şarkılar silinmez, sadece liste kaldırılır."),{kind:"danger",yes:"Sil"}))return;try{await api("/rest/v1/doredor_playlists?id=eq."+PLV.p.id,{method:"DELETE"},true);MYPL=null;PLRAIL.t=0;closeD($("#ple"));toast(tr("Liste silindi."));return go("me")}catch(er){return toast(er.message)}}
+ if(t.closest("[data-pldel]")&&PLV){if(!await ask(tr("Liste silinsin mi?")+" "+tr("Şarkılar silinmez, sadece liste kaldırılır."),{kind:"danger",yes:"Sil"}))return;try{await api("/rest/v1/doredor_playlists?id=eq."+PLV.p.id,{method:"DELETE"},true);MYPL=null;PLRAIL.t=0;PLPROF.clear();closeD($("#ple"));toast(tr("Liste silindi."));return go("me")}catch(er){return toast(er.message)}}
  if((b=t.closest("[data-pltog]")))return plToggle(b);
  if(t.closest("[data-pldnew]")){closeD($("#plad"));return plCreate(PLADD)}
  if((b=t.closest("[data-plplay]"))){if(b.disabled)return;const id=b.dataset.plplay,st=b.dataset.plt||null;let ids=PLV&&PLV.p.id===id?PLV.ids:null;if(!ids){try{ids=await plItems(id)}catch(er){ids=[]}}return plPlay(ids,st,false,id)}
@@ -3811,11 +3860,14 @@ document.addEventListener("click",async e=>{const t=e.target;let b;
  if((b=t.closest("[data-plup]"))&&!b.disabled)return plMove(b.dataset.plup);
 });
 /* Profil: Listeler sekmesi */
+function plProfHtml(L){return(PV&&PV.self?'<button class="plemp" data-plnew><span>'+ic("plus")+'</span><span><b>'+tr("Yeni liste oluştur")+'</b><small>'+tr("Herkese açık listeler ana sayfada “Topluluktan” bölümünde görünebilir.")+'</small></span></button>':'')
+   +(L.length?'<div class="plg">'+L.map(p=>'<button class="plgc'+(p.item_count?'':' e')+'" data-pl="'+esc(p.id)+'">'+plCov(p.covers)+'<b>'+esc(p.title)+'</b><small>'+(p.item_count||0)+' '+tr("şarkı")+(p.is_public?'':' · 🔒')+'</small></button>').join("")+'</div>':(PV&&PV.self?'':'<p class="mu" style="padding:20px 4px">'+tr("Henüz liste yok.")+'</p>'))}
 async function plProf(){const box=$("#ppl");if(!box||!PV)return;const id=PV.self?S&&S.uid:pid;if(!id)return;
- try{const L=await api("/rest/v1/doredor_playlists?select=*&user_id=eq."+id+"&order=updated_at.desc&limit=50",{},!!S)||[];if($("#ppl")!==box)return;
-  box.innerHTML=(PV.self?'<button class="plemp" data-plnew><span>'+ic("plus")+'</span><span><b>'+tr("Yeni liste oluştur")+'</b><small>'+tr("Herkese açık listeler ana sayfada “Topluluktan” bölümünde görünebilir.")+'</small></span></button>':'')
-   +(L.length?'<div class="plg">'+L.map(p=>'<button class="plgc" data-pl="'+esc(p.id)+'">'+plCov(p.covers)+'<b>'+esc(p.title)+'</b><small>'+(p.item_count||0)+' '+tr("şarkı")+(p.is_public?'':' · 🔒')+'</small></button>').join("")+'</div>':(PV.self?'':'<p class="mu" style="padding:20px 4px">'+tr("Henüz liste yok.")+'</p>'))}
- catch(e){box.innerHTML='<p class="mu" style="padding:20px 4px">'+tr("Listeler yüklenemedi.")+'</p>'}}
+ if(box.dataset.k===id)return;box.dataset.k=id;
+ try{const L=await api("/rest/v1/doredor_playlists?select=*&user_id=eq."+id+"&order=updated_at.desc&limit=50",{},!!S)||[];PLPROF.set(id,{t:Date.now(),L});if($("#ppl")!==box)return;
+  box.innerHTML=plProfHtml(L);box.removeAttribute("aria-busy")}
+ catch(e){if($("#ppl")===box){box.innerHTML='<p class="mu" style="padding:20px 4px">'+tr("Listeler yüklenemedi.")+'</p>';box.removeAttribute("aria-busy")}}
+ if($("#ppl")===box&&ptab==="pls")requestAnimationFrame(()=>ptFit())}
 
 /* ---------- Oda küçültme baloncuğu ---------- */
 function roomBlock(){if(R&&R.min&&!R.npLoad){if(!navigator.userActivation||navigator.userActivation.isActive)toast(tr("Odadayken şarkı çalınamıyor. Lütfen oda içerisinden açın."));return true}return false}
@@ -4649,7 +4701,7 @@ main.addEventListener("click",async e=>{
  const u=e.target.closest("[data-u]");if(u){if(u.dataset.u)go("user",{pid:u.dataset.u});return}
  const th=e.target.closest("[data-t]");if(th)return go("msgs",{thread:th.dataset.t});
  const mt=e.target.closest("[data-mt]");if(mt){if(ANTHR){ANTHR=null;ANTD=null}if(mt.dataset.mt===mtab)return render();mtab=mt.dataset.mt;return go("msgs")}
- const pt=e.target.closest("[data-pt]");if(pt){if(ptab===pt.dataset.pt)return;ptab=pt.dataset.pt;const bar=pt.parentElement,bs=[...bar.querySelectorAll("[data-pt]")];bar.style.setProperty("--i",bs.indexOf(pt));bs.forEach(b=>b.setAttribute("aria-selected",b===pt));const l=$("#plst");if(l)l.innerHTML=profList();return}
+ const pt=e.target.closest("[data-pt]");if(pt){if(ptab===pt.dataset.pt)return;return ptSwitch(pt)}
  const fl=e.target.closest("[data-fl]");if(fl)return toggleFollow(fl);
  const pmb=e.target.closest("[data-pm]");if(pmb)return openPm(pmb.dataset.pm);
  const ub=e.target.closest("[data-unblk]");if(ub)return setBlock(ub.dataset.unblk,false);
